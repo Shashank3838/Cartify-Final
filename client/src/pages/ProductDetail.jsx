@@ -22,11 +22,26 @@ function ProductDetail() {
 
   const [quantity, setQuantity] = useState(1);
 
+const [selectedImage, setSelectedImage] =
+
+  useState("");
+const [showZoom, setShowZoom] =
+  useState(false);
+const [tiltStyle, setTiltStyle] =
+  useState({});
+  const [showFullscreen, setShowFullscreen] =
+  useState(false);
+const [zoomPosition, setZoomPosition] =
+  useState({
+    x: 50,
+    y: 50,
+  });
+
   // 🔥 SIMILAR PRODUCTS
   const [allProducts, setAllProducts] = useState([]);
 
   const similarRef = useRef(null);
-
+const addCartRef = useRef(null);
   useEffect(() => {
     // 🔥 AUTO SCROLL TOP
     window.scrollTo(0, 0);
@@ -36,7 +51,13 @@ function ProductDetail() {
     // PRODUCT
     fetch(`${import.meta.env.VITE_API_URL}/api/products/${id}`)
       .then((res) => res.json())
-      .then((data) => setProduct(data))
+      .then((data) => {
+
+  setProduct(data);
+
+  setSelectedImage(data.image);
+
+})
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
 
@@ -86,9 +107,13 @@ function ProductDetail() {
       : 0;
 
   // 🔥 SIMILAR PRODUCTS
-  const similarProducts = allProducts
-    .filter((p) => p._id !== product?._id)
-    .slice(0, 8);
+ const similarProducts = allProducts
+  .filter(
+    (p) =>
+      p._id !== product?._id &&
+      p.category === product?.category
+  )
+  .slice(0, 8);
 
   const scrollSimilar = (direction) => {
     if (!similarRef.current) return;
@@ -132,7 +157,40 @@ function ProductDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] px-4 sm:px-6 py-10">
+   <div
+  className="
+  min-h-screen
+  bg-[#f5f7fb]
+  px-4 sm:px-6
+  pt-36
+  pb-10
+  relative overflow-hidden
+"
+>
+
+{/* BACKGROUND GLOWS */}
+<div
+  className="
+  absolute top-0 left-0
+  w-[500px] h-[500px]
+  bg-blue-200/30
+  blur-[120px]
+  rounded-full
+  -z-0
+  "
+/>
+
+<div
+  className="
+  absolute bottom-0 right-0
+  w-[500px] h-[500px]
+  bg-pink-200/30
+  blur-[120px]
+  rounded-full
+  -z-0
+  "
+/>
+
 
       {/* MAIN SECTION */}
       <div className="max-w-7xl mx-auto">
@@ -183,6 +241,48 @@ function ProductDetail() {
               bg-gradient-to-br from-gray-50 to-gray-100
               rounded-[30px] p-4
               overflow-hidden"
+
+onMouseMove={(e) => {
+
+  const rect =
+    e.currentTarget.getBoundingClientRect();
+
+  const x =
+    e.clientX - rect.left;
+
+  const y =
+    e.clientY - rect.top;
+
+  const rotateY =
+    ((x / rect.width) - 0.5) * 18;
+
+  const rotateX =
+    ((y / rect.height) - 0.5) * -18;
+
+  setTiltStyle({
+    transform:
+      `
+      perspective(1200px)
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      scale3d(1.04,1.04,1.04)
+      `,
+  });
+}}
+
+onMouseLeave={() => {
+
+  setTiltStyle({
+    transform:
+      `
+      perspective(1200px)
+      rotateX(0deg)
+      rotateY(0deg)
+      scale3d(1,1,1)
+      `,
+  });
+}}
+
             >
 
               {/* GLOW */}
@@ -195,28 +295,143 @@ function ProductDetail() {
               />
 
               {/* IMAGE */}
-              <img
-                src={
-                  product.image ||
-                  "https://via.placeholder.com/500"
-                }
-                alt={product.name}
+      <div
+      style={tiltStyle}
+      onClick={() =>
+  setShowFullscreen(true)
+}
+  className="relative overflow-hidden rounded-[30px]"
+
+  onMouseEnter={() =>
+    setShowZoom(true)
+  }
+
+  onMouseLeave={() =>
+    setShowZoom(false)
+  }
+
+  onMouseMove={(e) => {
+
+    const { left, top, width, height } =
+      e.currentTarget.getBoundingClientRect();
+
+    const x =
+      ((e.clientX - left) / width) * 100;
+
+    const y =
+      ((e.clientY - top) / height) * 100;
+
+    setZoomPosition({ x, y });
+  }}
+>
+
+  <img
+    src={
+      selectedImage ||
+      product.image ||
+      "https://via.placeholder.com/500"
+    }
+
+    alt={product.name}
+
+    className="
+    w-full h-auto
+    max-h-[420px]
+
+    object-contain
+
+    transition-all duration-700
+
+    group-hover:scale-[1.12]
+    group-hover:rotate-1
+
+    drop-shadow-[0_25px_60px_rgba(0,0,0,0.25)]
+
+    hover:drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]
+    "
+  />
+
+  {showZoom && (
+
+    <div
+      className="
+      absolute top-5 right-5
+      w-64 h-64
+
+      rounded-3xl
+      border border-white/40
+
+      shadow-2xl
+      backdrop-blur-xl
+
+      overflow-hidden
+      z-50
+      "
+    >
+
+      <div
+        className="w-full h-full"
+
+        style={{
+          backgroundImage:
+            `url(${selectedImage || product.image})`,
+
+          backgroundRepeat:
+            "no-repeat",
+
+          backgroundSize:
+            "250%",
+
+          backgroundPosition:
+            `${zoomPosition.x}% ${zoomPosition.y}%`,
+        }}
+      />
+    </div>
+  )}
+</div>
+
+{/* THUMBNAILS */}
+<div
   className="
-w-full h-auto
-max-h-[420px]
+  flex gap-4 mt-6 justify-center
+  "
+>
 
-object-contain
+  {[1, 2, 3].map((item) => (
 
-transition-all duration-700
+    <button
+      key={item}
 
-group-hover:scale-[1.12]
-group-hover:rotate-1
+      onClick={() =>
+        setSelectedImage(product.image)
+      }
 
-drop-shadow-[0_25px_60px_rgba(0,0,0,0.25)]
+      className={`
+        w-20 h-20 rounded-2xl
+        overflow-hidden
+        border-2
 
-hover:drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]
-"
-              />
+        transition-all duration-300
+
+        ${
+          selectedImage === product.image
+            ? "border-black scale-105"
+            : "border-transparent"
+        }
+      `}
+    >
+
+      <img
+        src={product.image}
+        alt="thumb"
+
+        className="
+        w-full h-full object-cover
+        "
+      />
+    </button>
+  ))}
+</div>
 
               {/* FLOATING BADGE */}
               <div
@@ -270,6 +485,43 @@ hover:drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]
               >
                 {product.name}
               </h1>
+
+{/* CATEGORY + BRAND */}
+<div className="flex flex-wrap items-center gap-3 mt-5">
+
+  <span
+    className="
+    px-4 py-2 rounded-full
+    bg-gray-100 text-gray-700
+    text-sm font-semibold
+    "
+  >
+    {product.category}
+  </span>
+
+  {product.brand && (
+    <span
+      className="
+      px-4 py-2 rounded-full
+      bg-blue-50 text-blue-600
+      text-sm font-semibold
+      "
+    >
+      {product.brand}
+    </span>
+  )}
+
+  <span
+    className="
+    px-4 py-2 rounded-full
+    bg-green-50 text-green-600
+    text-sm font-semibold
+    "
+  >
+    {product.stock} left in stock
+  </span>
+
+</div>
 
               {/* RATINGS */}
               <div className="flex items-center gap-3 mt-5">
@@ -365,7 +617,12 @@ hover:drop-shadow-[0_35px_90px_rgba(0,0,0,0.35)]
               <div className="mt-10 grid sm:grid-cols-2 gap-5">
 
                 <button
-                  onClick={() => addToCart(product)}
+                  onClick={() =>
+  addToCart({
+    ...product,
+    quantity,
+  })
+}
                   className="group relative overflow-hidden
                   bg-black text-white py-5 rounded-3xl
                   font-bold text-lg
@@ -392,6 +649,40 @@ hover:-translate-y-1"
                 </button>
 
                 <button
+
+ref={addCartRef}
+
+onMouseMove={(e) => {
+
+  const button =
+    addCartRef.current;
+
+  if (!button) return;
+
+  const rect =
+    button.getBoundingClientRect();
+
+  const x =
+    e.clientX - rect.left - rect.width / 2;
+
+  const y =
+    e.clientY - rect.top - rect.height / 2;
+
+  button.style.transform =
+    `translate(${x * 0.15}px, ${y * 0.25}px) scale(1.03)`;
+}}
+
+onMouseLeave={() => {
+
+  const button =
+    addCartRef.current;
+
+  if (!button) return;
+
+  button.style.transform =
+    "translate(0px, 0px) scale(1)";
+}}
+
                   className="group relative overflow-hidden
                   bg-white border-2 border-black
                   py-5 rounded-3xl
@@ -702,7 +993,7 @@ transition-all duration-300
               <div
                 key={p._id}
                 onClick={() =>
-                  window.location.href = `/product/${p._id}`
+                  window.location.assign(`/product/${p._id}`)
                 }
                 className="group min-w-[300px]
                 max-w-[300px]
@@ -800,6 +1091,68 @@ transition-all duration-300
         </div>
 
       </div>
+    {showFullscreen && (
+
+  <div
+    className="
+    fixed inset-0 z-[9999]
+
+    bg-black/90
+    backdrop-blur-xl
+
+    flex items-center justify-center
+
+    p-6
+    "
+
+    onClick={() =>
+      setShowFullscreen(false)
+    }
+  >
+
+    {/* CLOSE BUTTON */}
+    <button
+      className="
+      absolute top-6 right-6
+
+      w-14 h-14
+      rounded-full
+
+      bg-white/10
+      text-white text-3xl
+
+      hover:bg-white/20
+
+      transition
+      "
+    >
+      ✕
+    </button>
+
+    {/* IMAGE */}
+    <img
+      src={
+        selectedImage ||
+        product.image
+      }
+
+      alt={product.name}
+
+      className="
+      max-w-full
+      max-h-[90vh]
+
+      object-contain
+
+      rounded-[30px]
+
+      shadow-[0_30px_120px_rgba(0,0,0,0.6)]
+
+      animate-[fadeIn_0.4s_ease]
+      "
+    />
+  </div>
+)}
     </div>
   );
 }

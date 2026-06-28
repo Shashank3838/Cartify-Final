@@ -28,10 +28,13 @@ const productSchema = new mongoose.Schema({
     enum: [
       "Electronics",
       "Fashion",
-      "Shoes",
+      "Sneakers",
+      
+      "Watches",
       "Accessories",
       "Gaming",
       "Lifestyle",
+      "Home",
       "Food",
       "Beauty",
       "Sports",
@@ -49,12 +52,6 @@ const productSchema = new mongoose.Schema({
   brand: {
     type: String,
     default: ""
-  },
-
-  // 🔥 STOCK
-  stock: {
-    type: Number,
-    default: 1
   },
 
   // 🔥 SELLER REFERENCE

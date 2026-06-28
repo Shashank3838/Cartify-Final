@@ -15,9 +15,22 @@ function Cart() {
   } = useContext(CartContext);
 
   const navigate = useNavigate();
+const [coupon, setCoupon] =
+  useState("");
 
+const [discountPercent, setDiscountPercent] =
+  useState(0);
   const [selectedPayment, setSelectedPayment] =
     useState("💳 Card");
+const [shippingAddress, setShippingAddress] =
+  useState({
+    fullName: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    pincode: "",
+  });
 
   // 🔥 AUTO SCROLL TOP
   useEffect(() => {
@@ -35,7 +48,55 @@ function Cart() {
   const GRAND_TOTAL =
     total + DELIVERY;
 
+    const discountAmount =
+  Math.floor(
+    (GRAND_TOTAL * discountPercent) /
+      100
+  );
+
+const FINAL_TOTAL =
+  GRAND_TOTAL -
+  discountAmount;
+
+const applyCoupon = () => {
+
+  const code =
+    coupon.toUpperCase();
+
+  const coupons = {
+    CARTIFY5: 5,
+    CARTIFY10: 10,
+    CARTIFY15: 15,
+    CARTIFY20: 20,
+    CARTIFY25: 25,
+    CARTIFY30: 30,
+    CARTIFY35: 35,
+    CARTIFY40: 40,
+  };
+
+  if (coupons[code]) {
+
+    setDiscountPercent(
+      coupons[code]
+    );
+
+    showToast(
+      `${coupons[code]}% OFF Applied 🎉`,
+      "success"
+    );
+
+  } else {
+
+    setDiscountPercent(0);
+
+    showToast(
+      "Invalid Coupon ❌",
+      "error"
+    );
+  }
+};
   // 🔥 CHECKOUT
+  
   const handleCheckout = async () => {
 
     try {
@@ -77,7 +138,7 @@ function Cart() {
           },
 
           body: JSON.stringify({
-            amount: GRAND_TOTAL,
+            amount: FINAL_TOTAL,
           }),
         }
       );
@@ -155,7 +216,8 @@ function Cart() {
   seller:
     item.seller ||
     item.product?.seller,
-}))
+})),
+shippingAddress,
                     }),
                   }
                 );
@@ -219,14 +281,16 @@ function Cart() {
 
   return (
 
-    <div
+ <div
   className="
   min-h-screen
   bg-[#f5f5f7]
   px-4 sm:px-6 py-10
+  pt-36
   relative overflow-hidden
 "
 >
+
   {/* BACKGROUND GLOWS */}
 <div
   className="
@@ -644,8 +708,12 @@ function Cart() {
   <div className="flex flex-col sm:flex-row gap-4">
 
     <input
-      type="text"
-      placeholder="Enter coupon code"
+  type="text"
+  placeholder="Enter coupon code"
+  value={coupon}
+  onChange={(e) =>
+    setCoupon(e.target.value)
+  }
 
       className="
       flex-1 border border-gray-200
@@ -661,6 +729,7 @@ function Cart() {
     />
 
     <button
+    onClick={applyCoupon}
       className="
       px-8 py-4 rounded-2xl
       bg-black text-white
@@ -677,7 +746,7 @@ function Cart() {
   </div>
 
   <p className="text-gray-500 mt-4 text-sm">
-    Try: PREMIUM20
+      Try: CARTIFY20
   </p>
 </div>
 
@@ -701,57 +770,138 @@ function Cart() {
                 Shipping Address 📦
               </h2>
 
-              <div className="grid sm:grid-cols-2 gap-5">
+             <div className="grid sm:grid-cols-2 gap-5">
 
-                {[
-                  "Full Name",
-                  "Phone Number",
-                  "City",
-                  "Pincode",
-                ].map(
-                  (
-                    placeholder,
-                    i
-                  ) => (
+  <input
+    type="text"
+    placeholder="Full Name"
+    value={shippingAddress.fullName}
+    onChange={(e) =>
+      setShippingAddress({
+        ...shippingAddress,
+        fullName: e.target.value,
+      })
+    }
 
-                    <input
-                      key={i}
+    className="
+    border border-gray-200
+    px-5 py-4 rounded-2xl
+    outline-none
+    focus:ring-2 focus:ring-black/80
+    hover:border-black
+    transition-all duration-300
+  "
+  />
 
-                      type="text"
+  <input
+    type="text"
+    placeholder="Phone Number"
+    value={shippingAddress.phone}
+    onChange={(e) =>
+      setShippingAddress({
+        ...shippingAddress,
+        phone: e.target.value,
+      })
+    }
 
-                      placeholder={
-                        placeholder
-                      }
+    className="
+    border border-gray-200
+    px-5 py-4 rounded-2xl
+    outline-none
+    focus:ring-2 focus:ring-black/80
+    hover:border-black
+    transition-all duration-300
+  "
+  />
 
-                      className="
-                      border border-gray-200
-                      px-5 py-4 rounded-2xl
-                      outline-none
-                      focus:ring-2 focus:ring-black/80
-                      hover:border-black
-                      transition-all duration-300
-                    "
-                    />
-                  )
-                )}
+  <input
+    type="text"
+    placeholder="City"
+    value={shippingAddress.city}
+    onChange={(e) =>
+      setShippingAddress({
+        ...shippingAddress,
+        city: e.target.value,
+      })
+    }
 
-                <textarea
-                  placeholder="Full Address"
+    className="
+    border border-gray-200
+    px-5 py-4 rounded-2xl
+    outline-none
+    focus:ring-2 focus:ring-black/80
+    hover:border-black
+    transition-all duration-300
+  "
+  />
 
-                  rows={4}
+  <input
+    type="text"
+    placeholder="State"
+    value={shippingAddress.state}
+    onChange={(e) =>
+      setShippingAddress({
+        ...shippingAddress,
+        state: e.target.value,
+      })
+    }
 
-                  className="
-                  sm:col-span-2
-                  border border-gray-200
-                  px-5 py-4 rounded-2xl
-                  outline-none
-                  focus:ring-2 focus:ring-black/80
-                  hover:border-black
-                  transition-all duration-300
-                  resize-none
-                "
-                />
-              </div>
+    className="
+    border border-gray-200
+    px-5 py-4 rounded-2xl
+    outline-none
+    focus:ring-2 focus:ring-black/80
+    hover:border-black
+    transition-all duration-300
+  "
+  />
+
+  <input
+    type="text"
+    placeholder="Pincode"
+    value={shippingAddress.pincode}
+    onChange={(e) =>
+      setShippingAddress({
+        ...shippingAddress,
+        pincode: e.target.value,
+      })
+    }
+
+    className="
+    border border-gray-200
+    px-5 py-4 rounded-2xl
+    outline-none
+    focus:ring-2 focus:ring-black/80
+    hover:border-black
+    transition-all duration-300
+  "
+  />
+
+  <textarea
+    placeholder="Full Address"
+    rows={4}
+
+    value={shippingAddress.address}
+
+    onChange={(e) =>
+      setShippingAddress({
+        ...shippingAddress,
+        address: e.target.value,
+      })
+    }
+
+    className="
+    sm:col-span-2
+    border border-gray-200
+    px-5 py-4 rounded-2xl
+    outline-none
+    focus:ring-2 focus:ring-black/80
+    hover:border-black
+    transition-all duration-300
+    resize-none
+  "
+  />
+</div>
             </div>
           </div>
 
@@ -806,7 +956,7 @@ function Cart() {
                 <span>Discount</span>
 
                 <span className="text-green-600">
-                  − ₹120
+                  − ₹{discountAmount}
                 </span>
               </div>
             </div>
@@ -833,8 +983,7 @@ function Cart() {
                 "
                 >
                   ₹
-                  {GRAND_TOTAL -
-                    120}
+                 {FINAL_TOTAL}
                 </h3>
               </div>
 
@@ -845,7 +994,7 @@ function Cart() {
                 text-sm font-bold
               "
               >
-                SAVED ₹120
+                SAVED ₹{discountAmount}
               </div>
             </div>
 

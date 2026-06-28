@@ -677,57 +677,57 @@ function CategoryPage() {
               "
               >
 
-                {/* IMAGE */}
-                <div
-                  className="
-                  relative
+               {/* IMAGE */}
+<div
+  className="
+  relative
 
-                  h-80 overflow-hidden
+  h-80 overflow-hidden
 
-                  bg-gradient-to-br
-                  from-gray-100
-                  to-gray-200
-                "
-                >
+  bg-gradient-to-br
+  from-gray-100
+  to-gray-200
+"
+>
 
-                  {/* BADGE */}
-                  <div
-                    className="
-                    absolute top-4 left-4
+  {/* BADGE */}
+  <div
+    className="
+    absolute top-4 left-4
 
-                    z-20
+    z-20
 
-                    px-4 py-2
+    px-4 py-2
 
-                    rounded-full
+    rounded-full
 
-                    bg-black text-white
+    bg-black text-white
 
-                    text-sm font-bold
-                  "
-                  >
-                    Trending 🔥
-                  </div>
+    text-sm font-bold
+  "
+  >
+    Trending 🔥
+  </div>
 
-                  <img
-                    src={
-                      p.image ||
-                      "https://via.placeholder.com/300"
-                    }
+  <img
+    src={
+      p.image ||
+      "https://via.placeholder.com/300"
+    }
 
-                    alt={p.name}
+    alt={p.name}
 
-                    className="
-                    h-full w-full
+    className="
+    h-full w-full
 
-                    object-cover
+    object-cover
 
-                    group-hover:scale-110
+    group-hover:scale-110
 
-                    transition-transform duration-1000
-                  "
-                  />
-                </div>
+    transition-transform duration-1000
+  "
+  />
+</div>
 
                 {/* CONTENT */}
                 <div className="p-6">

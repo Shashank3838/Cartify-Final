@@ -2,18 +2,26 @@ const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema({
 
+  // 🔥 CUSTOMER
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
     required: true
   },
 
+  // 🔥 ORDER PRODUCTS
   products: [
     {
-
+      // ORIGINAL PRODUCT
       product: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Product"
+      },
+
+      // 🔥 SELLER REFERENCE
+      seller: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
       },
 
       // 🔥 PRODUCT SNAPSHOT
@@ -25,6 +33,8 @@ const orderSchema = new mongoose.Schema({
 
       category: String,
 
+      brand: String,
+
       quantity: {
         type: Number,
         default: 1
@@ -32,12 +42,13 @@ const orderSchema = new mongoose.Schema({
     }
   ],
 
+  // 🔥 TOTAL PRICE
   totalPrice: {
     type: Number,
     required: true
   },
 
-  // 🔥 SHIPPING
+  // 🔥 SHIPPING ADDRESS
   shippingAddress: {
 
     fullName: String,
@@ -56,27 +67,33 @@ const orderSchema = new mongoose.Schema({
   // 🔥 ORDER STATUS
   status: {
     type: String,
+
     enum: [
       "pending",
       "paid",
+      "processing",
       "shipped",
+      "out_for_delivery",
       "delivered",
       "cancelled",
       "return_requested",
       "refunded"
     ],
+
     default: "pending"
   },
 
   // 🔥 PAYMENT STATUS
   paymentStatus: {
     type: String,
+
     enum: [
       "pending",
       "success",
       "failed",
       "refunded"
     ],
+
     default: "pending"
   },
 
@@ -84,6 +101,13 @@ const orderSchema = new mongoose.Schema({
   paymentId: {
     type: String
   },
+
+  // 🔥 SHIPROCKET READY
+  trackingId: String,
+
+  courierName: String,
+
+  estimatedDelivery: Date,
 
   deliveredAt: Date
 

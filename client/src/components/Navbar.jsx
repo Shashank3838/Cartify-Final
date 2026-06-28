@@ -251,10 +251,25 @@ function Navbar() {
       {/* LOADING SCREEN */}
       {pageLoading && <LoadingScreen />}
 
+{/* ANNOUNCEMENT BAR */}
+<div
+  className="
+    fixed top-0 left-0 right-0 z-[60]
+    bg-black text-white
+    text-center
+    py-2
+    text-sm font-medium
+    overflow-hidden
+  "
+>
+  <div className="animate-pulse">
+    🚚 Free Shipping Above ₹999 • 🔥 Summer Sale Live • 💳 Secure Payments • ⭐ Premium Products
+  </div>
+</div>
       {/* NAVBAR */}
-      <nav
-        className="
-        sticky top-4 z-50
+    <nav
+  className="
+    fixed top-12 left-0 right-0 z-50
         mx-4 lg:mx-8
         rounded-[28px]
         border border-white/40

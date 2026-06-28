@@ -68,6 +68,32 @@ const [pageLoading, setPageLoading] = useState(false);
 
 }, []);
 
+useEffect(() => {
+
+  const timer = setInterval(() => {
+
+    setCustomers((prev) =>
+      prev < 10000 ? prev + 250 : 10000
+    );
+
+    setProductsCount((prev) =>
+      prev < 5000 ? prev + 125 : 5000
+    );
+
+    setHappyCustomers((prev) =>
+      prev < 99 ? prev + 3 : 99
+    );
+
+    setSupportHours((prev) =>
+      prev < 24 ? prev + 1 : 24
+    );
+
+  }, 40);
+
+  return () => clearInterval(timer);
+
+}, []);
+
   const toggleWishlist = (product) => {
     const stored =
       JSON.parse(localStorage.getItem("wishlist")) || [];
@@ -166,10 +192,11 @@ const navigateWithLoading = (path) => {
 
   const recentlyAdded = [...filteredProducts].reverse();
 
-  const featuredProducts = [...filteredProducts].sort(
+const featuredProducts = useMemo(() => {
+  return [...filteredProducts].sort(
     () => 0.5 - Math.random()
   );
-
+}, [products]);
 const categorySections = [
 
   {
@@ -223,6 +250,7 @@ const heroSlides = [
     title2: "Premium Products ✨",
     desc: "Shop trending gadgets, luxury fashion, accessories and futuristic lifestyle products with a cinematic premium shopping experience.",
    glow: "from-blue-950 via-black to-black",
+  
   },
 
   {
@@ -230,6 +258,7 @@ const heroSlides = [
     title2: "Fashion Collection 👕",
     desc: "Explore stylish collections designed with modern aesthetics and premium quality.",
     glow: "from-pink-950 via-black to-black",
+   
   },
 
   {
@@ -237,6 +266,7 @@ const heroSlides = [
     title2: "Tech Gadgets ⚡",
     desc: "Upgrade your digital lifestyle with futuristic gadgets and premium accessories.",
     glow: "from-cyan-950 via-black to-black",
+    
   },
 
   {
@@ -244,6 +274,7 @@ const heroSlides = [
     title2: "Lifestyle 🚀",
     desc: "Experience cinematic ecommerce with smooth interactions and luxury visuals.",
     glow: "from-orange-950 via-black to-black",
+   
   },
 ];
 
@@ -314,6 +345,10 @@ const premiumCategories = [
 ];
 
 const [currentSlide, setCurrentSlide] = useState(0);
+const [customers, setCustomers] = useState(0);
+const [productsCount, setProductsCount] = useState(0);
+const [happyCustomers, setHappyCustomers] = useState(0);
+const [supportHours, setSupportHours] = useState(0);
   // 🔥 PRODUCT RENDER
   const renderProducts = (items, sliderRef) => (
     <div className="relative">
@@ -553,7 +588,7 @@ const [currentSlide, setCurrentSlide] = useState(0);
     {pageLoading && <LoadingScreen />}
 
     <div
-      className="min-h-screen px-6 py-6
+      className="min-h-screen px-6 py-6 pt-36
       bg-[#f5f5f7]"
     >
 
@@ -739,7 +774,20 @@ const [currentSlide, setCurrentSlide] = useState(0);
     </div>
 
     {/* CONTENT */}
-    <div className="relative z-10 max-w-5xl">
+<div
+  className="
+  relative z-10
+
+  flex flex-col lg:flex-row
+
+  items-center
+
+  justify-between
+
+  gap-10
+"
+>
+  <div className="flex-1 max-w-4xl">
 
       {/* TOP TEXT */}
       <p
@@ -755,6 +803,8 @@ const [currentSlide, setCurrentSlide] = useState(0);
       >
         Premium Ecommerce Experience
       </p>
+
+
 
       {/* MAIN HEADING */}
       <div className="overflow-hidden">
@@ -884,58 +934,104 @@ const [currentSlide, setCurrentSlide] = useState(0);
     />
   ))}
 </div>
-      {/* STATS */}
-      <div
-        className="
-        flex flex-wrap gap-10
+      {/* PREMIUM STATS */}
+<div
+  className="
+  mt-20
 
-        mt-20
-      "
-      >
+  grid grid-cols-2 md:grid-cols-4
 
-        <div>
-          <h3
-            className="
-            text-4xl font-black text-white
-          "
-          >
-            10K+
-          </h3>
+  gap-5
+"
+>
 
-          <p className="text-gray-400 mt-2">
-            Premium Customers
-          </p>
-        </div>
+  <div
+    className="
+    bg-white/5
+    backdrop-blur-xl
 
-        <div>
-          <h3
-            className="
-            text-4xl font-black text-white
-          "
-          >
-            5K+
-          </h3>
+    border border-white/10
 
-          <p className="text-gray-400 mt-2">
-            Luxury Products
-          </p>
-        </div>
+    rounded-3xl
 
-        <div>
-          <h3
-            className="
-            text-4xl font-black text-white
-          "
-          >
-            24/7
-          </h3>
+    p-6
+  "
+  >
+    <h3 className="text-4xl font-black text-white">
+      {customers.toLocaleString()}+
+    </h3>
 
-          <p className="text-gray-400 mt-2">
-            AI Powered Support
-          </p>
-        </div>
-      </div>
-    </div>
+    <p className="text-gray-400 mt-2">
+      Premium Customers
+    </p>
+  </div>
+
+  <div
+    className="
+    bg-white/5
+    backdrop-blur-xl
+
+    border border-white/10
+
+    rounded-3xl
+
+    p-6
+  "
+  >
+    <h3 className="text-4xl font-black text-white">
+      {productsCount.toLocaleString()}+
+    </h3>
+
+    <p className="text-gray-400 mt-2">
+      Luxury Products
+    </p>
+  </div>
+
+  <div
+    className="
+    bg-white/5
+    backdrop-blur-xl
+
+    border border-white/10
+
+    rounded-3xl
+
+    p-6
+  "
+  >
+    <h3 className="text-4xl font-black text-white">
+      {happyCustomers}%
+    </h3>
+
+    <p className="text-gray-400 mt-2">
+      Happy Customers
+    </p>
+  </div>
+
+  <div
+    className="
+    bg-white/5
+    backdrop-blur-xl
+
+    border border-white/10
+
+    rounded-3xl
+
+    p-6
+  "
+  >
+    <h3 className="text-4xl font-black text-white">
+      {supportHours}/7
+    </h3>
+
+    <p className="text-gray-400 mt-2">
+      AI Support
+    </p>
+  </div>
+
+</div>
+</div>
+</div>
   </section>
 )}
           {/* TITLE */}
@@ -1034,7 +1130,176 @@ const [currentSlide, setCurrentSlide] = useState(0);
             </section>
           ) : (
             <>
+{/* DEAL OF THE DAY */}
 
+<section className="mb-24">
+
+  <div
+    className="
+    relative overflow-hidden
+
+    rounded-[42px]
+
+    bg-gradient-to-br
+    from-yellow-400
+    via-orange-500
+    to-red-500
+
+    p-10 md:p-16
+
+    shadow-[0_25px_80px_rgba(255,140,0,0.35)]
+    "
+  >
+
+    <div
+      className="
+      absolute top-0 right-0
+
+      w-[350px]
+      h-[350px]
+
+      bg-white/10
+
+      blur-[120px]
+
+      rounded-full
+      "
+    />
+
+    <p
+      className="
+      uppercase
+
+      tracking-[6px]
+
+      text-white/80
+
+      font-bold
+      "
+    >
+      Limited Time Offer
+    </p>
+
+    <h2
+      className="
+      text-5xl md:text-7xl
+
+      font-black
+
+      text-white
+
+      mt-4
+      "
+    >
+      
+      ⚡ Deal Of The Day
+    </h2>
+
+    <p
+      className="
+      text-xl
+
+      text-white/90
+
+      mt-6
+
+      max-w-2xl
+      "
+    >
+      Discover exclusive premium products
+      with special offers and unbeatable value.
+    </p>
+
+    <div
+      className="
+      flex flex-wrap gap-4
+
+      mt-10
+      "
+    >
+
+      <div
+        className="
+        bg-white/15
+
+        backdrop-blur-xl
+
+        px-6 py-4
+
+        rounded-2xl
+        "
+      >
+        <span className="text-white text-sm">
+          Up To
+        </span>
+
+        <h3
+          className="
+          text-3xl font-black text-white
+          "
+        >
+          50% OFF
+        </h3>
+      </div>
+
+      <div
+        className="
+        bg-white/15
+
+        backdrop-blur-xl
+
+        px-6 py-4
+
+        rounded-2xl
+        "
+      >
+        <span className="text-white text-sm">
+          Free Shipping
+        </span>
+
+        <h3
+          className="
+          text-3xl font-black text-white
+          "
+        >
+          🚚
+        </h3>
+      </div>
+
+    </div>
+
+    <button
+      onClick={() =>
+        window.scrollTo({
+          top: 1400,
+          behavior: "smooth",
+        })
+      }
+
+      className="
+      mt-10
+
+      bg-white
+
+      text-black
+
+      px-8 py-4
+
+      rounded-2xl
+
+      font-black
+
+      hover:scale-105
+
+      transition-all
+      "
+    >
+      Shop Deals →
+    </button>
+
+  </div>
+
+</section>
             {/* PREMIUM CATEGORY GRID */}
 <section className="mb-24">
 

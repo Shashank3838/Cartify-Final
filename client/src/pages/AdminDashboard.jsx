@@ -246,7 +246,8 @@ function AdminDashboard() {
     <div
       className="min-h-screen
       bg-[#f5f7fb]
-      px-6 py-8"
+      px-6 py-8
+       pt-36"
     >
 
       <div className="max-w-7xl mx-auto">
@@ -269,7 +270,22 @@ function AdminDashboard() {
             blur-[120px]
             rounded-full"
           />
+<div
+  className="
+  absolute
+  bottom-0
+  left-0
 
+  w-[300px]
+  h-[300px]
+
+  bg-blue-500/10
+
+  blur-[120px]
+
+  rounded-full
+"
+/>
           <div className="relative z-10">
 
             <p
@@ -297,6 +313,58 @@ function AdminDashboard() {
               approvals, orders and
               ecommerce activity.
             </p>
+            <div
+  className="
+  mt-8
+
+  inline-flex
+  items-center
+  gap-4
+
+  bg-white/10
+  backdrop-blur-md
+
+  px-6 py-4
+
+  rounded-2xl
+"
+>
+
+  <div
+    className="
+    w-4 h-4
+
+    bg-green-400
+
+    rounded-full
+
+    animate-pulse
+  "
+  />
+
+  <div>
+
+    <p
+      className="
+      text-white
+      font-bold
+    "
+    >
+      Administrator Online
+    </p>
+
+    <p
+      className="
+      text-gray-300
+      text-sm
+    "
+    >
+      Monitoring Marketplace
+    </p>
+
+  </div>
+
+</div>
           </div>
         </div>
 
@@ -381,12 +449,289 @@ function AdminDashboard() {
           ))}
         </div>
 
+{/* MARKETPLACE INSIGHTS */}
+<div
+  className="
+  bg-gradient-to-br
+  from-blue-50
+  to-indigo-50
+
+  rounded-[35px]
+  p-8
+  mb-10
+
+  border border-blue-100
+"
+>
+
+  <p
+    className="
+    uppercase tracking-[4px]
+    text-xs text-gray-400
+    font-bold
+  "
+  >
+    Marketplace Overview
+  </p>
+
+  <h2
+    className="
+    text-3xl font-black
+    mt-2 mb-6
+  "
+  >
+    Platform Insights 📊
+  </h2>
+
+  <div className="grid md:grid-cols-4 gap-4">
+
+    <div className="bg-white rounded-2xl p-4">
+      📦 Products
+      <div className="text-2xl font-black">
+        {products.length}
+      </div>
+    </div>
+
+    <div className="bg-white rounded-2xl p-4">
+      ✅ Approved
+      <div className="text-2xl font-black">
+        {approvedProducts}
+      </div>
+    </div>
+
+    <div className="bg-white rounded-2xl p-4">
+      ⏳ Pending
+      <div className="text-2xl font-black">
+        {pendingProducts}
+      </div>
+    </div>
+
+    <div className="bg-white rounded-2xl p-4">
+      💰 Revenue
+      <div className="text-2xl font-black">
+        ₹{totalRevenue}
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  className="
+  bg-white
+  rounded-[35px]
+  p-8
+  mb-10
+  shadow-lg
+"
+>
+
+  <p
+    className="
+    uppercase tracking-[4px]
+    text-xs text-gray-400
+    font-bold
+  "
+  >
+    Live Platform Activity
+  </p>
+
+  <h2
+    className="
+    text-3xl font-black
+    mt-2 mb-6
+  "
+  >
+    Recent Activity ⚡
+  </h2>
+
+  <div className="space-y-4">
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      📦 Total Products:
+      <span className="font-black ml-2">
+        {products.length}
+      </span>
+    </div>
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      🧾 Total Orders:
+      <span className="font-black ml-2">
+        {orders.length}
+      </span>
+    </div>
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      💰 Revenue:
+      <span className="font-black ml-2">
+        ₹{totalRevenue}
+      </span>
+    </div>
+
+  </div>
+
+</div>
+<div
+  className="
+  bg-white
+
+  rounded-[35px]
+
+  p-8
+
+  mb-10
+
+  shadow-lg
+"
+>
+
+  <h2
+    className="
+    text-3xl font-black
+    mb-6
+  "
+  >
+    Platform Achievements 🏆
+  </h2>
+
+  <div
+    className="
+    grid
+    md:grid-cols-4
+    gap-4
+  "
+  >
+
+    <div className="bg-yellow-50 p-5 rounded-2xl">
+      🏆 Products Managed
+      <h3 className="text-2xl font-black mt-2">
+        {products.length}
+      </h3>
+    </div>
+
+    <div className="bg-green-50 p-5 rounded-2xl">
+      💰 Revenue Generated
+      <h3 className="text-2xl font-black mt-2">
+        ₹{totalRevenue}
+      </h3>
+    </div>
+
+    <div className="bg-blue-50 p-5 rounded-2xl">
+      📦 Approved Products
+      <h3 className="text-2xl font-black mt-2">
+        {approvedProducts}
+      </h3>
+    </div>
+
+    <div className="bg-purple-50 p-5 rounded-2xl">
+      🚀 Marketplace Active
+      <h3 className="text-2xl font-black mt-2">
+        Live
+      </h3>
+    </div>
+
+  </div>
+
+</div>
         {/* TOGGLE */}
         <div
           className="flex gap-4
           mb-10"
         >
+{/* MARKETPLACE HEALTH */}
 
+<div
+  className="
+  bg-gradient-to-br
+  from-green-50
+  to-emerald-50
+
+  rounded-[35px]
+  p-8
+  mb-10
+
+  border border-green-100
+"
+>
+
+  <p
+    className="
+    uppercase tracking-[4px]
+    text-xs text-gray-400
+    font-bold
+    mb-2
+  "
+  >
+    Platform Status
+  </p>
+
+  <h2
+    className="
+    text-3xl font-black
+    mb-6
+  "
+  >
+    Marketplace Health 🟢
+  </h2>
+
+  <div className="grid md:grid-cols-4 gap-4">
+
+    <div className="bg-white p-5 rounded-2xl">
+      <p className="text-gray-500">
+        Products
+      </p>
+
+      <h3 className="text-2xl font-black">
+        {products.length}
+      </h3>
+    </div>
+
+    <div className="bg-white p-5 rounded-2xl">
+      <p className="text-gray-500">
+        Orders
+      </p>
+
+      <h3 className="text-2xl font-black">
+        {orders.length}
+      </h3>
+    </div>
+
+    <div className="bg-white p-5 rounded-2xl">
+      <p className="text-gray-500">
+        Approval Rate
+      </p>
+
+      <h3 className="text-2xl font-black">
+        {products.length > 0
+          ? Math.round(
+              (approvedProducts /
+                products.length) *
+                100
+            )
+          : 0}
+        %
+      </h3>
+    </div>
+
+    <div className="bg-white p-5 rounded-2xl">
+      <p className="text-gray-500">
+        Status
+      </p>
+
+      <h3
+        className="
+        text-2xl font-black
+        text-green-600
+      "
+      >
+        Online
+      </h3>
+    </div>
+
+  </div>
+
+</div>
           <button
             onClick={() =>
               setView("products")
@@ -402,7 +747,7 @@ function AdminDashboard() {
                 : "bg-white hover:bg-gray-100"
             }`}
           >
-            Products 📦
+            Products 📦 ({products.length})
           </button>
 
           <button
@@ -420,7 +765,7 @@ function AdminDashboard() {
                 : "bg-white hover:bg-gray-100"
             }`}
           >
-            Orders 🧾
+            Orders 🧾 ({orders.length})
           </button>
         </div>
 
@@ -463,7 +808,9 @@ function AdminDashboard() {
 
             <div className="space-y-8">
 
-              {products.map((p) => (
+              {[...products]
+  .reverse()
+  .map((p) => (
 
                 <div
                   key={p._id}
@@ -716,14 +1063,38 @@ function AdminDashboard() {
                         flex-wrap gap-3 mt-5"
                       >
 
-                        <span
-                          className="px-4 py-2
-                          rounded-full
-                          bg-gray-200
-                          text-sm"
-                        >
-                          {o.status}
-                        </span>
+                       <span
+  className={`
+  px-4 py-2
+  rounded-full
+
+  text-sm
+  font-semibold
+
+  ${
+    o.status === "delivered"
+      ? "bg-green-100 text-green-700"
+
+      : o.status === "shipped"
+      ? "bg-blue-100 text-blue-700"
+
+      : o.status === "pending"
+      ? "bg-yellow-100 text-yellow-700"
+
+      : o.status === "cancelled"
+      ? "bg-red-100 text-red-700"
+
+      : "bg-gray-100 text-gray-700"
+  }
+`}
+>
+  {o.status === "delivered" && "🟢 "}
+  {o.status === "shipped" && "🔵 "}
+  {o.status === "pending" && "🟡 "}
+  {o.status === "cancelled" && "🔴 "}
+
+  {o.status}
+</span>
 
                         <span
                           className="px-4 py-2

@@ -120,16 +120,18 @@ function Login() {
   return (
 
     <div
-      className="
-      relative
-      min-h-screen
-      overflow-hidden
-      flex
-      items-center
-      justify-center
-      bg-[#eef2ff]
-      px-4"
-    >
+  className="
+  relative
+  min-h-screen
+  pt-28
+  overflow-hidden
+  flex
+  items-center
+  justify-center
+  bg-[#eef2ff]
+  px-4"
+>
+    
 
       {/* BACKGROUND */}
 

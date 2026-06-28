@@ -1,11 +1,15 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import { useState } from "react";
+import {
+  useState,
+  useEffect,
+  useContext,
+} from "react";
 
 import { Toaster } from "react-hot-toast";
 
 import Navbar from "./components/Navbar";
-
+import { CartContext } from "./context/CartContext";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
@@ -24,6 +28,10 @@ import Wishlist from "./pages/Wishlist";
 import CategoryPage from "./pages/CategoryPage";
 
 function App() {
+const { addToCart } =
+  useContext(CartContext);
+
+
 
   // 🔥 AI ASSISTANT
   const [showAI, setShowAI] = useState(false);
@@ -37,67 +45,274 @@ function App() {
   ]);
 
   const [input, setInput] = useState("");
+const [products, setProducts] = useState([]);
+const [thinking, setThinking] =
+  useState(false);
+  const [lastCategory,
+  setLastCategory] =
+  useState("");
+
+  const [listening,
+  setListening] =
+  useState(false);
+  const [cursorGlow, setCursorGlow] =
+  useState({
+    x: 0,
+    y: 0,
+  });
+useEffect(() => {
+
+  fetch(`${import.meta.env.VITE_API_URL}/api/products`)
+    .then((res) => res.json())
+    .then((data) => {
+
+      setProducts(data);
+
+    })
+    .catch((err) =>
+      console.log(err)
+    );
+
+}, []);
+
+const startListening = () => {
+
+  const SpeechRecognition =
+
+    window.SpeechRecognition ||
+
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+
+    alert(
+      "Speech Recognition not supported 😭"
+    );
+
+    return;
+  }
+
+  const recognition =
+    new SpeechRecognition();
+
+  recognition.lang = "en-US";
+
+  recognition.start();
+
+  setListening(true);
+
+  recognition.onresult = (event) => {
+
+    const transcript =
+      event.results[0][0].transcript;
+
+    setInput(transcript);
+
+    setListening(false);
+
+    setTimeout(() => {
+
+      handleAI();
+
+    }, 500);
+  };
+
+  recognition.onerror = () => {
+
+    setListening(false);
+  };
+
+  recognition.onend = () => {
+
+    setListening(false);
+  };
+};
 
   const handleAI = () => {
 
-    if (!input.trim()) return;
+  if (!input.trim()) return;
 
-    const userMessage = {
-      role: "user",
-      text: input,
-    };
-
-    let aiReply =
-      "🔥 Cartify AI recommends checking our premium trending collection.";
-
-    const lower = input.toLowerCase();
-
-    if (lower.includes("shoe")) {
-
-      aiReply =
-        "👟 Premium sneakers are trending right now. Check the Trending section 😮‍💨";
-    }
-
-    if (
-      lower.includes("cheap") ||
-      lower.includes("budget")
-    ) {
-
-      aiReply =
-        "💸 Try products under ₹2000 from our Fresh Arrivals section.";
-    }
-
-    if (
-      lower.includes("premium") ||
-      lower.includes("best")
-    ) {
-
-      aiReply =
-        "✨ Our Editor’s Picks section has the most premium products.";
-    }
-
-    if (
-      lower.includes("phone") ||
-      lower.includes("gadget")
-    ) {
-
-      aiReply =
-        "📱 Trending gadgets are HOT right now in Cartify.";
-    }
-
-    const aiMessage = {
-      role: "ai",
-      text: aiReply,
-    };
-
-    setMessages((prev) => [
-      ...prev,
-      userMessage,
-      aiMessage,
-    ]);
-
-    setInput("");
+  const userMessage = {
+    role: "user",
+    text: input,
   };
+
+  const lower =
+    input.toLowerCase();
+
+  let filtered = [...products];
+let detectedCategory = "";
+
+const priceMatch =
+  lower.match(/\d+/);
+
+const budget =
+  priceMatch
+    ? Number(priceMatch[0])
+    : null;
+
+  // CATEGORY DETECTION
+  if (
+    lower.includes("shoe") ||
+    lower.includes("sneaker")
+  ) {
+    filtered = filtered.filter((p) =>
+      p.category
+        ?.toLowerCase()
+        .includes("sneaker")
+    );
+    detectedCategory =
+  "sneaker";
+  }
+
+  else if (
+    lower.includes("beauty")
+  ) {
+    filtered = filtered.filter((p) =>
+      p.category
+        ?.toLowerCase()
+        .includes("beauty")
+    );
+    detectedCategory =
+  "beauty";
+  }
+
+  else if (
+    lower.includes("electronics") ||
+    lower.includes("gadget") ||
+    lower.includes("phone")
+  ) {
+    filtered = filtered.filter((p) =>
+      p.category
+        ?.toLowerCase()
+        .includes("electronics")
+    );
+    detectedCategory =
+  "electronics";
+  }
+
+  else if (
+    lower.includes("fashion")
+  ) {
+    filtered = filtered.filter((p) =>
+      p.category
+        ?.toLowerCase()
+        .includes("fashion")
+    );
+    detectedCategory =
+  "fashion";
+  }
+
+  else if (
+    lower.includes("sports")
+  ) {
+    filtered = filtered.filter((p) =>
+      p.category
+        ?.toLowerCase()
+        .includes("sports")
+    );
+    detectedCategory =
+  "sports";
+  }
+if (
+  !detectedCategory &&
+  lastCategory
+) {
+
+  filtered = filtered.filter((p) =>
+    p.category
+      ?.toLowerCase()
+      .includes(lastCategory)
+  );
+}
+  // BUDGET FILTER
+  if (budget) {
+
+  filtered = filtered.filter(
+    (p) => p.price <= budget
+  );
+}
+
+else if (
+  lower.includes("cheap") ||
+  lower.includes("budget")
+) {
+
+  filtered = filtered.filter(
+    (p) => p.price < 2000
+  );
+}
+
+  // PREMIUM FILTER
+  if (
+    lower.includes("premium") ||
+    lower.includes("luxury") ||
+    lower.includes("best")
+  ) {
+
+    filtered = filtered.filter(
+      (p) => p.price > 3000
+    );
+  }
+
+  // LIMIT PRODUCTS
+  const topProducts =
+    filtered.slice(0, 3);
+
+  let aiReply = "";
+
+  if (topProducts.length > 0) {
+
+    aiReply =
+      `🔥 I found ${topProducts.length} premium recommendations:\n\n` +
+
+      topProducts.map((p, index) => (
+
+        `${index + 1}. ${p.name} — ₹${p.price}`
+
+      )).join("\n");
+
+  } else {
+
+    aiReply =
+      "😭 No matching products found right now. Try searching for sneakers, electronics, beauty, sports or premium products.";
+  }
+
+if (detectedCategory) {
+
+  setLastCategory(
+    detectedCategory
+  );
+}
+
+const aiMessage = {
+  role: "ai",
+  text: aiReply,
+  products: topProducts,
+};
+
+setThinking(true);
+
+setTimeout(() => {
+
+  setMessages((prev) => [
+    ...prev,
+    userMessage,
+    aiMessage,
+  ]);
+
+  setThinking(false);
+
+}, 1200);
+
+setInput("");
+
+return;
+
+
+
+ 
+};
 
   return (
 
@@ -146,7 +361,45 @@ function App() {
         }}
       />
 
-      <div className="min-h-screen bg-[#f5f7fb] flex flex-col">
+      <div
+
+  onMouseMove={(e) => {
+
+    setCursorGlow({
+      x: e.clientX,
+      y: e.clientY,
+    });
+  }}
+
+  className="
+  min-h-screen
+  bg-[#f5f7fb]
+  flex flex-col
+  relative overflow-hidden
+"
+>
+  {/* CURSOR GLOW */}
+<div
+  className="
+  fixed pointer-events-none
+  z-[999]
+
+  w-[300px]
+  h-[300px]
+
+  rounded-full
+
+  bg-blue-400/20
+
+  blur-[120px]
+
+  transition-transform duration-100
+  "
+  style={{
+    left: cursorGlow.x - 150,
+    top: cursorGlow.y - 150,
+  }}
+/>
 
         <Navbar />
 
@@ -232,8 +485,8 @@ function App() {
           <div
             className="
             max-w-7xl mx-auto
-            px-6 py-16
-            grid md:grid-cols-4 gap-10
+            px-10 py-20
+            grid md:grid-cols-4 gap-16
           "
           >
 
@@ -241,12 +494,19 @@ function App() {
             <div>
 
               <h1
-                className="
-                text-3xl font-extrabold mb-4
-                bg-gradient-to-r
-                from-white to-gray-400
-                bg-clip-text text-transparent
-              "
+               className="
+text-5xl
+font-black
+mb-5
+
+bg-gradient-to-r
+from-white
+via-gray-300
+to-gray-500
+
+bg-clip-text
+text-transparent
+"
               >
                 Cartify 🛍️
               </h1>
@@ -256,9 +516,10 @@ function App() {
                 text-gray-400 leading-7
               "
               >
-                Premium multi-vendor ecommerce
-                platform built for modern shopping
-                experiences.
+                Premium marketplace connecting
+customers with verified sellers,
+luxury products and a next-generation
+shopping experience.
               </p>
 
               <div
@@ -369,12 +630,28 @@ function App() {
 
             {/* NEWSLETTER */}
             <div>
-
+<div
+  className="
+  bg-gradient-to-r
+  from-indigo-500/10
+  to-blue-500/10
+  border border-white/10
+  rounded-2xl
+  p-4
+  mb-5
+"
+>
+  <p className="text-sm text-gray-300">
+    🚀 Join 10,000+ shoppers receiving
+    exclusive product drops.
+  </p>
+</div>
               <h2
                 className="
                 text-xl font-bold mb-5
               "
               >
+    
                 Stay Updated ✨
               </h2>
 
@@ -411,7 +688,10 @@ function App() {
 
                 <button
                   className="
-                  bg-white text-black
+                 bg-gradient-to-r
+from-blue-600
+to-indigo-600
+text-white
 
                   py-3 rounded-xl
                   font-semibold
@@ -427,7 +707,51 @@ function App() {
               </div>
             </div>
           </div>
+<div
+  className="
+  border-t border-white/10
 
+  py-8
+
+  max-w-7xl mx-auto
+
+  grid grid-cols-2 md:grid-cols-4
+
+  gap-6
+
+  text-center
+"
+>
+
+  <div>
+    <p className="text-2xl">🚚</p>
+    <p className="text-sm text-gray-400">
+      Fast Delivery
+    </p>
+  </div>
+
+  <div>
+    <p className="text-2xl">🔒</p>
+    <p className="text-sm text-gray-400">
+      Secure Payments
+    </p>
+  </div>
+
+  <div>
+    <p className="text-2xl">↩️</p>
+    <p className="text-sm text-gray-400">
+      Easy Returns
+    </p>
+  </div>
+
+  <div>
+    <p className="text-2xl">⭐</p>
+    <p className="text-sm text-gray-400">
+      Premium Experience
+    </p>
+  </div>
+
+</div>
           {/* BOTTOM */}
           <div
             className="
@@ -554,7 +878,10 @@ function App() {
             {/* HEADER */}
             <div
               className="
-              bg-black text-white
+             bg-gradient-to-r
+from-black
+via-gray-900
+to-indigo-900 text-white
 
               p-5
 
@@ -572,13 +899,29 @@ function App() {
                   Cartify AI ✨
                 </h2>
 
-                <p
-                  className="
-                  text-sm text-gray-300
-                "
-                >
-                  Premium Shopping Assistant
-                </p>
+               
+                
+                  <div className="flex items-center gap-2">
+
+  <div
+    className="
+    w-2 h-2
+    bg-green-400
+    rounded-full
+    animate-pulse
+  "
+  />
+
+  <p
+    className="
+    text-sm text-gray-300
+  "
+  >
+    AI Online • Premium Shopping Assistant
+  </p>
+
+</div>
+                
               </div>
 
               <button
@@ -596,47 +939,252 @@ function App() {
               </button>
             </div>
 
-            {/* CHAT */}
-            <div
-              className="
-              flex-1 overflow-y-auto
+  {/* CHAT */}
+<div
+  className="
+  px-4 py-3
 
-              p-5 space-y-4
+  flex flex-wrap gap-2
+
+  border-b
+"
+>
+
+  {[
+    "Best Sneakers",
+    "Premium Products",
+    "Electronics",
+    "Beauty Products",
+  ].map((item) => (
+
+    <button
+      key={item}
+
+      onClick={() => {
+
+  setInput(item);
+
+  setTimeout(() => {
+    handleAI();
+  }, 100);
+
+}}
+      className="
+      px-4 py-2
+
+      bg-gray-100
+
+      rounded-full
+
+      text-xs font-semibold
+
+      hover:bg-black
+      hover:text-white
+
+      transition-all
+    "
+    >
+      {item}
+    </button>
+
+  ))}
+
+</div>
+<div
+  className="
+  flex-1 overflow-y-auto
+  p-5 space-y-4
+"
+>
+<div
+  className="
+  bg-gradient-to-r
+  from-indigo-50
+  to-blue-50
+
+  p-4
+
+  rounded-2xl
+
+  border border-indigo-100
+"
+>
+
+  <h3
+    className="
+    font-black
+    text-lg
+  "
+  >
+    👋 Welcome to Cartify AI
+  </h3>
+
+  <p
+    className="
+    text-sm text-gray-600 mt-1
+  "
+  >
+    Ask for products, budgets,
+    categories and recommendations.
+  </p>
+
+</div>
+  {messages.map((msg, i) => (
+
+    <div
+      key={i}
+
+      className={`
+      max-w-[85%]
+      p-4 rounded-3xl
+      text-sm leading-7
+      shadow-lg
+
+      ${
+        msg.role === "user"
+
+          ? `
+           bg-gradient-to-r
+from-black
+via-gray-900
+to-indigo-900
+text-white
+            ml-auto
+          `
+
+          : `
+            bg-gray-100 text-gray-800
+          `
+      }
+    `}
+    >
+
+      <div className="whitespace-pre-line">
+        {msg.text}
+      </div>
+
+      {/* PRODUCTS */}
+      {msg.products?.length > 0 && (
+
+        <div className="mt-4 space-y-3">
+
+          {msg.products.map((product) => (
+
+            <div
+              key={product._id}
+
+              className="
+              bg-white rounded-2xl
+              border border-gray-200
+              overflow-hidden
+              shadow-md
             "
             >
 
-              {messages.map((msg, i) => (
+              <img
+                src={product.image}
+                alt={product.name}
 
-                <div
-                  key={i}
+                className="
+                w-full h-32 object-cover
+              "
+              />
 
-                  className={`
-                  max-w-[85%]
+              <div className="p-3">
 
-                  p-4 rounded-3xl
-
-                  text-sm leading-7
-
-                  shadow-lg
-
-                  ${
-                    msg.role === "user"
-
-                      ? `
-                        bg-black text-white
-                        ml-auto
-                      `
-
-                      : `
-                        bg-gray-100 text-gray-800
-                      `
-                  }
-                `}
+                <h3
+                  className="
+                  font-bold text-sm text-black
+                "
                 >
-                  {msg.text}
-                </div>
-              ))}
+                  {product.name}
+                </h3>
+
+                <p
+                  className="
+                  text-lg font-black mt-1
+                "
+                >
+                  ₹{product.price}
+                </p>
+
+                <button
+                  onClick={() =>
+                    addToCart(product)
+                  }
+
+                  className="
+                  mt-3 w-full py-2 rounded-xl
+
+                 bg-gradient-to-r
+from-black
+via-gray-900
+to-indigo-900 text-white
+
+                  text-sm font-semibold
+
+                  hover:scale-[1.02]
+
+                  transition-all
+                "
+                >
+                  Add to Cart 🛒
+                </button>
+              </div>
             </div>
+          ))}
+        </div>
+      )}
+    </div>
+  ))}
+
+  {/* THINKING */}
+  {thinking && (
+
+    <div
+      className="
+      bg-gray-100 text-gray-800
+      p-4 rounded-3xl
+      text-sm shadow-lg
+      max-w-[85%]
+    "
+    >
+
+      <div className="flex gap-1 items-center">
+
+        <span>
+          Cartify AI is thinking
+        </span>
+
+        <div className="flex gap-1">
+
+          <span className="animate-bounce">
+            .
+          </span>
+
+          <span
+            className="animate-bounce"
+            style={{
+              animationDelay: "0.2s",
+            }}
+          >
+            .
+          </span>
+
+          <span
+            className="animate-bounce"
+            style={{
+              animationDelay: "0.4s",
+            }}
+          >
+            .
+          </span>
+        </div>
+      </div>
+    </div>
+  )}
+
+</div>
 
             {/* INPUT */}
             <div
@@ -677,7 +1225,30 @@ function App() {
                 transition-all duration-300
               "
               />
+<button
+  onClick={startListening}
 
+  className={`
+  px-4 rounded-2xl
+
+  ${
+    listening
+
+      ? `
+        bg-red-500
+        animate-pulse
+      `
+
+      : `
+        bg-gray-200
+      `
+  }
+
+  transition-all duration-300
+`}
+>
+  🎤
+</button>
               <button
                 onClick={handleAI}
 

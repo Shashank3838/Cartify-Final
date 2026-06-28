@@ -93,17 +93,42 @@ function Orders() {
     setCancellingId(null);
   };
 
-  const requestReturn = async (id) => {
-    setReturningId(id);
-    await fetch(`${import.meta.env.VITE_API_URL}/api/orders/return/${id}`, {
+ 
+
+const requestReturn = async (id) => {
+  setReturningId(id);
+
+  await fetch(
+    `${import.meta.env.VITE_API_URL}/api/orders/return/${id}`,
+    {
       method: "PUT",
       headers: {
-        Authorization: "Bearer " + localStorage.getItem("token"),
+        Authorization:
+          "Bearer " + localStorage.getItem("token"),
       },
-    });
-    fetchOrders();
-    setReturningId(null);
-  };
+    }
+  );
+
+  fetchOrders();
+
+  setReturningId(null);
+};
+
+const totalSpent = orders.reduce(
+  (sum, order) => sum + (order.totalPrice || 0),
+  0
+);
+
+const deliveredOrders = orders.filter(
+  (order) => order.status === "delivered"
+).length;
+
+const activeOrders = orders.filter(
+  (order) =>
+    ["pending", "paid", "shipped"].includes(order.status)
+).length;
+
+
 
   const statusBadge = (status) => {
     const styles = {
@@ -118,14 +143,95 @@ function Orders() {
 
     return (
       <span className={`px-3 py-1 rounded-full text-xs font-semibold ${styles[status]}`}>
-        {status.replace("_", " ").toUpperCase()}
+        {
+  {
+    pending: "⏳ PENDING",
+    paid: "💳 PAID",
+    shipped: "🚚 SHIPPED",
+    delivered: "✅ DELIVERED",
+    cancelled: "❌ CANCELLED",
+    return_requested: "🔁 RETURN REQUESTED",
+    refunded: "💰 REFUNDED",
+  }[status]
+}
       </span>
     );
   };
 
   return (
-    <div className="p-8 bg-gray-100 min-h-screen">
-      <h1 className="text-3xl font-bold mb-8">My Orders 🧾</h1>
+    <div className="pt-40 px-8 pb-8 bg-gray-100 min-h-screen">
+      <div
+  className="
+  bg-gradient-to-r
+  from-indigo-900
+  via-black
+  to-indigo-900
+
+  text-white
+
+  p-8
+
+  rounded-[35px]
+
+  mb-10
+"
+>
+  <p className="uppercase tracking-[4px] text-gray-300">
+    Order Center
+  </p>
+
+  <h1 className="text-5xl font-black mt-2">
+    My Orders 📦
+  </h1>
+
+  <p className="text-gray-300 mt-3">
+    Track purchases, deliveries and returns.
+  </p>
+</div>
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10">
+
+  <div className="bg-white p-5 rounded-3xl shadow-md">
+    <p className="text-gray-500 text-sm">
+      Total Orders
+    </p>
+
+    <h2 className="text-3xl font-black mt-2">
+      {orders.length}
+    </h2>
+  </div>
+
+  <div className="bg-white p-5 rounded-3xl shadow-md">
+    <p className="text-gray-500 text-sm">
+      Total Spent
+    </p>
+
+    <h2 className="text-3xl font-black mt-2">
+      ₹{totalSpent}
+    </h2>
+  </div>
+
+  <div className="bg-white p-5 rounded-3xl shadow-md">
+    <p className="text-gray-500 text-sm">
+      Delivered
+    </p>
+
+    <h2 className="text-3xl font-black mt-2 text-green-600">
+      {deliveredOrders}
+    </h2>
+  </div>
+
+  <div className="bg-white p-5 rounded-3xl shadow-md">
+    <p className="text-gray-500 text-sm">
+      Active
+    </p>
+
+    <h2 className="text-3xl font-black mt-2 text-blue-600">
+      {activeOrders}
+    </h2>
+  </div>
+
+</div>
 
       {loading ? (
         <p>Loading...</p>
@@ -163,14 +269,73 @@ function Orders() {
             <div className="mt-5 border-t pt-4">
               {order.products?.map((item, index) => (
                 <div
-                  key={index}
-                  className="flex justify-between py-2 text-sm"
-                >
-                  <span>{item.name}</span>
-                  <span>
-                    ₹ {item.price} × {item.quantity}
-                  </span>
-                </div>
+  key={index}
+  className="
+  flex
+  items-center
+  justify-between
+
+  py-3
+
+  border-b
+  last:border-b-0
+"
+>
+
+  <div className="flex items-center gap-4">
+
+    <img
+      src={
+        item.image ||
+        item.imageUrl ||
+        "/placeholder.png"
+      }
+      alt={item.name}
+      className="
+      w-16
+      h-16
+
+      object-cover
+
+      rounded-xl
+
+      border
+    "
+    />
+
+    <div>
+
+      <h3
+        className="
+        font-semibold
+      "
+      >
+        {item.name}
+      </h3>
+
+      <p
+        className="
+        text-sm
+        text-gray-500
+      "
+      >
+        Quantity: {item.quantity}
+      </p>
+
+    </div>
+
+  </div>
+
+  <p
+    className="
+    font-bold
+    text-lg
+    "
+  >
+    ₹ {item.price}
+  </p>
+
+</div>
               ))}
             </div>
 

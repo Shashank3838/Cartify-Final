@@ -16,11 +16,15 @@ router.get(
   "/my-orders",
   authMiddleware,
   async (req, res) => {
+
     try {
 
-      const orders = await Order.find({
-        user: req.user.id,
-      }).sort({ createdAt: -1 });
+      const orders =
+        await Order.find({
+          user: req.user.id,
+        }).sort({
+          createdAt: -1
+        });
 
       res.json(orders);
 
@@ -45,6 +49,7 @@ router.post(
   "/",
   authMiddleware,
   async (req, res) => {
+
     try {
 
       const {
@@ -57,6 +62,7 @@ router.post(
         !products ||
         products.length === 0
       ) {
+
         return res.status(400).json({
           message:
             "No products provided",
@@ -83,9 +89,15 @@ router.post(
 
         orderProducts.push({
 
+          // 🔥 PRODUCT
           product:
             productData._id,
 
+          // 🔥 SELLER
+          seller:
+            productData.seller,
+
+          // 🔥 SNAPSHOT
           name:
             productData.name,
 
@@ -98,6 +110,9 @@ router.post(
           category:
             productData.category,
 
+          brand:
+            productData.brand,
+
           quantity:
             item.quantity,
         });
@@ -106,6 +121,7 @@ router.post(
       if (
         orderProducts.length === 0
       ) {
+
         return res.status(400).json({
           message:
             "No valid products found",
@@ -149,6 +165,7 @@ router.post(
       }
 
       res.status(201).json({
+
         message:
           "Order placed successfully 🎉",
 
@@ -176,6 +193,7 @@ router.put(
   "/cancel/:id",
   authMiddleware,
   async (req, res) => {
+
     try {
 
       const order =
@@ -184,6 +202,7 @@ router.put(
         );
 
       if (!order) {
+
         return res.status(404).json({
           message:
             "Order not found",
@@ -194,6 +213,7 @@ router.put(
         order.user.toString() !==
         req.user.id
       ) {
+
         return res.status(403).json({
           message:
             "Not authorized",
@@ -205,6 +225,7 @@ router.put(
           "pending" &&
         order.status !== "paid"
       ) {
+
         return res.status(400).json({
           message:
             "Only pending or paid orders can be cancelled",
@@ -218,6 +239,7 @@ router.put(
         order.paymentStatus ===
         "success"
       ) {
+
         order.paymentStatus =
           "refunded";
       }
@@ -225,6 +247,7 @@ router.put(
       await order.save();
 
       res.json({
+
         message:
           "Order cancelled successfully",
 
@@ -252,6 +275,7 @@ router.put(
   "/return/:id",
   authMiddleware,
   async (req, res) => {
+
     try {
 
       const order =
@@ -260,6 +284,7 @@ router.put(
         );
 
       if (!order) {
+
         return res.status(404).json({
           message:
             "Order not found",
@@ -270,6 +295,7 @@ router.put(
         order.user.toString() !==
         req.user.id
       ) {
+
         return res.status(403).json({
           message:
             "Not authorized",
@@ -280,6 +306,7 @@ router.put(
         order.status !==
         "delivered"
       ) {
+
         return res.status(400).json({
           message:
             "Only delivered orders can be returned",
@@ -292,6 +319,7 @@ router.put(
       await order.save();
 
       res.json({
+
         message:
           "Return request submitted",
 
@@ -313,12 +341,143 @@ router.put(
 );
 
 // =====================================
+// 🔥 SELLER ORDERS
+// =====================================
+router.get(
+  "/seller-orders",
+  authMiddleware,
+  async (req, res) => {
+
+    try {
+
+      console.log(
+        "🔥 SELLER USER:",
+        req.user
+      );
+
+     const sellerId =
+(
+  req.user._id ||
+  req.user.id ||
+  req.user.userId
+)?.toString();
+      // 🔥 GET ALL ORDERS
+      const orders =
+        await Order.find()
+          .populate(
+            "user",
+            "name email"
+          )
+          .sort({
+            createdAt: -1
+          });
+
+      console.log(
+        "🔥 TOTAL ORDERS:",
+        orders.length
+      );
+
+      // 🔥 FILTER SELLER PRODUCTS
+      const sellerOrders =
+        orders
+          .map((order) => {
+
+            const sellerProducts =
+              order.products.filter(
+                (item) => {
+
+                  console.log(
+                    "🔥 ITEM SELLER:",
+                    item.seller?.toString()
+                  );
+
+                  console.log(
+                    "🔥 CURRENT SELLER:",
+                    sellerId
+                  );
+
+                  return (
+                    item.seller
+                      ?.toString() ===
+                    sellerId
+                  );
+                }
+              );
+
+            // 🔥 SKIP EMPTY
+            if (
+              sellerProducts.length === 0
+            ) {
+              return null;
+            }
+
+            return {
+
+              _id: order._id,
+
+              customer:
+                order.user,
+
+              products:
+                sellerProducts,
+
+              totalPrice:
+                sellerProducts.reduce(
+                  (acc, item) =>
+                    acc +
+                    item.price *
+                      item.quantity,
+                  0
+                ),
+
+              paymentStatus:
+                order.paymentStatus,
+
+              status:
+                order.status,
+
+              shippingAddress:
+                order.shippingAddress,
+
+              createdAt:
+                order.createdAt
+            };
+          })
+
+          .filter(Boolean);
+
+      console.log(
+        "🔥 FINAL SELLER ORDERS:",
+        sellerOrders
+      );
+
+      res.json(
+        sellerOrders
+      );
+
+    } catch (error) {
+
+      console.error(
+        "❌ SELLER ORDERS ERROR:",
+        error
+      );
+
+      res.status(500).json({
+        error:
+          error.message
+      });
+    }
+  }
+);
+
+// =====================================
 // 🔥 ADMIN GET ALL ORDERS
 // =====================================
 router.get(
   "/",
   authMiddleware,
   async (req, res) => {
+
     try {
 
       if (
@@ -326,6 +485,7 @@ router.get(
           ?.toLowerCase() !==
         "admin"
       ) {
+
         return res.status(403).json({
           message:
             "Admin access only",
@@ -334,7 +494,9 @@ router.get(
 
       const orders =
         await Order.find()
-          .sort({ createdAt: -1 });
+          .sort({
+            createdAt: -1
+          });
 
       res.json(orders);
 
@@ -359,6 +521,7 @@ router.put(
   "/:id/status",
   authMiddleware,
   async (req, res) => {
+
     try {
 
       if (
@@ -366,6 +529,7 @@ router.put(
           ?.toLowerCase() !==
         "admin"
       ) {
+
         return res.status(403).json({
           message:
             "Admin access only",
@@ -381,6 +545,7 @@ router.put(
         );
 
       if (!order) {
+
         return res.status(404).json({
           message:
             "Order not found",
@@ -392,6 +557,7 @@ router.put(
       if (
         status === "refunded"
       ) {
+
         order.paymentStatus =
           "refunded";
       }
@@ -399,6 +565,7 @@ router.put(
       if (
         status === "delivered"
       ) {
+
         order.deliveredAt =
           new Date();
       }
@@ -406,6 +573,7 @@ router.put(
       await order.save();
 
       res.json({
+
         message:
           "Order status updated",
 

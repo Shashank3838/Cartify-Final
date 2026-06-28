@@ -13,10 +13,24 @@ const fileInputRef = useRef();
   const [stock, setStock] = useState(1);
 
   const [products, setProducts] = useState([]);
-
+const [searchTerm, setSearchTerm] =
+  useState("");
   const [sellerOrders, setSellerOrders] =
     useState([]);
+useEffect(() => {
 
+  const revenue = sellerOrders.reduce(
+    (acc, order) =>
+      acc + Number(order.totalPrice || 0),
+    0
+  );
+
+  setStats(prev => ({
+    ...prev,
+    revenue,
+  }));
+
+}, [sellerOrders]);
   const [ordersLoading, setOrdersLoading] =
     useState(true);
 
@@ -62,17 +76,8 @@ const res = await fetch(
     },
   }
 );
-      const text = await res.text();
+   const data = await res.json();
 
-console.log("RAW RESPONSE:", text);
-
-let data;
-
-try {
-  data = JSON.parse(text);
-} catch (err) {
-  console.log("❌ NOT JSON RESPONSE");
-}
 console.log(
   "🔥 SELLER ORDERS RESPONSE:",
   data
@@ -128,18 +133,12 @@ const pending = safeData.filter(
   (p) => p.status !== "approved"
 ).length;
 
-const revenue = safeData.reduce(
-  (acc, item) =>
-    acc + Number(item.price || 0),
-  0
-);
-
-setStats({
+setStats(prev => ({
+  ...prev,
   total: safeData.length,
   approved,
   pending,
-  revenue,
-});
+}));
     };
 
   useEffect(() => {
@@ -242,9 +241,12 @@ const res = await fetch(
       
     
 
-    const data = await res.json();
+  const data = await res.json();
 
-    console.log("🔥 PRODUCT CREATED:", data);
+console.log(
+  "🔥 PRODUCT CREATED:",
+  data
+);
 
     setName("");
     setPrice("");
@@ -260,13 +262,24 @@ const res = await fetch(
 
     fetchMyProducts();
 
-  } catch (error) {
+  }catch (error) {
 
-    console.log(
-      "❌ PRODUCT CREATE ERROR:",
-      error
-    );
-  }
+  console.log(
+    "❌ FULL ERROR:",
+    error
+  );
+
+  console.log(
+    "❌ RESPONSE:",
+    error.response
+  );
+
+  console.log(
+    "❌ RESPONSE DATA:",
+    error.response?.data
+  );
+
+}
 };
 
   // =====================================
@@ -337,7 +350,7 @@ fetchMyProducts();
 
   return (
 
-    <div className="min-h-screen bg-[#f5f7fb] px-6 py-8">
+    <div className="min-h-screen bg-[#f5f7fb] px-6 py-8 pt-36">
 
       <div className="max-w-7xl mx-auto">
 
@@ -354,7 +367,39 @@ fetchMyProducts();
           px-10 py-16 mb-12
         "
         >
+<div
+  className="
+  absolute
+  -top-24
+  -right-24
 
+  w-[450px]
+  h-[450px]
+
+  bg-blue-500/20
+
+  rounded-full
+
+  blur-3xl
+"
+/>
+
+<div
+  className="
+  absolute
+  bottom-0
+  left-0
+
+  w-[300px]
+  h-[300px]
+
+  bg-purple-500/10
+
+  rounded-full
+
+  blur-3xl
+"
+/>
           <div className="relative z-10">
 
             <p
@@ -379,16 +424,34 @@ fetchMyProducts();
               Seller Dashboard 👑
             </h1>
 
-            <p
-              className="
-              text-gray-300 text-lg
+           <p
+  className="
+  text-gray-300 text-lg
 
-              mt-6 max-w-2xl leading-8
-            "
-            >
-              Manage products and grow your
-              ecommerce business with Cartify.
-            </p>
+  mt-6 max-w-3xl leading-8
+"
+>
+  Welcome back! 🚀
+
+  You currently have
+  {" "}
+  <span className="font-bold text-white">
+    {stats.total}
+  </span>
+  {" "}products,
+  {" "}
+  <span className="font-bold text-white">
+    {sellerOrders.length}
+  </span>
+  {" "}orders and
+  {" "}
+  <span className="font-bold text-green-400">
+    ₹{stats.revenue}
+  </span>
+  {" "}in revenue.
+
+  Keep growing your business with Cartify.
+</p>
           </div>
         </div>
 
@@ -422,10 +485,10 @@ fetchMyProducts();
             },
 
             {
-              title: "Revenue",
-              value: `₹${stats.revenue}`,
-              icon: "💰",
-            },
+  title: "Revenue",
+  value: `₹${stats.revenue}`,
+  icon: "💰",
+},
 
             {
               title: "Orders",
@@ -438,11 +501,17 @@ fetchMyProducts();
             <div
               key={i}
 
-              className="
-              bg-white rounded-[30px]
+             className="
+bg-white rounded-[30px]
+p-7 shadow-md
 
-              p-7 shadow-md
-            "
+transition-all duration-500
+
+hover:-translate-y-2
+hover:shadow-2xl
+
+cursor-pointer
+"
             >
 
               <div
@@ -487,15 +556,366 @@ fetchMyProducts();
           ))}
         </div>
 
-        {/* MAIN GRID */}
-        <div
-          className="
-          grid grid-cols-1
-          lg:grid-cols-3
+{/* RECENT ACTIVITY */}
+<div
+  className="
+  bg-white rounded-[35px]
+  p-8 mb-10
+  shadow-md
+"
+>
+  <div className="flex items-center justify-between mb-6">
+    <div>
+      <p
+        className="
+        uppercase tracking-[4px]
+        text-xs text-gray-400
+        font-bold
+      "
+      >
+        Live Activity
+      </p>
 
-          gap-10 items-start
-        "
-        >
+      <h2
+        className="
+        text-3xl font-black mt-2
+      "
+      >
+        Recent Orders ⚡
+      </h2>
+    </div>
+
+    <div
+      className="
+      w-14 h-14 rounded-2xl
+      bg-black text-white
+      flex items-center justify-center
+      text-2xl
+    "
+    >
+      🔔
+    </div>
+  </div>
+
+  {sellerOrders.length === 0 ? (
+
+    <p className="text-gray-500">
+      No recent activity yet.
+    </p>
+
+  ) : (
+
+    <div className="space-y-4">
+
+      {sellerOrders
+        .slice(0, 5)
+        .map((order) => (
+
+          <div
+            key={order._id}
+            className="
+            flex items-center
+            justify-between
+
+            border rounded-2xl
+
+            p-4
+          "
+          >
+            <div>
+              <p className="font-bold">
+                🛒 New Order Received
+              </p>
+
+              <p className="text-sm text-gray-500">
+                {order.customer?.name}
+              </p>
+            </div>
+
+            <div
+              className="
+              px-4 py-2
+              rounded-full
+
+              bg-green-100
+              text-green-700
+
+              font-bold
+            "
+            >
+              ₹{order.totalPrice}
+            </div>
+          </div>
+      ))}
+    </div>
+  )}
+</div>
+
+{/* TOP PRODUCT */}
+<div
+  className="
+  bg-gradient-to-br
+  from-yellow-50
+  to-orange-50
+
+  rounded-[35px]
+  p-8
+  mb-10
+
+  border border-yellow-200
+"
+>
+  <div className="flex items-center justify-between">
+
+    <div>
+
+      <p
+        className="
+        uppercase tracking-[4px]
+        text-xs text-gray-400
+        font-bold
+      "
+      >
+        Best Performer
+      </p>
+
+      <h2
+        className="
+        text-3xl font-black
+        mt-2
+      "
+      >
+        Top Selling Product 🏆
+      </h2>
+
+      <p
+        className="
+        text-gray-600 mt-3
+      "
+      >
+        {products.length > 0
+          ? products[0].name
+          : "No Products"}
+      </p>
+
+      <p
+        className="
+        text-4xl font-black
+        mt-4
+      "
+      >
+        ₹
+        {products.length > 0
+          ? products[0].price
+          : 0}
+      </p>
+    </div>
+
+    <div
+      className="
+      text-7xl
+    "
+    >
+      🏆
+    </div>
+
+  </div>
+</div>
+
+{/* QUICK INSIGHTS */}
+<div
+  className="
+  bg-gradient-to-br
+  from-indigo-50
+  to-blue-50
+
+  rounded-[35px]
+  p-8
+  mb-10
+
+  border border-indigo-100
+"
+>
+
+  <p
+    className="
+    uppercase tracking-[4px]
+    text-xs text-gray-400
+    font-bold
+  "
+  >
+    Insights
+  </p>
+
+  <h2
+    className="
+    text-3xl font-black mt-2
+    mb-6
+  "
+  >
+    Business Insights 🧠
+  </h2>
+
+  <div className="space-y-4">
+
+    <div className="bg-white rounded-2xl p-4">
+      📦 Total Products:
+      <span className="font-black ml-2">
+        {stats.total}
+      </span>
+    </div>
+
+    <div className="bg-white rounded-2xl p-4">
+      🧾 Total Orders:
+      <span className="font-black ml-2">
+        {sellerOrders.length}
+      </span>
+    </div>
+
+    <div className="bg-white rounded-2xl p-4">
+      💰 Revenue Generated:
+      <span className="font-black ml-2">
+        ₹{stats.revenue}
+      </span>
+    </div>
+
+    <div className="bg-white rounded-2xl p-4">
+      ✅ Approved Products:
+      <span className="font-black ml-2">
+        {stats.approved}
+      </span>
+    </div>
+
+  </div>
+
+</div>
+
+{/* SELLER PROFILE */}
+<div
+  className="
+  bg-white
+  rounded-[35px]
+  p-8
+  mb-10
+  shadow-md
+"
+>
+
+  <div className="flex items-center gap-6">
+
+    <div
+      className="
+      w-24 h-24
+      rounded-full
+
+      bg-gradient-to-br
+      from-black
+      to-gray-700
+
+      text-white
+
+      flex items-center
+      justify-center
+
+      text-4xl
+      font-black
+    "
+    >
+      👤
+    </div>
+
+    <div>
+
+      <p
+        className="
+        uppercase tracking-[4px]
+        text-xs text-gray-400
+        font-bold
+      "
+      >
+        Seller Profile
+      </p>
+
+      <h2
+        className="
+        text-3xl font-black
+        mt-2
+      "
+      >
+        Active Seller 🟢
+      </h2>
+
+      <p className="text-gray-500 mt-2">
+        Managing your marketplace business with Cartify.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div
+    className="
+    grid md:grid-cols-4
+    gap-4
+    mt-8
+  "
+  >
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      <p className="text-gray-500">
+        Products
+      </p>
+
+      <h3 className="text-2xl font-black">
+        {stats.total}
+      </h3>
+    </div>
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      <p className="text-gray-500">
+        Orders
+      </p>
+
+      <h3 className="text-2xl font-black">
+        {sellerOrders.length}
+      </h3>
+    </div>
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      <p className="text-gray-500">
+        Revenue
+      </p>
+
+      <h3 className="text-2xl font-black">
+        ₹{stats.revenue}
+      </h3>
+    </div>
+
+    <div className="bg-gray-50 rounded-2xl p-4">
+      <p className="text-gray-500">
+        Status
+      </p>
+
+      <h3 className="text-2xl font-black text-green-600">
+        Active
+      </h3>
+    </div>
+
+  </div>
+
+</div>
+
+       {/* MAIN GRID */}
+<div
+  className="
+  grid grid-cols-1
+  lg:grid-cols-3
+
+  gap-10 items-start
+
+  lg:h-[calc(100vh-120px)]
+"
+>
 
           {/* LEFT SIDE */}
           <div
@@ -811,8 +1231,17 @@ fetchMyProducts();
             </form>
           </div>
 
-          {/* RIGHT SIDE */}
-          <div className="lg:col-span-2">
+         {/* RIGHT SIDE */}
+<div
+  className="
+  lg:col-span-2
+
+  lg:h-full
+  lg:overflow-y-auto
+
+  pr-2
+"
+>
 
             {/* TABS */}
             <div className="flex gap-4 mb-10">
@@ -840,7 +1269,7 @@ fetchMyProducts();
                   }
                 `}
               >
-                Products 📦
+                Products 📦 ({products.length})
               </button>
 
               <button
@@ -866,25 +1295,62 @@ fetchMyProducts();
                   }
                 `}
               >
-                Orders 🧾
+                Orders 🧾 ({sellerOrders.length})
               </button>
             </div>
 
             {/* PRODUCTS TAB */}
             {activeTab === "products" && (
+              <>
+              <div className="mb-8">
 
+  <input
+    type="text"
+    placeholder="🔍 Search products..."
+    value={searchTerm}
+    onChange={(e) =>
+      setSearchTerm(e.target.value)
+    }
+    className="
+    w-full
+    px-6
+    py-5
+    rounded-[25px]
+    bg-white
+    shadow-md
+    text-lg
+    outline-none
+    focus:ring-2
+    focus:ring-blue-500
+  "
+  />
+
+</div>
               <div className="space-y-8">
 
-                {products.map((p) => (
+                {products
+  .filter((p) =>
+    p.name
+      ?.toLowerCase()
+      .includes(searchTerm.toLowerCase())
+  )
+  .map((p) => (
 
                   <div
                     key={p._id}
 
                     className="
-                    bg-white rounded-[35px]
+bg-white rounded-[35px]
 
-                    overflow-hidden shadow-md
-                  "
+overflow-hidden
+
+shadow-md
+
+hover:shadow-2xl
+hover:-translate-y-1
+
+transition-all duration-300
+"
                   >
 
                     {editingId === p._id ? (
@@ -1201,6 +1667,7 @@ fetchMyProducts();
                   </div>
                 ))}
               </div>
+            </>
             )}
 
             {/* ORDERS TAB */}
@@ -1301,7 +1768,14 @@ fetchMyProducts();
                         <div
                           key={order._id}
 
-                          className="p-8"
+                          className="
+p-8
+
+hover:bg-gray-50
+
+transition-all
+duration-300
+"
                         >
 
                           <div
@@ -1375,19 +1849,38 @@ fetchMyProducts();
                                 }
                               </span>
 
-                              <span
-                                className="
-                                px-4 py-2
-                                rounded-full
+                             <span
+  className={`
+  px-4 py-2
+  rounded-full
 
-                                bg-blue-100
-                                text-blue-700
+  text-sm
+  font-semibold
 
-                                text-sm font-semibold
-                              "
-                              >
-                                {order.status}
-                              </span>
+  ${
+    order.status === "delivered"
+      ? "bg-green-100 text-green-700"
+
+      : order.status === "shipped"
+      ? "bg-blue-100 text-blue-700"
+
+      : order.status === "pending"
+      ? "bg-yellow-100 text-yellow-700"
+
+      : order.status === "cancelled"
+      ? "bg-red-100 text-red-700"
+
+      : "bg-gray-100 text-gray-700"
+  }
+`}
+>
+  {order.status === "delivered" && "🟢 "}
+  {order.status === "shipped" && "🔵 "}
+  {order.status === "pending" && "🟡 "}
+  {order.status === "cancelled" && "🔴 "}
+
+  {order.status}
+</span>
                             </div>
                           </div>
 

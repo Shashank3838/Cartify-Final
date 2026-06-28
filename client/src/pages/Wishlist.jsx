@@ -19,7 +19,7 @@ function Wishlist() {
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen px-6 py-6">
+    <div className="bg-gray-100 min-h-screen px-6 py-6 pt-32">
       <h2 className="text-2xl font-bold mb-6">❤️ My Wishlist</h2>
 
       {wishlist.length === 0 ? (
