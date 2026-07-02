@@ -493,10 +493,14 @@ router.get(
       }
 
       const orders =
-        await Order.find()
-          .sort({
-            createdAt: -1
-          });
+  await Order.find()
+    .populate(
+      "user",
+      "name email"
+    )
+    .sort({
+      createdAt: -1
+    });
 
       res.json(orders);
 

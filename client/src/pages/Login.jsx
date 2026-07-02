@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 function Login() {
 
@@ -23,7 +23,13 @@ function Login() {
     });
 
   const navigate = useNavigate();
+const location = useLocation();
 
+const isAdminLogin =
+  location.pathname === "/admin/login";
+
+const isSellerLogin =
+  location.pathname === "/seller/login";
   const showToast = (
     message,
     type = "success"
@@ -64,10 +70,15 @@ function Login() {
               "application/json",
           },
 
-          body: JSON.stringify({
-            email,
-            password,
-          }),
+         body: JSON.stringify({
+  email,
+  password,
+  expectedRole: isAdminLogin
+    ? "admin"
+    : isSellerLogin
+    ? "seller"
+    : "user",
+}),
         }
       );
 
@@ -88,10 +99,23 @@ function Login() {
           "Login Successful ✨",
           "success"
         );
+       setTimeout(() => {
 
-        setTimeout(() => {
-          navigate("/");
-        }, 1200);
+  if (data.role === "admin") {
+
+    navigate("/admin/dashboard");
+
+  } else if (data.role === "seller") {
+
+    navigate("/seller/dashboard");
+
+  } else {
+
+    navigate("/");
+
+  }
+
+}, 1200);
 
       } else {
 
@@ -460,7 +484,13 @@ function Login() {
               text-[#0f172a]
               mb-2"
             >
-              Login
+              {
+  isAdminLogin
+    ? "Admin Login"
+    : isSellerLogin
+    ? "Seller Login"
+    : "User Login"
+}
             </h2>
 
             <p
@@ -469,7 +499,13 @@ function Login() {
               text-gray-500
               mb-8"
             >
-              Access your account
+              {
+  isAdminLogin
+    ? "Access Admin Dashboard"
+    : isSellerLogin
+    ? "Access Seller Dashboard"
+    : "Access your account"
+}
             </p>
 
             {/* EMAIL */}

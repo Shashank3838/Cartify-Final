@@ -7,6 +7,7 @@ function AdminDashboard() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [view, setView] = useState("products");
+  const [selectedSeller, setSelectedSeller] = useState(null);
   const [error, setError] = useState(null);
 
   // FETCH PRODUCTS
@@ -767,6 +768,26 @@ function AdminDashboard() {
           >
             Orders 🧾 ({orders.length})
           </button>
+          <button
+  onClick={() => setView("seller-management")}
+  className={`px-7 py-3 rounded-2xl font-bold transition-all ${
+    view === "seller-management"
+      ? "bg-black text-white shadow-xl"
+      : "bg-white hover:bg-gray-100"
+  }`}
+>
+  Seller Management 👨‍💼
+</button>
+
+
+        <button
+  onClick={() => window.location.href = "/inventory"}
+className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray-100"
+>
+  Inventory Manager 📦
+</button>
+
+
         </div>
 
         {/* ERROR */}
@@ -1245,6 +1266,272 @@ function AdminDashboard() {
             </div>
           )
         )}
+  {/* SELLER MANAGEMENT */}
+
+{view === "seller-management" && (
+
+<div
+className="
+bg-white
+rounded-[35px]
+p-8
+shadow-lg
+"
+>
+
+<h2
+className="
+text-4xl
+font-black
+mb-8
+"
+>
+Seller Management 👨‍💼
+</h2>
+
+<div
+className="
+overflow-x-auto
+"
+>
+
+<table
+className="
+w-full
+"
+>
+
+<thead>
+
+<tr
+className="
+border-b
+"
+>
+
+<th className="text-left py-4">
+Seller
+</th>
+
+<th className="text-left py-4">
+Email
+</th>
+
+<th className="text-center py-4">
+Products
+</th>
+
+<th className="text-center py-4">
+Approved
+</th>
+
+<th className="text-center py-4">
+Pending
+</th>
+
+<th className="text-center py-4">
+Rejected
+</th>
+
+<th className="text-center py-4">
+Action
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{Object.values(
+
+products.reduce((acc, product) => {
+
+const seller = product.seller;
+
+if (!seller) return acc;
+
+if (!acc[seller._id]) {
+
+acc[seller._id] = {
+
+...seller,
+
+products: 0,
+
+approved: 0,
+
+pending: 0,
+
+rejected: 0,
+
+};
+
+}
+
+acc[seller._id].products++;
+
+if (product.status === "approved")
+acc[seller._id].approved++;
+
+if (product.status === "pending")
+acc[seller._id].pending++;
+
+if (product.status === "rejected")
+acc[seller._id].rejected++;
+
+return acc;
+
+}, {})
+
+).map((seller)=>(
+
+<tr
+key={seller._id}
+className="
+border-b
+"
+>
+
+<td className="py-5">
+{seller.name}
+</td>
+
+<td>
+{seller.email}
+</td>
+
+<td className="text-center">
+{seller.products}
+</td>
+
+<td className="text-center">
+{seller.approved}
+</td>
+
+<td className="text-center">
+{seller.pending}
+</td>
+
+<td className="text-center">
+{seller.rejected}
+</td>
+
+<td className="text-center">
+
+<button
+onClick={()=>{
+setSelectedSeller(seller);
+setView("seller-listings");
+}}
+className="
+bg-black
+text-white
+px-5
+py-2
+rounded-xl
+hover:bg-gray-800
+"
+>
+View Listings
+</button>
+
+</td>
+
+</tr>
+
+))
+
+}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+)}
+{/* SELLER LISTINGS */}
+
+{view === "seller-listings" && selectedSeller && (
+
+<div className="bg-white rounded-[35px] p-8 shadow-lg">
+
+<div className="flex justify-between items-center mb-8">
+
+<div>
+
+<h2 className="text-4xl font-black">
+{selectedSeller.name}
+</h2>
+
+<p className="text-gray-500">
+{selectedSeller.email}
+</p>
+
+</div>
+
+<button
+onClick={() => setView("seller-management")}
+className="bg-black text-white px-5 py-3 rounded-xl"
+>
+← Back
+</button>
+
+</div>
+
+<div className="space-y-6">
+
+{products
+
+.filter(
+(product)=>
+product.seller?._id === selectedSeller._id
+)
+
+.map((product)=>(
+
+<div
+key={product._id}
+className="border rounded-2xl p-6 flex justify-between items-center"
+>
+
+<div>
+
+<h2 className="text-2xl font-bold">
+{product.name}
+</h2>
+
+<p className="text-gray-500 mt-2">
+₹{product.price}
+</p>
+
+<p className="mt-2">
+Status :
+<b> {product.status}</b>
+</p>
+
+</div>
+
+<img
+src={product.image}
+alt={product.name}
+className="w-24 h-24 rounded-xl object-cover"
+/>
+
+</div>
+
+))
+
+}
+
+</div>
+
+</div>
+
+)}
       </div>
     </div>
   );

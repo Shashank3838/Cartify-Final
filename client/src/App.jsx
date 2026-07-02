@@ -17,9 +17,9 @@ import Register from "./pages/Register";
 
 import SellerDashboard from "./pages/SellerDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
-
+import Inventory from "./pages/Inventory";
 import MyOrders from "./pages/Orders";
-
+import Accounts from "./pages/Accounts";
 import ProductDetail from "./pages/ProductDetail";
 
 import Wishlist from "./pages/Wishlist";
@@ -438,29 +438,59 @@ return;
               element={<Wishlist />}
             />
 
-            {/* AUTH */}
-            <Route
-              path="/login"
-              element={<Login />}
-            />
+           {/* AUTH */}
 
-            <Route
-              path="/register"
-              element={<Register />}
-            />
+<Route
+  path="/login"
+  element={<Login />}
+/>
 
-            {/* SELLER */}
-            <Route
-              path="/seller"
-              element={<SellerDashboard />}
-            />
+<Route
+  path="/admin/login"
+  element={<Login />}
+/>
 
-            {/* ADMIN */}
-            <Route
-              path="/admin"
-              element={<AdminDashboard />}
-            />
+<Route
+  path="/seller/login"
+  element={<Login />}
+/>
 
+<Route
+  path="/register"
+  element={<Register />}
+/>
+
+{/* SELLER */}
+
+<Route
+  path="/seller"
+  element={<SellerDashboard />}
+/>
+
+<Route
+  path="/seller/dashboard"
+  element={<SellerDashboard />}
+/>
+
+{/* ADMIN */}
+
+<Route
+  path="/admin"
+  element={<AdminDashboard />}
+/>
+
+<Route
+  path="/admin/dashboard"
+  element={<AdminDashboard />}
+/>
+<Route
+  path="/inventory"
+  element={<Inventory />}
+/>
+<Route
+  path="/accounts"
+  element={<Accounts />}
+/>
             {/* ORDERS */}
             <Route
               path="/my-orders"

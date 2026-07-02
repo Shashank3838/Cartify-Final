@@ -179,9 +179,12 @@ router.get(
     try {
 
       const products =
-        await Product.find({
-          seller: req.user.id,
-        });
+  await Product.find({
+    seller: req.user.id,
+  }).populate(
+    "seller",
+    "name email role"
+  );
 
       res.json(products);
 
@@ -347,7 +350,11 @@ router.get(
     try {
 
       const products =
-        await Product.find();
+  await Product.find()
+    .populate(
+      "seller",
+      "name email role"
+    );
 
       res.json(products);
 

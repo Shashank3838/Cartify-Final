@@ -17,6 +17,8 @@ const [searchTerm, setSearchTerm] =
   useState("");
   const [sellerOrders, setSellerOrders] =
     useState([]);
+    const [topProduct, setTopProduct] =
+  useState(null);
 useEffect(() => {
 
   const revenue = sellerOrders.reduce(
@@ -24,7 +26,40 @@ useEffect(() => {
       acc + Number(order.totalPrice || 0),
     0
   );
+const productMap = {};
 
+sellerOrders.forEach((order) => {
+
+  order.products?.forEach((item) => {
+
+    if (!productMap[item.name]) {
+
+      productMap[item.name] = {
+        name: item.name,
+        quantity: 0,
+        revenue: 0,
+      };
+    }
+
+    productMap[item.name].quantity +=
+      item.quantity || 1;
+
+    productMap[item.name].revenue +=
+      (item.price || 0) *
+      (item.quantity || 1);
+
+  });
+
+});
+
+const topSelling =
+  Object.values(productMap)
+    .sort(
+      (a, b) =>
+        b.quantity - a.quantity
+    )[0];
+
+setTopProduct(topSelling || null);
   setStats(prev => ({
     ...prev,
     revenue,
@@ -54,7 +89,7 @@ useEffect(() => {
     pending: 0,
     revenue: 0,
   });
-
+const [sellerInfo, setSellerInfo] = useState(null);
   // =====================================
   // 🔥 FETCH SELLER ORDERS
   // =====================================
@@ -118,7 +153,10 @@ console.log(
     );
 
 const data = await res.json();
-
+console.log("MY PRODUCTS:", data);
+if (data.length > 0) {
+  setSellerInfo(data[0].seller);
+}
 const safeData = Array.isArray(data)
   ? data
   : [];
@@ -693,9 +731,9 @@ cursor-pointer
         text-gray-600 mt-3
       "
       >
-        {products.length > 0
-          ? products[0].name
-          : "No Products"}
+       {topProduct
+  ? topProduct.name
+  : "No Products"}
       </p>
 
       <p
@@ -704,11 +742,19 @@ cursor-pointer
         mt-4
       "
       >
-        ₹
-        {products.length > 0
-          ? products[0].price
-          : 0}
+       ₹
+{topProduct
+  ? topProduct.revenue
+  : 0}
       </p>
+      <p
+  className="
+  text-gray-500 mt-3
+"
+>
+  Sold {topProduct?.quantity || 0}
+  units
+</p>
     </div>
 
     <div
@@ -842,13 +888,12 @@ cursor-pointer
         mt-2
       "
       >
-        Active Seller 🟢
+       {sellerInfo?.name || "Active Seller"} 🟢
       </h2>
 
       <p className="text-gray-500 mt-2">
-        Managing your marketplace business with Cartify.
-      </p>
-
+{sellerInfo?.email}
+</p>
     </div>
 
   </div>

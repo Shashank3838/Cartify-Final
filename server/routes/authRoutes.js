@@ -40,7 +40,7 @@ router.post("/register", async (req, res) => {
 // ================= LOGIN =================
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+   const { email, password, expectedRole } = req.body;
 
     const user = await User.findOne({ email });
     if (!user) {
@@ -51,7 +51,11 @@ router.post("/login", async (req, res) => {
     if (!isMatch) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
-
+if (expectedRole && user.role !== expectedRole) {
+  return res.status(403).json({
+    message: `Please use the ${user.role} login page.`,
+  });
+}
     const token = jwt.sign(
       {
         id: user._id,

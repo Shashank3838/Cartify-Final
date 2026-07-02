@@ -555,6 +555,7 @@ function Navbar() {
             </button>
 
             {/* CART */}
+            {role !== "seller" && role !== "admin" && (
             <button
               onClick={() =>
                 setShowCartDrawer(true)
@@ -571,7 +572,7 @@ function Navbar() {
                 </span>
               )}
             </button>
-
+)}
             {!isLoggedIn ? (
               <>
 
@@ -615,7 +616,7 @@ function Navbar() {
               </>
             ) : (
               <>
-
+{role !== "seller" && role !== "admin" && (
                 <button
                   onClick={() =>
                     navigateWithLoading(
@@ -627,7 +628,8 @@ function Navbar() {
                 >
                   Orders
                 </button>
-
+)}
+{role !== "seller" && role !== "admin" && (
                 <button
                   onClick={() =>
                     navigateWithLoading(
@@ -639,7 +641,7 @@ function Navbar() {
                 >
                   Wishlist
                 </button>
-
+)}
                 {!loading && role && (
                   <>
 
@@ -683,17 +685,7 @@ function Navbar() {
 
                     {role === "admin" && (
                       <>
-                        <button
-                          onClick={() =>
-                            navigateWithLoading(
-                              "/seller"
-                            )
-                          }
-
-                          className={linkStyle("/seller")}
-                        >
-                          Seller
-                        </button>
+                      
 
                         <button
                           onClick={() =>
