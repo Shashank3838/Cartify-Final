@@ -162,8 +162,8 @@ const addCartRef = useRef(null);
   min-h-screen
   bg-[#f5f7fb]
   px-4 sm:px-6
-  pt-36
-  pb-10
+ pt-40 md:pt-44
+pb-10
   relative overflow-hidden
 "
 >
@@ -201,10 +201,10 @@ const addCartRef = useRef(null);
           <div
            className="
   h-fit
-
+mt-4 md:mt-0
   bg-white rounded-[35px]
             shadow-[0_20px_60px_rgba(0,0,0,0.08)]
-            p-6 relative overflow-hidden
+            p-3 md:p-6 relative overflow-hidden
             border border-white/60 backdrop-blur-xl"
           >
 
@@ -239,7 +239,8 @@ const addCartRef = useRef(null);
             <div
               className="relative group
               bg-gradient-to-br from-gray-50 to-gray-100
-              rounded-[30px] p-4
+              rounded-[20px] md:rounded-[30px]
+p-2 md:p-4
               overflow-hidden"
 
 onMouseMove={(e) => {
@@ -336,7 +337,7 @@ onMouseLeave={() => {
 
     className="
     w-full h-auto
-    max-h-[420px]
+    max-h-[280px] md:max-h-[420px]
 
     object-contain
 
@@ -356,7 +357,8 @@ onMouseLeave={() => {
     <div
       className="
       absolute top-5 right-5
-      w-64 h-64
+     hidden md:block
+w-64 h-64
 
       rounded-3xl
       border border-white/40
@@ -455,7 +457,7 @@ onMouseLeave={() => {
           <div
   className="
   flex flex-col gap-6
-  lg:sticky lg:top-28
+  lg:sticky lg:top-36
   h-fit
 "
 >
@@ -463,7 +465,8 @@ onMouseLeave={() => {
             <div
               className="bg-white rounded-[35px]
               shadow-[0_20px_60px_rgba(0,0,0,0.08)]
-              p-8 border border-white/60 backdrop-blur-xl"
+              p-5 md:p-8
+border border-white/60 backdrop-blur-xl"
             >
 
               {/* STOCK */}
@@ -480,7 +483,7 @@ onMouseLeave={() => {
 
               {/* TITLE */}
               <h1
-                className="text-4xl md:text-5xl
+                className="text-2xl sm:text-3xl md:text-5xl
                 font-black text-gray-900 leading-tight"
               >
                 {product.name}
@@ -538,7 +541,7 @@ onMouseLeave={() => {
               {/* PRICE */}
               <div className="mt-8 flex items-end gap-4">
 
-                <h2 className="text-5xl font-black text-black">
+                <h2 className="text-3xl md:text-5xl font-black text-black">
                   ₹{product.price}
                 </h2>
 
@@ -557,7 +560,8 @@ onMouseLeave={() => {
               {/* DESCRIPTION */}
               <div
                 className="mt-8 bg-[#f7f9fc]
-                rounded-[30px] p-6
+                rounded-[24px]
+p-4 md:p-6
                 border border-gray-100"
               >
 
@@ -586,7 +590,7 @@ onMouseLeave={() => {
                         prev > 1 ? prev - 1 : 1
                       )
                     }
-                    className="w-12 h-12 rounded-2xl
+                    className="w-10 h-10 md:w-12 md:h-12 rounded-2xl
                     bg-gray-100 text-xl
                     hover:bg-gray-200 transition"
                   >
@@ -604,7 +608,7 @@ onMouseLeave={() => {
                     onClick={() =>
                       setQuantity((prev) => prev + 1)
                     }
-                    className="w-12 h-12 rounded-2xl
+                    className="w-10 h-10 md:w-12 md:h-12 rounded-2xl
                     bg-gray-100 text-xl
                     hover:bg-gray-200 transition"
                   >
@@ -614,7 +618,9 @@ onMouseLeave={() => {
               </div>
 
               {/* BUTTONS */}
-              <div className="mt-10 grid sm:grid-cols-2 gap-5">
+              <div className="mt-8
+grid grid-cols-1 md:grid-cols-2
+gap-4 md:gap-5">
 
                 <button
                   onClick={() =>
@@ -624,7 +630,8 @@ onMouseLeave={() => {
   })
 }
                   className="group relative overflow-hidden
-                  bg-black text-white py-5 rounded-3xl
+                  bg-black text-white py-4 md:py-5
+rounded-2xl md:rounded-3xl
                   font-bold text-lg
                   hover:scale-[1.03]
                   active:scale-95
@@ -685,7 +692,8 @@ onMouseLeave={() => {
 
                   className="group relative overflow-hidden
                   bg-white border-2 border-black
-                  py-5 rounded-3xl
+                py-4 md:py-5
+rounded-2xl md:rounded-3xl
                   font-bold text-lg
                  hover:bg-black hover:text-white
 
@@ -725,7 +733,8 @@ transition-all duration-300"
       key={i}
 
       className="
-      px-5 py-3 rounded-full
+      px-4 md:px-5
+py-2 md:py-3 rounded-full
   bg-white/80 backdrop-blur-xl
       border border-white/60
       shadow-lg
@@ -746,7 +755,8 @@ transition-all duration-300"
 
 
             {/* DELIVERY CARDS */}
-            <div className="grid sm:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3
+gap-4 md:gap-5">
 
               {[
                 {
@@ -801,9 +811,10 @@ transition-all duration-300"
 
         {/* REVIEW SECTION */}
         <div
-          className="mt-14 bg-white rounded-[35px]
+          className="mt-14 bg-white rounded-[24px] md:rounded-[35px]
           shadow-[0_20px_60px_rgba(0,0,0,0.08)]
-          p-8 border border-white/60"
+          p-5 md:p-8
+border border-white/60"
         >
 
           {/* TOP */}
@@ -813,7 +824,7 @@ transition-all duration-300"
           >
 
             <div>
-              <h2 className="text-3xl font-black">
+              <h2 className="text-2xl md:text-3xl font-black">
                 Ratings & Reviews ⭐
               </h2>
 
@@ -824,9 +835,11 @@ transition-all duration-300"
 
             <div
               className="bg-black text-white
-              px-6 py-4 rounded-3xl"
+              px-5 md:px-6
+py-3 md:py-4
+rounded-2xl md:rounded-3xl"
             >
-              <span className="text-3xl font-black">
+              <span className="text-2xl md:text-3xl font-black">
                 {avgRating}
               </span>
 
@@ -839,7 +852,8 @@ transition-all duration-300"
           {/* ADD REVIEW */}
           <div
             className="mt-10 bg-[#f7f9fc]
-            rounded-[30px] p-6"
+            rounded-[22px] md:rounded-[30px]
+p-4 md:p-6"
           >
 
             <h3 className="font-black text-xl mb-5">
@@ -872,7 +886,8 @@ transition-all duration-300"
               }
               placeholder="Write your review..."
               className="w-full border border-gray-200
-              p-5 rounded-3xl text-sm outline-none
+             p-4 md:p-5
+rounded-2xl md:rounded-3xl text-sm outline-none
               focus:ring-2 focus:ring-black
 
 hover:border-black
@@ -887,7 +902,9 @@ transition-all duration-300
             <button
               onClick={handleAddReview}
               className="mt-5 bg-black text-white
-              px-8 py-4 rounded-3xl font-semibold
+             px-6 md:px-8
+py-3 md:py-4
+rounded-2xl md:rounded-3xl font-semibold
               hover:scale-[1.02] transition"
             >
               Submit Review 🚀
@@ -907,8 +924,8 @@ transition-all duration-300
                   key={i}
                   className="
 bg-[#f7f9fc]
-rounded-[30px]
-p-6
+rounded-[22px] md:rounded-[30px]
+p-4 md:p-6
 
 border border-gray-100
 
@@ -935,7 +952,7 @@ transition-all duration-300
 
                   <p
                     className="text-gray-700
-                    mt-4 leading-8"
+                    mt-4 leading-7 md:leading-8"
                   >
                     {r.text}
                   </p>
@@ -948,10 +965,14 @@ transition-all duration-300
         {/* 🔥 SIMILAR PRODUCTS */}
         <div className="mt-20">
 
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-col md:flex-row
+items-start md:items-center
+justify-between
+gap-5
+mb-6 md:mb-8">
 
             <div>
-              <h2 className="text-4xl font-black text-gray-900">
+              <h2 className="text-2xl md:text-4xl font-black text-gray-900">
                 You May Also Like ✨
               </h2>
 
@@ -964,7 +985,7 @@ transition-all duration-300
 
               <button
                 onClick={() => scrollSimilar("left")}
-                className="w-14 h-14 rounded-full
+                className="w-10 h-10 md:w-14 md:h-14 rounded-full
                 bg-white shadow-xl
                 hover:scale-110 transition"
               >
@@ -973,7 +994,7 @@ transition-all duration-300
 
               <button
                 onClick={() => scrollSimilar("right")}
-                className="w-14 h-14 rounded-full
+                className="w-10 h-10 md:w-14 md:h-14 rounded-full
                 bg-white shadow-xl
                 hover:scale-110 transition"
               >
@@ -985,7 +1006,7 @@ transition-all duration-300
           {/* PRODUCTS */}
           <div
             ref={similarRef}
-            className="flex gap-8 overflow-x-auto
+            className="flex gap-4 md:gap-8 overflow-x-auto
             scroll-smooth no-scrollbar pb-4"
           >
 
@@ -995,8 +1016,8 @@ transition-all duration-300
                 onClick={() =>
                   window.location.assign(`/product/${p._id}`)
                 }
-                className="group min-w-[300px]
-                max-w-[300px]
+                className="group min-w-[260px] md:min-w-[300px]
+max-w-[260px] md:max-w-[300px]
                 bg-white rounded-[32px]
                 overflow-hidden cursor-pointer
                 shadow-[0_10px_40px_rgba(0,0,0,0.08)]
@@ -1007,7 +1028,7 @@ transition-all duration-300
 
                 {/* IMAGE */}
                 <div
-                  className="relative h-72 overflow-hidden
+                  className="relative h-56 md:h-72 overflow-hidden
                   bg-gradient-to-br
                   from-gray-100 to-gray-200"
                 >
@@ -1028,7 +1049,7 @@ transition-all duration-300
                 </div>
 
                 {/* CONTENT */}
-                <div className="p-6">
+                <div className="p-4 md:p-6">
 
                   <div className="flex items-center gap-1 text-sm mb-3">
                     ⭐⭐⭐⭐⭐
@@ -1054,7 +1075,7 @@ transition-all duration-300
 
                   <div className="mt-4 flex items-end gap-2">
 
-                    <p className="text-3xl font-black">
+                    <p className="text-2xl md:text-3xl font-black">
                       ₹{p.price}
                     </p>
 
@@ -1068,7 +1089,9 @@ transition-all duration-300
 
                   <button
                     className="
-mt-6 w-full py-4
+mt-5
+w-full
+py-3 md:py-4
 
 rounded-2xl
 bg-black text-white

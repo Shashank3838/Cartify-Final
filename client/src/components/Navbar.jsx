@@ -3,7 +3,8 @@ import { useEffect, useState, useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
 import LoadingScreen from "./LoadingScreen";
-
+import onesiteLogo from "../assets/onesite-logo.jpeg";
+import onesiteIcon from "../assets/onesite-icon.jpeg";
 function Navbar() {
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -15,7 +16,7 @@ function Navbar() {
   const [suggestions, setSuggestions] = useState([]);
 
   const [showCartDrawer, setShowCartDrawer] = useState(false);
-
+const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [pageLoading, setPageLoading] = useState(false);
 
   const {
@@ -251,25 +252,11 @@ function Navbar() {
       {/* LOADING SCREEN */}
       {pageLoading && <LoadingScreen />}
 
-{/* ANNOUNCEMENT BAR */}
-<div
-  className="
-    fixed top-0 left-0 right-0 z-[60]
-    bg-black text-white
-    text-center
-    py-2
-    text-sm font-medium
-    overflow-hidden
-  "
->
-  <div className="animate-pulse">
-    🚚 Free Shipping Above ₹999 • 🔥 Summer Sale Live • 💳 Secure Payments • ⭐ Premium Products
-  </div>
-</div>
+
       {/* NAVBAR */}
     <nav
   className="
-    fixed top-12 left-0 right-0 z-50
+    fixed top-4 left-0 right-0 z-50
         mx-4 lg:mx-8
         rounded-[28px]
         border border-white/40
@@ -329,7 +316,11 @@ function Navbar() {
                 transition-all duration-300
               "
               >
-                🛍️
+                <img
+  src={onesiteIcon}
+  alt="OneSite"
+  className="w-full h-full object-contain rounded-2xl"
+/>
               </div>
 
               <div>
@@ -346,7 +337,11 @@ function Navbar() {
                   text-transparent
                 "
                 >
-                  Cartify
+                 <img
+  src={onesiteLogo}
+  alt="OneSite"
+  className="h-12 w-auto object-contain"
+/>
                 </h1>
 
                 <p
@@ -362,6 +357,13 @@ function Navbar() {
                 </p>
               </div>
             </div>
+{/* MOBILE MENU BUTTON */}
+<button
+  onClick={() => setShowMobileMenu(!showMobileMenu)}
+  className="lg:hidden ml-auto text-3xl"
+>
+  {showMobileMenu ? "✕" : "☰"}
+</button>
 
             {/* SEARCH */}
             <div
@@ -531,11 +533,14 @@ function Navbar() {
 
           {/* RIGHT */}
           <div
-            className="
-            flex flex-wrap items-center
-            justify-center gap-6 text-sm
-          "
-          >
+  className="
+    hidden lg:flex
+    items-center
+    gap-6
+    text-sm
+  "
+
+>
 
             <button
               onClick={() =>
@@ -725,7 +730,206 @@ function Navbar() {
             )}
           </div>
         </div>
+{/* MOBILE MENU */}
+{showMobileMenu && (
+  <div
+    className="
+      lg:hidden
+      mt-4
+      rounded-3xl
+      bg-white
+      border
+      border-gray-200
+      shadow-xl
+      p-5
+      space-y-3
+      animate-fadeIn
+    "
+  >
+    <button
+      onClick={() => {
+        navigateWithLoading("/");
+        setShowMobileMenu(false);
+      }}
+      className="block w-full text-left py-2 font-medium"
+    >
+      🏠 Home
+    </button>
 
+    {!isLoggedIn ? (
+      <>
+        <button
+          onClick={() => {
+            navigateWithLoading("/login");
+            setShowMobileMenu(false);
+          }}
+          className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+hover:bg-gray-100
+transition-all
+duration-300
+font-medium
+"
+        >
+          🔑 Login
+        </button>
+
+        <button
+          onClick={() => {
+            navigateWithLoading("/register");
+            setShowMobileMenu(false);
+          }}
+          className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+hover:bg-gray-100
+transition-all
+duration-300
+font-medium
+"
+        >
+          ✨ Register
+        </button>
+      </>
+    ) : (
+      <>
+        {role !== "seller" && role !== "admin" && (
+          <>
+            <button
+              onClick={() => {
+                navigateWithLoading("/wishlist");
+                setShowMobileMenu(false);
+              }}
+             className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+hover:bg-gray-100
+transition-all
+duration-300
+font-medium
+"
+            >
+              ❤️ Wishlist
+            </button>
+
+            <button
+              onClick={() => {
+                navigateWithLoading("/my-orders");
+                setShowMobileMenu(false);
+              }}
+                         className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+hover:bg-gray-100
+transition-all
+duration-300
+font-medium
+"
+            >
+              📦 Orders
+            </button>
+
+            <button
+              onClick={() => {
+                setShowCartDrawer(true);
+                setShowMobileMenu(false);
+              }}
+
+            >
+              🛒 Cart ({cartCount})
+            </button>
+          </>
+        )}
+
+        {role === "seller" && (
+          <button
+            onClick={() => {
+              navigateWithLoading("/seller");
+              setShowMobileMenu(false);
+            }}
+           className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+hover:bg-gray-100
+transition-all
+duration-300
+font-medium
+"
+          >
+            🛍 Seller Dashboard
+          </button>
+        )}
+
+        {role === "admin" && (
+          <button
+            onClick={() => {
+              navigateWithLoading("/admin");
+              setShowMobileMenu(false);
+            }}
+            className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+hover:bg-gray-100
+transition-all
+duration-300
+font-medium
+"
+          >
+            ⚙ Admin Dashboard
+          </button>
+        )}
+
+        <button
+          onClick={() => {
+            handleLogout();
+            setShowMobileMenu(false);
+          }}
+         className="
+block
+w-full
+text-left
+py-3
+px-4
+rounded-xl
+bg-red-50
+text-red-500
+hover:bg-red-100
+transition-all
+duration-300
+font-medium
+"
+        >
+          🚪 Logout
+        </button>
+      </>
+    )}
+  </div>
+)}
         {/* MOBILE SEARCH */}
         <div className="md:hidden mt-4 relative">
 

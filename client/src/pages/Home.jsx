@@ -382,7 +382,8 @@ const [supportHours, setSupportHours] = useState(0);
       {/* PRODUCTS */}
       <div
         ref={sliderRef}
-        className="flex gap-8 overflow-x-auto
+        className="flex gap-0 md:gap-8 overflow-x-auto
+px-2 md:px-0
         scroll-smooth pb-4 no-scrollbar"
       >
 
@@ -392,7 +393,8 @@ const [supportHours, setSupportHours] = useState(0);
             onClick={() =>
               navigateWithLoading(`/product/${p._id}`)
             }
-            className="group min-w-[320px] max-w-[320px]
+            className="group min-w-full md:min-w-[320px]
+max-w-full md:max-w-[320px]
             relative overflow-hidden rounded-[34px]
             bg-white/95 backdrop-blur-2xl
             border border-white/60
@@ -455,7 +457,7 @@ const [supportHours, setSupportHours] = useState(0);
 
             {/* IMAGE */}
             <div
-              className="relative h-80 overflow-hidden
+              className="relative h-64 md:h-80 overflow-hidden
               bg-gradient-to-br
               from-gray-100 to-gray-200"
             >
@@ -503,7 +505,7 @@ const [supportHours, setSupportHours] = useState(0);
             </div>
 
             {/* CONTENT */}
-            <div className="p-6 flex flex-col relative z-10">
+            <div className="p-4 md:p-6 flex flex-col relative z-10">
 
               {/* STARS */}
               <div
@@ -539,7 +541,7 @@ const [supportHours, setSupportHours] = useState(0);
               >
 
                 <p
-                  className="text-4xl font-black
+                  className="text-3xl md:text-4xl font-black
                   text-black"
                 >
                   ₹{p.price}
@@ -566,7 +568,7 @@ const [supportHours, setSupportHours] = useState(0);
                   e.stopPropagation();
                   addToCart(p);
                 }}
-                className="mt-6 w-full py-4 rounded-2xl
+                className="mt-5 w-full py-3 md:py-4 rounded-2xl
                 bg-black text-white
                 font-bold tracking-wide
                 hover:bg-gray-900
@@ -692,18 +694,20 @@ const [supportHours, setSupportHours] = useState(0);
 {!query && (
   <section
     className="
-    relative overflow-hidden
+relative overflow-hidden
 
-    rounded-[42px]
+rounded-[28px] md:rounded-[42px]
 
-    bg-black
+bg-black
 
-    px-10 md:px-20
+px-6 md:px-20
 
-    py-28 mb-16
+py-16 md:py-28
 
-    shadow-[0_20px_100px_rgba(0,0,0,0.45)]
-  "
+mb-10 md:mb-16
+
+shadow-[0_20px_100px_rgba(0,0,0,0.45)]
+"
   >
 
     {/* BACKGROUND ANIMATION */}
@@ -779,15 +783,12 @@ const [supportHours, setSupportHours] = useState(0);
   relative z-10
 
   flex flex-col lg:flex-row
-
-  items-center
-
-  justify-between
-
-  gap-10
+items-center
+justify-between
+gap-8 lg:gap-10
 "
 >
-  <div className="flex-1 max-w-4xl">
+  <div className="flex-1 max-w-4xl text-center lg:text-left">
 
       {/* TOP TEXT */}
       <p
@@ -811,7 +812,7 @@ const [supportHours, setSupportHours] = useState(0);
 
         <h1
           className="
-          text-6xl md:text-8xl
+         text-4xl sm:text-5xl md:text-8xl
 
           font-black
 
@@ -830,7 +831,7 @@ const [supportHours, setSupportHours] = useState(0);
 
         <h1
           className="
-          text-6xl md:text-8xl
+          text-4xl sm:text-5xl md:text-8xl
 
           font-black leading-none
 
@@ -846,7 +847,7 @@ const [supportHours, setSupportHours] = useState(0);
       {/* DESCRIPTION */}
       <p
         className="
-        text-gray-300 text-xl
+        text-gray-300 text-base md:text-xl
 
         leading-relaxed
 
@@ -861,7 +862,9 @@ const [supportHours, setSupportHours] = useState(0);
       {/* BUTTONS */}
       <div
         className="
-        flex flex-wrap gap-5 mt-14
+        flex flex-col sm:flex-row
+gap-4
+mt-10 md:mt-14
 
         animate-[fadeIn_2s_ease]
       "
@@ -878,7 +881,8 @@ const [supportHours, setSupportHours] = useState(0);
           className="
           bg-white text-black
 
-          px-10 py-5 rounded-2xl
+          px-6 md:px-10
+py-4 md:py-5
 
           font-bold text-lg
 
@@ -898,7 +902,9 @@ const [supportHours, setSupportHours] = useState(0);
 
           bg-white/5 backdrop-blur-md
 
-          text-white px-10 py-5
+          text-white
+px-6 md:px-10
+py-4 md:py-5
 
           rounded-2xl font-semibold
 
@@ -939,7 +945,7 @@ const [supportHours, setSupportHours] = useState(0);
   className="
   mt-20
 
-  grid grid-cols-2 md:grid-cols-4
+  grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4
 
   gap-5
 "
@@ -957,7 +963,7 @@ const [supportHours, setSupportHours] = useState(0);
     p-6
   "
   >
-    <h3 className="text-4xl font-black text-white">
+    <h3 className="text-2xl md:text-4xl font-black text-white">
       {customers.toLocaleString()}+
     </h3>
 
@@ -978,7 +984,7 @@ const [supportHours, setSupportHours] = useState(0);
     p-6
   "
   >
-    <h3 className="text-4xl font-black text-white">
+    <h3 className="text-2xl md:text-4xl font-black text-white">
       {productsCount.toLocaleString()}+
     </h3>
 
@@ -999,7 +1005,7 @@ const [supportHours, setSupportHours] = useState(0);
     p-6
   "
   >
-    <h3 className="text-4xl font-black text-white">
+    <h3 className="text-2xl md:text-4xl font-black text-white">
       {happyCustomers}%
     </h3>
 
@@ -1020,7 +1026,7 @@ const [supportHours, setSupportHours] = useState(0);
     p-6
   "
   >
-    <h3 className="text-4xl font-black text-white">
+    <h3 className="text-2xl md:text-4xl font-black text-white">
       {supportHours}/7
     </h3>
 
@@ -1049,7 +1055,9 @@ const [supportHours, setSupportHours] = useState(0);
             className="bg-white/80 backdrop-blur-xl
             border border-gray-200 p-6
             rounded-[30px] shadow-lg mb-16
-            flex flex-wrap gap-4 items-center"
+            flex flex-col md:flex-row
+gap-4
+items-stretch md:items-center"
           >
 
             <input
@@ -1061,7 +1069,7 @@ const [supportHours, setSupportHours] = useState(0);
               }
               className="border border-gray-200
               px-5 py-4 rounded-2xl
-              text-sm w-36 outline-none
+              text-sm w-full md:w-36 outline-none
               focus:ring-2 focus:ring-black"
             />
 
@@ -1074,7 +1082,7 @@ const [supportHours, setSupportHours] = useState(0);
               }
               className="border border-gray-200
               px-5 py-4 rounded-2xl
-              text-sm w-36 outline-none
+              text-sm w-full md:w-36 outline-none
               focus:ring-2 focus:ring-black"
             />
 
@@ -1083,9 +1091,12 @@ const [supportHours, setSupportHours] = useState(0);
               onChange={(e) =>
                 setSort(e.target.value)
               }
-              className="border border-gray-200
-              px-5 py-4 rounded-2xl
-              text-sm outline-none"
+             className="border border-gray-200
+px-5 py-4
+rounded-2xl
+text-sm
+outline-none
+w-full md:w-auto"
             >
               <option value="">
                 Sort Products
@@ -1106,10 +1117,15 @@ const [supportHours, setSupportHours] = useState(0);
                 setMaxPrice("");
                 setSort("");
               }}
-              className="bg-black text-white
-              px-7 py-4 rounded-2xl
-              font-semibold hover:scale-105
-              transition"
+             className="
+bg-black text-white
+w-full md:w-auto
+px-7 py-4
+rounded-2xl
+font-semibold
+hover:scale-105
+transition
+"
             >
               Reset Filters
             </button>
@@ -1138,7 +1154,7 @@ const [supportHours, setSupportHours] = useState(0);
     className="
     relative overflow-hidden
 
-    rounded-[42px]
+    rounded-[24px] md:rounded-[42px]
 
     bg-gradient-to-br
     from-yellow-400
@@ -1182,7 +1198,7 @@ const [supportHours, setSupportHours] = useState(0);
 
     <h2
       className="
-      text-5xl md:text-7xl
+      text-3xl sm:text-5xl md:text-7xl
 
       font-black
 
@@ -1197,7 +1213,7 @@ const [supportHours, setSupportHours] = useState(0);
 
     <p
       className="
-      text-xl
+      text-base md:text-xl
 
       text-white/90
 
@@ -1283,7 +1299,7 @@ const [supportHours, setSupportHours] = useState(0);
 
       text-black
 
-      px-8 py-4
+     px-6 md:px-8 py-3 md:py-4
 
       rounded-2xl
 
@@ -1307,7 +1323,7 @@ const [supportHours, setSupportHours] = useState(0);
 
     <h2
       className="
-      text-5xl md:text-6xl
+      text-3xl sm:text-4xl md:text-6xl
       font-black
       tracking-tight
       text-gray-900
@@ -1318,8 +1334,9 @@ const [supportHours, setSupportHours] = useState(0);
 
     <p
       className="
-      text-gray-500
-      mt-4 text-lg
+     text-gray-500
+mt-4
+text-base md:text-lg
     "
     >
       Explore luxury collections curated for premium shopping
@@ -1349,11 +1366,11 @@ const [supportHours, setSupportHours] = useState(0);
         className={`
           group relative overflow-hidden
 
-          rounded-[36px]
+          rounded-[24px] md:rounded-[36px]
 
           bg-gradient-to-br ${item.bg}
 
-          min-h-[280px]
+          min-h-[220px] md:min-h-[280px]
 
           cursor-pointer
 
@@ -1370,7 +1387,7 @@ const [supportHours, setSupportHours] = useState(0);
           className="
           relative z-10
 
-          p-8 h-full
+          p-5 md:p-8 h-full
 
           flex flex-col justify-between
         "
@@ -1392,7 +1409,7 @@ const [supportHours, setSupportHours] = useState(0);
 
             <h3
               className="
-              text-5xl font-black
+            text-3xl md:text-5xl font-black
 
               text-gray-800
 
@@ -1430,7 +1447,8 @@ const [supportHours, setSupportHours] = useState(0);
           className="
           absolute bottom-0 right-0
 
-          w-[65%] h-[65%]
+          w-[50%] md:w-[65%]
+h-[50%] md:h-[65%]
 
           object-cover
 
@@ -1467,7 +1485,7 @@ const [supportHours, setSupportHours] = useState(0);
                 >
 
                   <h3
-                    className="text-4xl font-black
+                    className="text-2xl md:text-4xl font-black
                     text-gray-900"
                   >
                     🔥 Trending Right Now
@@ -1496,7 +1514,7 @@ const [supportHours, setSupportHours] = useState(0);
                 >
 
                   <h3
-                    className="text-4xl font-black
+                    className="text-2xl md:text-4xl font-black
                     text-gray-900"
                   >
                     🆕 Fresh Arrivals
@@ -1525,7 +1543,7 @@ const [supportHours, setSupportHours] = useState(0);
                 >
 
                   <h3
-                    className="text-4xl font-black
+                    className="text-2xl md:text-4xl font-black
                     text-gray-900"
                   >
                     ⭐ Editor’s Picks
@@ -1561,38 +1579,39 @@ section.category.toLowerCase()
   return (
     <section
       key={section.category}
-      className="mb-28"
+      className="mb-16 md:mb-28"
     >
 
       {/* HEADER */}
       <div
         className="
-        flex items-center justify-between
-
-        mb-10
-      "
+flex flex-col md:flex-row
+items-start md:items-center
+justify-between
+gap-5
+mb-6 md:mb-10
+"
       >
 
         <div>
 
           <h3
             className="
-            text-5xl font-black
-
-            tracking-tight
-
-            text-gray-900
-          "
+text-2xl md:text-4xl
+font-black
+tracking-tight
+text-gray-900
+"
           >
             {section.title}
           </h3>
 
           <p
-            className="
-            text-gray-500 mt-3
-
-            text-lg
-          "
+           className="
+text-gray-500
+mt-2 md:mt-3
+text-sm md:text-lg
+"
           >
             Curated premium picks in
             {` ${section.category}`}
@@ -1601,7 +1620,9 @@ section.category.toLowerCase()
 
         <button
           className="
-          px-6 py-3 rounded-2xl
+          px-5 md:px-6
+py-3
+w-full md:w-auto rounded-2xl
 
           bg-black text-white
 
@@ -1619,57 +1640,7 @@ section.category.toLowerCase()
       {/* CATEGORY PRODUCTS */}
       <div className="relative">
 
-        {/* LEFT */}
-        <button
-          onClick={() =>
-            scroll(section.ref, "left")
-          }
-
-          className="
-          absolute left-[-18px]
-          top-1/2 -translate-y-1/2
-
-          z-20
-
-          w-14 h-14 rounded-full
-
-          bg-white/90 backdrop-blur-xl
-
-          shadow-2xl
-
-          hover:scale-110
-
-          transition-all
-        "
-        >
-          ←
-        </button>
-
-        {/* RIGHT */}
-        <button
-          onClick={() =>
-            scroll(section.ref, "right")
-          }
-
-          className="
-          absolute right-[-18px]
-          top-1/2 -translate-y-1/2
-
-          z-20
-
-          w-14 h-14 rounded-full
-
-          bg-white/90 backdrop-blur-xl
-
-          shadow-2xl
-
-          hover:scale-110
-
-          transition-all
-        "
-        >
-          →
-        </button>
+       
 
         {renderProducts(
           categoryProducts,
@@ -1679,6 +1650,7 @@ section.category.toLowerCase()
     </section>
   );
 })}
+
             </>
           )}
         </>

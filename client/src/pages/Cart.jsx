@@ -330,7 +330,7 @@ shippingAddress,
 
         <h1
           className="
-          text-5xl md:text-6xl
+         text-3xl sm:text-4xl md:text-6xl
           font-black text-gray-900
         "
         >
@@ -340,7 +340,7 @@ shippingAddress,
         <p
           className="
           text-gray-500 mt-4
-          text-lg
+          text-base md:text-lg
         "
         >
           Review your products and complete purchase
@@ -360,7 +360,7 @@ shippingAddress,
 
           <div
             className="
-            w-40 h-40 rounded-full
+           w-28 h-28 md:w-40 md:h-40 rounded-full
             bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]
             flex items-center justify-center
             text-7xl
@@ -371,7 +371,7 @@ shippingAddress,
             🛍️
           </div>
 
-          <p className="text-4xl font-black mt-8 text-black">
+          <p className="text-2xl md:text-4xl font-black mt-8 text-black">
             Your cart is empty
           </p>
 
@@ -384,7 +384,9 @@ shippingAddress,
               navigate("/")
             }
             className="
-            mt-8 px-8 py-4
+          mt-8
+w-full sm:w-auto
+px-8 py-4
             rounded-2xl bg-black text-white
             font-semibold hover:scale-105
             hover:shadow-[0_15px_40px_rgba(0,0,0,0.2)]
@@ -422,7 +424,9 @@ shippingAddress,
                   className="
                   group bg-white/80
                   backdrop-blur-xl rounded-[35px]
-                  p-6 flex flex-col sm:flex-row gap-6
+                  p-4 md:p-6
+flex flex-col sm:flex-row
+gap-5 md:gap-6
                   shadow-[0_20px_60px_rgba(0,0,0,0.08)]
                   border border-white/60
                   hover:-translate-y-2
@@ -469,7 +473,8 @@ shippingAddress,
 
                       <h3
                         className="
-                        font-black text-2xl
+                        font-black
+text-xl md:text-2xl
                         text-gray-900
                       "
                       >
@@ -488,8 +493,9 @@ shippingAddress,
 
                       <p
                         className="
-                        text-3xl font-black
-                        mt-5
+                        text-2xl md:text-3xl
+font-black
+mt-5
                       "
                       >
                         ₹{item.price}
@@ -508,7 +514,8 @@ shippingAddress,
                         }
 
                         className="
-                        w-12 h-12 rounded-2xl
+                      w-10 h-10
+md:w-12 md:h-12 rounded-2xl
                         bg-gray-100 hover:bg-black
                         hover:text-white
                         text-xl transition-all duration-300
@@ -533,7 +540,8 @@ shippingAddress,
                         }
 
                         className="
-                        w-12 h-12 rounded-2xl
+                        w-10 h-10
+md:w-12 md:h-12 rounded-2xl
                         bg-gray-100 hover:bg-black
                         hover:text-white
                         text-xl transition-all duration-300
@@ -590,7 +598,7 @@ shippingAddress,
             <div
               className="
               bg-white/80 backdrop-blur-xl
-              rounded-[35px] p-8
+              rounded-[35px] p-5 md:p-8
               shadow-[0_20px_60px_rgba(0,0,0,0.08)]
               border border-white/60
             "
@@ -598,7 +606,8 @@ shippingAddress,
 
               <h2
                 className="
-                text-3xl font-black mb-6
+               text-2xl md:text-3xl
+font-black mb-6
               "
               >
                 Payment Method 💳
@@ -691,7 +700,7 @@ shippingAddress,
 <div
   className="
   bg-white/80 backdrop-blur-xl
-  rounded-[35px] p-8
+  rounded-[35px] p-5 md:p-8
   shadow-[0_20px_60px_rgba(0,0,0,0.08)]
   border border-white/60
 "
@@ -699,7 +708,8 @@ shippingAddress,
 
   <h2
     className="
-    text-3xl font-black mb-6
+    text-2xl md:text-3xl
+font-black mb-6
   "
   >
     Apply Coupon 🎁
@@ -716,7 +726,9 @@ shippingAddress,
   }
 
       className="
-      flex-1 border border-gray-200
+      flex-1
+w-full
+border border-gray-200
       px-5 py-4 rounded-2xl
       outline-none
 
@@ -730,9 +742,11 @@ shippingAddress,
 
     <button
     onClick={applyCoupon}
-      className="
-      px-8 py-4 rounded-2xl
-      bg-black text-white
+     className="
+w-full sm:w-auto
+px-8 py-4
+rounded-2xl
+bg-black text-white
       font-bold
 
       hover:scale-[1.03]
@@ -756,7 +770,8 @@ shippingAddress,
             <div
               className="
               bg-white/80 backdrop-blur-xl
-              rounded-[35px] p-8
+              rounded-[35px]
+p-5 md:p-8
               shadow-[0_20px_60px_rgba(0,0,0,0.08)]
               border border-white/60
             "
@@ -764,7 +779,8 @@ shippingAddress,
 
               <h2
                 className="
-                text-3xl font-black mb-6
+                text-2xl md:text-3xl
+font-black mb-6
               "
               >
                 Shipping Address 📦
@@ -910,7 +926,8 @@ shippingAddress,
           <div
             className="
             bg-white/80 backdrop-blur-xl
-            rounded-[35px] p-8 h-fit sticky top-28
+           rounded-[35px]
+p-5 md:p-8 h-fit sticky top-28
             shadow-[0_20px_60px_rgba(0,0,0,0.08)]
             border border-white/60
 
@@ -923,7 +940,9 @@ shippingAddress,
 
             <h2
               className="
-              text-3xl font-black mb-8
+              text-2xl md:text-3xl
+font-black
+mb-6 md:mb-8
             "
             >
               Order Summary ✨
@@ -978,7 +997,8 @@ shippingAddress,
 
                 <h3
                   className="
-                  text-4xl font-black
+                  text-3xl md:text-4xl
+font-black
                   text-black
                 "
                 >
@@ -990,7 +1010,10 @@ shippingAddress,
               <div
                 className="
                 bg-green-100 text-green-700
-                px-4 py-2 rounded-full
+                px-3 md:px-4
+py-2
+rounded-full
+text-xs md:text-sm
                 text-sm font-bold
               "
               >
@@ -1007,7 +1030,10 @@ shippingAddress,
 
               className="
               group relative overflow-hidden
-              mt-10 w-full py-5 rounded-3xl
+              mt-8
+w-full
+py-4 md:py-5
+rounded-2xl md:rounded-3xl
               bg-black text-white
               font-black text-lg
 
@@ -1039,7 +1065,8 @@ shippingAddress,
 
             {/* SECURITY */}
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-6 md:mt-8
+space-y-3 md:space-y-4">
 
               {[
                 "🔒 100% Secure Payment",
@@ -1055,8 +1082,10 @@ shippingAddress,
                     key={i}
 
                     className="
-                    flex items-center gap-3
-                    text-gray-600
+                    flex items-center
+gap-2 md:gap-3
+text-sm md:text-base
+text-gray-600
                   "
                   >
 

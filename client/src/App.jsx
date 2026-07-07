@@ -23,7 +23,8 @@ import Accounts from "./pages/Accounts";
 import ProductDetail from "./pages/ProductDetail";
 
 import Wishlist from "./pages/Wishlist";
-
+import onesiteLogo from "./assets/onesite-logo.jpeg";
+import onesiteIcon from "./assets/onesite-icon.jpeg";
 // 🔥 NEW CATEGORY PAGE
 import CategoryPage from "./pages/CategoryPage";
 
@@ -538,7 +539,21 @@ bg-clip-text
 text-transparent
 "
               >
-                Cartify 🛍️
+               <div className="flex items-center gap-4">
+
+  <img
+    src={onesiteIcon}
+    alt="OneSite"
+    className="w-14 h-14 rounded-xl object-contain"
+  />
+
+  <img
+    src={onesiteLogo}
+    alt="OneSite"
+    className="h-14 w-auto object-contain"
+  />
+
+</div>
               </h1>
 
               <p
@@ -546,10 +561,8 @@ text-transparent
                 text-gray-400 leading-7
               "
               >
-                Premium marketplace connecting
-customers with verified sellers,
-luxury products and a next-generation
-shopping experience.
+        OneSite is your all-in-one premium marketplace connecting trusted sellers with quality products, 
+        secure shopping, and a seamless ecommerce experience.
               </p>
 
               <div
@@ -805,7 +818,7 @@ text-white
             >
 
               <p>
-                © 2026 Cartify. All rights reserved.
+               © 2026 OneSite. All rights reserved.
               </p>
 
               <div className="flex gap-6">
