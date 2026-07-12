@@ -286,7 +286,7 @@ shippingAddress,
   min-h-screen
   bg-[#f5f5f7]
   px-4 sm:px-6 py-10
-  pt-36
+  pt-44 md:pt-36
   relative overflow-hidden
 "
 >
@@ -313,10 +313,10 @@ shippingAddress,
   -z-0
 "
 />
-<div className="relative z-10"></div>
+
       {/* TITLE */}
 
-      <div className="max-w-7xl mx-auto mb-12">
+   <div className="relative z-10 max-w-7xl mx-auto mb-12">
 
         <p
           className="
@@ -439,7 +439,8 @@ gap-5 md:gap-6
 
                   <div
                     className="
-                    w-full sm:w-36 h-36
+                   w-full sm:w-36
+h-52 sm:h-36
                     rounded-3xl overflow-hidden
                     bg-gradient-to-br
                     from-gray-100 to-gray-200
@@ -554,41 +555,53 @@ md:w-12 md:h-12 rounded-2xl
 
                   {/* RIGHT */}
 
-                  <div
-                    className="
-                    flex flex-col
-                    justify-between items-start sm:items-end
-                  "
-                  >
+<div
+  className="
+  flex
+  flex-row sm:flex-col
+  justify-between
+  items-center
+  mt-5 sm:mt-0
+  border-t sm:border-0
+  pt-4 sm:pt-0
+"
+>
 
-                    <p
-                      className="
-                      text-3xl
-                      font-black text-black
-                    "
-                    >
-                      ₹
-                      {item.price *
-                        item.qty}
-                    </p>
+  <div>
 
-                    <button
-                      onClick={() =>
-                        removeFromCart(
-                          item._id
-                        )
-                      }
+    <p className="text-xs text-gray-500">
+      Total
+    </p>
 
-                      className="
-                      text-red-500
-                      hover:scale-105
-                      hover:text-red-600
-                      transition-all
-                    "
-                    >
-                      Remove ✕
-                    </button>
-                  </div>
+    <p
+      className="
+      text-2xl md:text-3xl
+      font-black
+      text-black
+    "
+    >
+      ₹{item.price * item.qty}
+    </p>
+
+  </div>
+
+  <button
+    onClick={() =>
+      removeFromCart(item._id)
+    }
+
+    className="
+    text-red-500
+    hover:text-red-600
+    font-medium
+    transition-all
+    mt-0 sm:mt-6
+    "
+  >
+    Remove ✕
+  </button>
+
+</div>
                 </div>
               ))}
             </div>
@@ -1013,8 +1026,7 @@ font-black
                 px-3 md:px-4
 py-2
 rounded-full
-text-xs md:text-sm
-                text-sm font-bold
+text-xs md:text-sm font-bold
               "
               >
                 SAVED ₹{discountAmount}

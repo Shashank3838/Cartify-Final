@@ -608,7 +608,7 @@ border border-white/60 backdrop-blur-xl"
               <div
                 className="mt-8 bg-[#f7f9fc]
                 rounded-[24px]
-p-4 md:p-4 md:p-6
+p-4  md:p-6
                 border border-gray-100"
               >
 
