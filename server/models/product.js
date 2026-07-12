@@ -8,7 +8,11 @@ const productSchema = new mongoose.Schema({
     required: true,
     trim: true
   },
-
+// 🔥 MRP
+mrp: {
+  type: Number,
+  required: true
+},
   // 🔥 PRICE
   price: {
     type: Number,
@@ -22,38 +26,32 @@ const productSchema = new mongoose.Schema({
   },
 
   // 🔥 CATEGORY
-  category: {
-    type: String,
+category: {
+  type: String,
+  required: true,
+  trim: true,
+  default: "Other"
+},
+// 🔥 SKU
+sku: {
+  type: String,
+  default: "",
+  trim: true
+},
 
-    enum: [
-      "Electronics",
-      "Fashion",
-      "Sneakers",
-      
-      "Watches",
-      "Accessories",
-      "Gaming",
-      "Lifestyle",
-      "Home",
-      "Food",
-      "Beauty",
-      "Sports",
-      "Books",
-      "Toys",
-      "Other"
-    ],
+// 🔥 PRODUCT NUMBER
+productNumber: {
+  type: String,
+  default: "",
+  trim: true
+},
 
-    default: "Other",
-
-    required: true
-  },
-
-  // 🔥 BRAND
-  brand: {
-    type: String,
-    default: ""
-  },
-
+// 🔥 SERIAL NUMBER
+serialNumber: {
+  type: String,
+  default: "",
+  trim: true
+},
   // 🔥 SELLER REFERENCE
   seller: {
     type: mongoose.Schema.Types.ObjectId,
@@ -66,6 +64,23 @@ const productSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
+
+  // 🔥 VARIANTS / SPECIFICATIONS
+variants: {
+  type: [
+    {
+      name: {
+        type: String,
+        trim: true
+      },
+      value: {
+        type: String,
+        trim: true
+      }
+    }
+  ],
+  default: []
+},
 
   // 🔥 PRODUCT STATUS
   status: {

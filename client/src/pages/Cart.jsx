@@ -423,7 +423,7 @@ px-8 py-4
 
                   className="
                   group bg-white/80
-                  backdrop-blur-xl rounded-[35px]
+                 backdrop-blur-xl rounded-[28px] md:rounded-[35px]
                   p-4 md:p-6
 flex flex-col sm:flex-row
 gap-5 md:gap-6
@@ -598,7 +598,7 @@ md:w-12 md:h-12 rounded-2xl
             <div
               className="
               bg-white/80 backdrop-blur-xl
-              rounded-[35px] p-5 md:p-8
+              rounded-[28px] md:rounded-[35px] p-5 md:p-8
               shadow-[0_20px_60px_rgba(0,0,0,0.08)]
               border border-white/60
             "
@@ -637,7 +637,7 @@ font-black mb-6
                       className={`
                       group cursor-pointer
                       rounded-3xl border
-                      p-6 bg-white
+                     p-5 md:p-6 bg-white
                       hover:-translate-y-2
                       transition-all duration-500
 
@@ -700,7 +700,7 @@ font-black mb-6
 <div
   className="
   bg-white/80 backdrop-blur-xl
-  rounded-[35px] p-5 md:p-8
+rounded-[28px] md:rounded-[35px] p-5 md:p-8
   shadow-[0_20px_60px_rgba(0,0,0,0.08)]
   border border-white/60
 "
@@ -770,7 +770,7 @@ bg-black text-white
             <div
               className="
               bg-white/80 backdrop-blur-xl
-              rounded-[35px]
+             rounded-[28px] md:rounded-[35px]
 p-5 md:p-8
               shadow-[0_20px_60px_rgba(0,0,0,0.08)]
               border border-white/60
@@ -926,7 +926,7 @@ font-black mb-6
           <div
             className="
             bg-white/80 backdrop-blur-xl
-           rounded-[35px]
+          rounded-[28px] md:rounded-[35px]
 p-5 md:p-8 h-fit sticky top-28
             shadow-[0_20px_60px_rgba(0,0,0,0.08)]
             border border-white/60
@@ -1065,8 +1065,8 @@ rounded-2xl md:rounded-3xl
 
             {/* SECURITY */}
 
-            <div className="mt-6 md:mt-8
-space-y-3 md:space-y-4">
+            <div className="mt-5 md:mt-8
+space-y-2.5 md:space-y-4">
 
               {[
                 "🔒 100% Secure Payment",

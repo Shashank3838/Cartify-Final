@@ -1,4 +1,4 @@
-import {
+import React, {
   useEffect,
   useState,
   useContext,
@@ -197,52 +197,27 @@ const featuredProducts = useMemo(() => {
     () => 0.5 - Math.random()
   );
 }, [products]);
-const categorySections = [
+const categorySections = useMemo(() => {
 
-  {
-    title: "🕶️ Premium Accessories",
-    category: "Accessories",
-    ref: useRef(null),
-  },
+  const uniqueCategories = [
+    ...new Set(
+      filteredProducts.map(
+        (p) => p.category
+      )
+    ),
+  ];
 
-  {
-    title: "👟 Premium Shoes",
-    category: "Sneakers",
-    ref: useRef(null),
-  },
+  return uniqueCategories.map((category) => ({
 
-  
-  {
-    title: "✨ Beauty Essentials",
-    category: "Beauty",
-    ref: useRef(null),
-  },
+    title: `🛍️ ${category}`,
 
-  {
-    title: "⚡ Electronics",
-    category: "Electronics",
-    ref: useRef(null),
-  },
+    category,
 
-  {
-    title: "🕶️ Fashion Picks",
-    category: "Fashion",
-    ref: useRef(null),
-  },
+    ref: React.createRef(),
 
-  {
-    title: "🏀 Sports Collection",
-    category: "Sports",
-    ref: useRef(null),
-  },
+  }));
 
-  {
-    title: "🧸 Toys & Fun",
-    category: "Toys",
-    ref: useRef(null),
-  },
-
-];
+}, [filteredProducts]);
 
 const heroSlides = [
   {
@@ -281,16 +256,16 @@ const heroSlides = [
 const premiumCategories = [
 
 {
-  title: "Accessories",
-  subtitle: "Luxury Essentials",
+title: "Luxury Accessories",
+  subtitle: "Everyday Essentials",
   image:
     "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop",
   bg: "from-zinc-100 to-zinc-200",
   category: "Accessories",
 },
   {
-    title: "Sneakers",
-    subtitle: "Streetwear Collection",
+     title: "Sneaker Culture",
+  subtitle: "Street Collection",
     image:
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop",
     bg: "from-blue-100 to-cyan-100",
@@ -298,8 +273,8 @@ const premiumCategories = [
   },
 
   {
-    title: "Fashion",
-    subtitle: "Luxury Outfits",
+   title: "Luxury Fashion",
+  subtitle: "Premium Style",
     image:
       "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop",
     bg: "from-orange-100 to-yellow-100",
@@ -307,8 +282,8 @@ const premiumCategories = [
   },
 
   {
-    title: "Beauty",
-    subtitle: "Premium Essentials",
+  title: "Beauty Essentials",
+  subtitle: "Glow Collection",
     image:
       "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop",
     bg: "from-pink-100 to-rose-100",
@@ -316,8 +291,8 @@ const premiumCategories = [
   },
 
   {
-    title: "Electronics",
-    subtitle: "Future Gadgets",
+     title: "Tech Innovations",
+  subtitle: "Future Ready",
     image:
       "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop",
     bg: "from-slate-100 to-gray-200",
@@ -325,8 +300,8 @@ const premiumCategories = [
   },
 
 {
-  title: "Sports",
-  subtitle: "Performance Gear",
+    title: "Performance Gear",
+  subtitle: "Active Lifestyle",
   image:
     "https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1200&auto=format&fit=crop",
   bg: "from-green-100 to-emerald-100",
@@ -334,8 +309,8 @@ const premiumCategories = [
 },
 
 {
-  title: "Toys",
-  subtitle: "Fun Collection",
+   title: "Kids Collection",
+  subtitle: "Fun & Play",
   image:
     "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=1200&auto=format&fit=crop",
   bg: "from-yellow-100 to-orange-100",
@@ -356,7 +331,7 @@ const [supportHours, setSupportHours] = useState(0);
       {/* LEFT BUTTON */}
       <button
         onClick={() => scroll(sliderRef, "left")}
-        className="absolute left-[-18px] top-1/2
+        className="hidden md:flex absolute left-[-18px] top-1/2
         -translate-y-1/2 z-20
         w-14 h-14 rounded-full
         bg-white/90 backdrop-blur-xl
@@ -369,7 +344,7 @@ const [supportHours, setSupportHours] = useState(0);
       {/* RIGHT BUTTON */}
       <button
         onClick={() => scroll(sliderRef, "right")}
-        className="absolute right-[-18px] top-1/2
+        className="hidden md:flex absolute right-[-18px] top-1/2
         -translate-y-1/2 z-20
         w-14 h-14 rounded-full
         bg-white/90 backdrop-blur-xl
@@ -457,7 +432,7 @@ max-w-full md:max-w-[320px]
 
             {/* IMAGE */}
             <div
-              className="relative h-64 md:h-80 overflow-hidden
+              className="relative h-52 md:h-64 md:h-80 overflow-hidden
               bg-gradient-to-br
               from-gray-100 to-gray-200"
             >
@@ -493,7 +468,7 @@ max-w-full md:max-w-[320px]
 
                     navigateWithLoading(`/product/${p._id}`)
                   }}
-                  className="px-6 py-3 rounded-full
+                  className="px-4 md:px-6 py-2.5 md:py-3 rounded-full
                   bg-white/90 backdrop-blur-xl
                   text-black font-bold
                   shadow-2xl hover:scale-105
@@ -633,7 +608,7 @@ max-w-full md:max-w-[320px]
           />
 
           {/* PRODUCT SKELETONS */}
-          <div className="flex gap-8 overflow-hidden">
+          <div className="flex gap-5 md:gap-8 overflow-hidden">
 
             {[1, 2, 3, 4].map((item) => (
               <div
@@ -882,7 +857,7 @@ mt-10 md:mt-14
           bg-white text-black
 
           px-6 md:px-10
-py-4 md:py-5
+py-3.5 md:py-5
 
           font-bold text-lg
 
@@ -943,9 +918,9 @@ py-4 md:py-5
       {/* PREMIUM STATS */}
 <div
   className="
-  mt-20
+ mt-12 md:mt-20
 
-  grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4
+  grid grid-cols-2 md:grid-cols-4
 
   gap-5
 "
@@ -960,10 +935,10 @@ py-4 md:py-5
 
     rounded-3xl
 
-    p-6
+    p-4 md:p-6
   "
   >
-    <h3 className="text-2xl md:text-4xl font-black text-white">
+    <h3 className="text-xl md:text-4xl font-black text-white">
       {customers.toLocaleString()}+
     </h3>
 
@@ -981,7 +956,7 @@ py-4 md:py-5
 
     rounded-3xl
 
-    p-6
+  p-4 md:p-6
   "
   >
     <h3 className="text-2xl md:text-4xl font-black text-white">
@@ -1002,7 +977,7 @@ py-4 md:py-5
 
     rounded-3xl
 
-    p-6
+    p-4 md:p-6
   "
   >
     <h3 className="text-2xl md:text-4xl font-black text-white">
@@ -1023,10 +998,10 @@ py-4 md:py-5
 
     rounded-3xl
 
-    p-6
+   p-4 md:p-6
   "
   >
-    <h3 className="text-2xl md:text-4xl font-black text-white">
+    <h3 className="text-xl md:text-4xl font-black text-white">
       {supportHours}/7
     </h3>
 
@@ -1161,7 +1136,7 @@ transition
     via-orange-500
     to-red-500
 
-    p-10 md:p-16
+    p-6 md:p-16
 
     shadow-[0_25px_80px_rgba(255,140,0,0.35)]
     "
@@ -1198,7 +1173,7 @@ transition
 
     <h2
       className="
-      text-3xl sm:text-5xl md:text-7xl
+     text-3xl sm:text-5xl md:text-6xl
 
       font-black
 
@@ -1228,9 +1203,9 @@ transition
 
     <div
       className="
-      flex flex-wrap gap-4
+      flex flex-col sm:flex-row gap-4
 
-      mt-10
+     mt-5 md:mt-10
       "
     >
 
@@ -1329,7 +1304,7 @@ transition
       text-gray-900
     "
     >
-      Product Categories
+      Product Collections
     </h2>
 
     <p
@@ -1339,7 +1314,7 @@ mt-4
 text-base md:text-lg
     "
     >
-      Explore luxury collections curated for premium shopping
+     Discover curated collections and exclusive trends handpicked for every lifestyle.
     </p>
   </div>
 
@@ -1348,7 +1323,7 @@ text-base md:text-lg
     grid grid-cols-1
     md:grid-cols-2
     lg:grid-cols-3
-    gap-8
+   gap-5 md:gap-8
   "
   >
 
@@ -1357,11 +1332,14 @@ text-base md:text-lg
       <div
         key={index}
 
-        onClick={() =>
-          navigate(
-  `/category/${item.category}`
-)
-        }
+       onClick={() => {
+
+  window.scrollTo({
+    top: 1600,
+    behavior: "smooth",
+  });
+
+}}
 
         className={`
           group relative overflow-hidden
@@ -1370,7 +1348,7 @@ text-base md:text-lg
 
           bg-gradient-to-br ${item.bg}
 
-          min-h-[220px] md:min-h-[280px]
+          min-h-[180px] md:min-h-[280px]
 
           cursor-pointer
 
@@ -1409,7 +1387,7 @@ text-base md:text-lg
 
             <h3
               className="
-            text-3xl md:text-5xl font-black
+            text-2xl md:text-5xl font-black
 
               text-gray-800
 
@@ -1424,7 +1402,7 @@ text-base md:text-lg
             className="
             w-fit mt-8
 
-            px-5 py-3 rounded-xl
+           px-4 py-2.5 rounded-xl
 
             bg-black text-white
 
@@ -1435,7 +1413,7 @@ text-base md:text-lg
             transition-all
           "
           >
-            Shop Now →
+          Explore Collection →
           </button>
         </div>
 
@@ -1447,8 +1425,8 @@ text-base md:text-lg
           className="
           absolute bottom-0 right-0
 
-          w-[50%] md:w-[65%]
-h-[50%] md:h-[65%]
+          w-[45%] md:w-[65%]
+h-[45%] md:h-[65%]
 
           object-cover
 
@@ -1563,6 +1541,7 @@ h-[50%] md:h-[65%]
                 )}
               </section>
               {/* CATEGORY SECTIONS */}
+              <div id="dynamic-categories"></div>
 {categorySections.map((section) => {
 
   const categoryProducts =
@@ -1579,17 +1558,17 @@ section.category.toLowerCase()
   return (
     <section
       key={section.category}
-      className="mb-16 md:mb-28"
+      className="mb-12 md:mb-28"
     >
 
       {/* HEADER */}
       <div
-        className="
+className="
 flex flex-col md:flex-row
 items-start md:items-center
 justify-between
-gap-5
-mb-6 md:mb-10
+gap-4 md:gap-5
+mb-5 md:mb-10
 "
       >
 
@@ -1597,7 +1576,7 @@ mb-6 md:mb-10
 
           <h3
             className="
-text-2xl md:text-4xl
+text-xl sm:text-2xl md:text-4xl
 font-black
 tracking-tight
 text-gray-900
@@ -1610,7 +1589,7 @@ text-gray-900
            className="
 text-gray-500
 mt-2 md:mt-3
-text-sm md:text-lg
+text-sm md:text-base lg:text-lg
 "
           >
             Curated premium picks in
@@ -1618,21 +1597,26 @@ text-sm md:text-lg
           </p>
         </div>
 
-        <button
-          className="
-          px-5 md:px-6
-py-3
-w-full md:w-auto rounded-2xl
+       <button
+  onClick={() =>
+    navigate(`/category/${section.category}`)
+  }
 
-          bg-black text-white
+  className="
+  px-4 md:px-6
+py-2.5 md:py-3
+  w-full md:w-auto
+  rounded-2xl
 
-          font-semibold
+  bg-black text-white
 
-          hover:scale-105
+  font-semibold
 
-          transition-all
-        "
-        >
+  hover:scale-105
+
+  transition-all
+"
+>
           Explore →
         </button>
       </div>

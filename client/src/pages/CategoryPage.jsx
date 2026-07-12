@@ -246,11 +246,12 @@ function CategoryPage() {
         className={`
         relative overflow-hidden
 
-        rounded-[45px]
+       rounded-[28px] md:rounded-[45px]
 
         bg-gradient-to-br ${currentTheme.bg}
 
-        px-10 py-24
+       px-5 md:px-10
+py-14 md:py-24
 
         mb-14
 
@@ -324,7 +325,7 @@ function CategoryPage() {
 
           <h1
             className="
-            text-6xl md:text-8xl
+            text-4xl sm:text-6xl md:text-8xl
 
             font-black
 
@@ -342,7 +343,7 @@ function CategoryPage() {
 
             mt-8
 
-            text-xl
+            text-base md:text-xl
 
             max-w-2xl
 
@@ -356,7 +357,7 @@ function CategoryPage() {
             className="
             flex flex-wrap gap-5
 
-            mt-10
+            mt-8 md:mt-10
           "
           >
 
@@ -412,7 +413,8 @@ function CategoryPage() {
 
         border border-white/50
 
-        p-6 rounded-[30px]
+        p-4 md:p-6
+rounded-[22px] md:rounded-[30px]
 
         shadow-lg
 
@@ -438,7 +440,8 @@ function CategoryPage() {
           className="
           border border-gray-200
 
-          px-5 py-4
+        px-4 md:px-5
+py-3 md:py-4
 
           rounded-2xl
 
@@ -463,7 +466,8 @@ function CategoryPage() {
           className="
           border border-gray-200
 
-          px-5 py-4
+          px-4 md:px-5
+py-3 md:py-4
 
           rounded-2xl
 
@@ -484,7 +488,8 @@ function CategoryPage() {
           className="
           border border-gray-200
 
-          px-5 py-4
+        px-4 md:px-5
+py-3 md:py-4
 
           rounded-2xl
 
@@ -518,7 +523,8 @@ function CategoryPage() {
           className="
           bg-black text-white
 
-          px-7 py-4
+         px-5 md:px-7
+py-3 md:py-4
 
           rounded-2xl
 
@@ -589,7 +595,7 @@ function CategoryPage() {
           {/* STATS */}
           <div
             className="
-            flex flex-wrap gap-5
+           flex flex-col sm:flex-row gap-4 md:gap-5
 
             mb-10
           "
@@ -597,7 +603,8 @@ function CategoryPage() {
 
             <div
               className="
-              px-6 py-4
+              px-4 md:px-6
+py-3 md:py-4
 
               rounded-2xl
 
@@ -608,13 +615,13 @@ function CategoryPage() {
               font-bold
             "
             >
-              {filteredProducts.length}
-              + Products
+              {filteredProducts.length} Products Found
             </div>
 
             <div
               className="
-              px-6 py-4
+              px-4 md:px-6
+py-3 md:py-4
 
               rounded-2xl
 
@@ -625,7 +632,7 @@ function CategoryPage() {
               font-bold
             "
             >
-              Premium Collection ✨
+             Latest Collection ✨
             </div>
           </div>
 
@@ -637,7 +644,7 @@ function CategoryPage() {
             lg:grid-cols-3
             xl:grid-cols-4
 
-            gap-8
+            gap-5 md:gap-8
           "
           >
 
@@ -660,8 +667,7 @@ function CategoryPage() {
                 backdrop-blur-2xl
 
                 border border-white/60
-
-                rounded-[34px]
+rounded-[26px] md:rounded-[34px]
 
                 overflow-hidden
 
@@ -682,7 +688,7 @@ function CategoryPage() {
   className="
   relative
 
-  h-80 overflow-hidden
+ h-60 md:h-80 overflow-hidden
 
   bg-gradient-to-br
   from-gray-100
@@ -730,7 +736,7 @@ function CategoryPage() {
 </div>
 
                 {/* CONTENT */}
-                <div className="p-6">
+                <div className="p-4 md:p-6">
 
                   <p
                     className="
@@ -746,7 +752,7 @@ function CategoryPage() {
 
                   <h3
                     className="
-                    text-2xl font-black
+                  text-xl md:text-2xl font-black
 
                     text-gray-900
 
@@ -766,7 +772,7 @@ function CategoryPage() {
 
                     <p
                       className="
-                      text-4xl font-black
+                      text-3xl md:text-4xl font-black
                     "
                     >
                       ₹{p.price}
@@ -781,10 +787,27 @@ function CategoryPage() {
                       mb-2
                     "
                     >
-                      ₹
-                      {Math.floor(
-                        p.price * 1.2
-                      )}
+                     ₹{p.mrp || p.price}
+                     {p.mrp > p.price && (
+
+  <span
+    className="
+    ml-3
+
+    text-green-600
+
+    font-bold
+    "
+  >
+    {Math.round(
+      ((p.mrp - p.price) /
+        p.mrp) *
+        100
+    )}
+    % OFF
+  </span>
+
+)}
                     </span>
                   </div>
 
@@ -797,7 +820,7 @@ function CategoryPage() {
                     font-semibold
                   "
                   >
-                    Only few left 😮‍💨
+                    🚚 Fast Delivery Available
                   </div>
 
                   <button
@@ -811,7 +834,8 @@ function CategoryPage() {
                     className="
                     mt-6 w-full
 
-                    py-4 rounded-2xl
+                  py-3 md:py-4
+rounded-xl md:rounded-2xl
 
                     bg-black text-white
 

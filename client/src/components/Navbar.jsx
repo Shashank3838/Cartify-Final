@@ -279,7 +279,7 @@ const [showMobileMenu, setShowMobileMenu] = useState(false);
           {/* LEFT */}
           <div
             className="
-            flex items-center gap-10
+            flex items-center gap-4 lg:gap-10
             w-full lg:w-auto
           "
           >
@@ -360,7 +360,20 @@ const [showMobileMenu, setShowMobileMenu] = useState(false);
 {/* MOBILE MENU BUTTON */}
 <button
   onClick={() => setShowMobileMenu(!showMobileMenu)}
-  className="lg:hidden ml-auto text-3xl"
+  className="
+lg:hidden
+ml-auto
+text-3xl
+
+w-11
+h-11
+
+rounded-xl
+
+hover:bg-gray-100
+
+transition
+"
 >
   {showMobileMenu ? "✕" : "☰"}
 </button>
@@ -964,6 +977,76 @@ font-medium
             "
             />
           </div>
+          {suggestions.length > 0 && (
+
+  <div
+    className="
+      absolute
+      left-0
+      right-0
+      mt-2
+
+      bg-white
+
+      rounded-3xl
+
+      shadow-xl
+
+      border
+
+      overflow-hidden
+
+      z-50
+    "
+  >
+
+    {suggestions.map((item) => (
+
+      <button
+        key={item._id}
+
+        onClick={() =>
+          handleSuggestionClick(item.name)
+        }
+
+        className="
+          w-full
+          flex
+          items-center
+          gap-3
+
+          px-4
+          py-3
+
+          hover:bg-gray-100
+        "
+      >
+
+        <img
+          src={item.image}
+          alt={item.name}
+          className="w-12 h-12 rounded-xl object-cover"
+        />
+
+        <div className="text-left">
+
+          <p className="font-semibold">
+            {item.name}
+          </p>
+
+          <p className="text-sm text-gray-500">
+            ₹{item.price}
+          </p>
+
+        </div>
+
+      </button>
+
+    ))}
+
+  </div>
+
+)}
         </div>
       </nav>
 
@@ -990,7 +1073,7 @@ font-medium
         className={`
         fixed top-0 right-0 h-full
 
-        w-[390px]
+       w-full sm:w-[390px]
 
         bg-white/95 backdrop-blur-2xl
 

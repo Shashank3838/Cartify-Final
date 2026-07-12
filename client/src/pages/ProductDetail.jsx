@@ -54,7 +54,7 @@ const addCartRef = useRef(null);
       .then((data) => {
 
   setProduct(data);
-
+console.log(data);
   setSelectedImage(data.image);
 
 })
@@ -395,7 +395,9 @@ w-64 h-64
 {/* THUMBNAILS */}
 <div
   className="
-  flex gap-4 mt-6 justify-center
+  flex gap-3 md:gap-4
+mt-5 md:mt-6
+justify-center
   "
 >
 
@@ -409,7 +411,7 @@ w-64 h-64
       }
 
       className={`
-        w-20 h-20 rounded-2xl
+        w-16 h-16 md:w-20 md:h-20 rounded-2xl
         overflow-hidden
         border-2
 
@@ -539,29 +541,74 @@ border border-white/60 backdrop-blur-xl"
               </div>
 
               {/* PRICE */}
-              <div className="mt-8 flex items-end gap-4">
+              <div className="mt-8">
 
-                <h2 className="text-3xl md:text-5xl font-black text-black">
-                  ₹{product.price}
-                </h2>
+  <div className="flex items-end gap-4 flex-wrap">
 
-                <span
-                  className="text-gray-400
-                  line-through text-xl"
-                >
-                  ₹{Math.floor(product.price * 1.25)}
-                </span>
-              </div>
+    <h2
+      className="
+      text-4xl md:text-6xl
+      font-black
+      text-black
+      "
+    >
+      ₹{product.price}
+    </h2>
 
-              <p className="mt-3 text-green-600 font-bold">
-                25% OFF Limited Deal 🔥
-              </p>
+    <span
+      className="
+      text-lg md:text-2xl
+      text-gray-400
+      line-through
+      "
+    >
+      ₹{product.mrp || product.price}
+    </span>
+
+    {product.mrp > product.price && (
+
+      <span
+        className="
+        px-4 py-2
+
+        rounded-full
+
+        bg-green-100
+        text-green-700
+
+        font-bold
+        "
+      >
+        {Math.round(
+          ((product.mrp - product.price) /
+            product.mrp) *
+            100
+        )}
+        % OFF
+      </span>
+
+    )}
+
+  </div>
+
+</div>
+<p className="mt-3 text-green-600 font-bold">
+
+{product.mrp > product.price
+  ? `${Math.round(
+      ((product.mrp - product.price) /
+        product.mrp) *
+        100
+    )}% OFF Limited Deal 🔥`
+  : "Best Price Available 🔥"}
+
+</p>
 
               {/* DESCRIPTION */}
               <div
                 className="mt-8 bg-[#f7f9fc]
                 rounded-[24px]
-p-4 md:p-6
+p-4 md:p-4 md:p-6
                 border border-gray-100"
               >
 
@@ -574,6 +621,157 @@ p-4 md:p-6
                     "No description available"}
                 </p>
               </div>
+{/* PRODUCT SPECIFICATIONS */}
+
+<div
+  className="
+  mt-8
+  bg-[#f7f9fc]
+  rounded-[24px]
+  p-6
+  border border-gray-100
+"
+>
+
+  <h3
+    className="
+    font-black
+    text-xl
+    mb-5
+    "
+  >
+    Product Specifications
+  </h3>
+
+  <div className="space-y-4">
+
+    <div className="flex justify-between border-b pb-3">
+
+      <span className="text-gray-500">
+        SKU
+      </span>
+
+      <span className="font-bold">
+        {product.sku || "-"}
+      </span>
+
+    </div>
+
+    <div className="flex justify-between border-b pb-3">
+
+      <span className="text-gray-500">
+        Product Number
+      </span>
+
+      <span className="font-bold">
+        {product.productNumber || "-"}
+      </span>
+
+    </div>
+
+    <div className="flex justify-between border-b pb-3">
+
+      <span className="text-gray-500">
+        Serial Number
+      </span>
+
+      <span className="font-bold">
+        {product.serialNumber || "-"}
+      </span>
+
+    </div>
+
+    <div className="flex justify-between">
+
+      <span className="text-gray-500">
+        Warranty
+      </span>
+
+      <span className="font-bold">
+        1 Year Manufacturer Warranty
+      </span>
+
+    </div>
+{product.variants?.length > 0 && (
+
+  <>
+    <div className="border-t pt-5 mt-5">
+
+      <h4 className="font-bold text-lg mb-4">
+        Product Variants
+      </h4>
+
+      <div className="space-y-3">
+
+        {product.variants.map((variant, index) => (
+
+          <div
+            key={index}
+            className="
+            flex justify-between
+            border-b pb-2
+          "
+          >
+
+            <span className="text-gray-500">
+              {variant.name}
+            </span>
+
+            <span className="font-semibold">
+              {variant.value}
+            </span>
+
+          </div>
+
+        ))}
+
+      </div>
+
+    </div>
+  </>
+
+)}
+  </div>
+
+</div>
+
+{/* AVAILABLE OFFERS */}
+
+<div
+  className="
+  mt-8
+  bg-orange-50
+  border border-orange-200
+  rounded-[24px]
+   p-4 md:p-6
+"
+>
+
+  <h3 className="font-black text-lg md:text-xl mb-4">
+    🔥 Available Offers
+  </h3>
+
+  <div className="space-y-3">
+
+    <p>
+      💳 <span className="font-bold">Bank Offer:</span> 10% Instant Discount on select cards.
+    </p>
+
+    <p>
+      ⚡ <span className="font-bold">No Cost EMI:</span> Available from ₹2,999/month.
+    </p>
+
+    <p>
+      🎁 <span className="font-bold">Cashback:</span> Earn reward points on every purchase.
+    </p>
+
+    <p>
+      🚚 <span className="font-bold">Free Delivery:</span> Eligible for premium shipping.
+    </p>
+
+  </div>
+
+</div>
 
               {/* QUANTITY */}
               <div className="mt-8">
@@ -985,18 +1183,48 @@ mb-6 md:mb-8">
 
               <button
                 onClick={() => scrollSimilar("left")}
-                className="w-10 h-10 md:w-14 md:h-14 rounded-full
-                bg-white shadow-xl
-                hover:scale-110 transition"
+                className="
+hidden md:flex
+
+w-14 h-14
+
+rounded-full
+
+bg-white
+
+shadow-xl
+
+items-center
+justify-center
+
+hover:scale-110
+
+transition
+"
               >
                 ←
               </button>
 
               <button
                 onClick={() => scrollSimilar("right")}
-                className="w-10 h-10 md:w-14 md:h-14 rounded-full
-                bg-white shadow-xl
-                hover:scale-110 transition"
+               className="
+hidden md:flex
+
+w-14 h-14
+
+rounded-full
+
+bg-white
+
+shadow-xl
+
+items-center
+justify-center
+
+hover:scale-110
+
+transition
+"
               >
                 →
               </button>
@@ -1018,7 +1246,7 @@ mb-6 md:mb-8">
                 }
                 className="group min-w-[260px] md:min-w-[300px]
 max-w-[260px] md:max-w-[300px]
-                bg-white rounded-[32px]
+                bg-white rounded-[28px] md:rounded-[32px]
                 overflow-hidden cursor-pointer
                 shadow-[0_10px_40px_rgba(0,0,0,0.08)]
                 hover:shadow-[0_20px_60px_rgba(0,0,0,0.16)]
@@ -1060,7 +1288,7 @@ max-w-[260px] md:max-w-[300px]
                   </div>
 
                   <h3
-                    className="font-bold text-xl
+                    className="font-bold text-lg md:text-xl
                     text-gray-900 leading-snug"
                     style={{
                       display: "-webkit-box",

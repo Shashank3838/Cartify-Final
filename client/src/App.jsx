@@ -18,6 +18,7 @@ import Register from "./pages/Register";
 import SellerDashboard from "./pages/SellerDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import Inventory from "./pages/Inventory";
+import AdminAddProduct from "./pages/AdminAddProduct";
 import MyOrders from "./pages/Orders";
 import Accounts from "./pages/Accounts";
 import ProductDetail from "./pages/ProductDetail";
@@ -487,6 +488,10 @@ return;
 <Route
   path="/inventory"
   element={<Inventory />}
+/>
+<Route
+  path="/admin/add-product"
+  element={<AdminAddProduct />}
 />
 <Route
   path="/accounts"

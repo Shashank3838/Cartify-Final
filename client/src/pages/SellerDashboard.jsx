@@ -9,8 +9,22 @@ function SellerDashboard() {
 
 const fileInputRef = useRef();
   const [category, setCategory] = useState("");
-  const [brand, setBrand] = useState("");
-  const [stock, setStock] = useState(1);
+
+
+  const [mrp, setMrp] = useState("");
+
+const [sku, setSku] = useState("");
+
+const [productNumber, setProductNumber] = useState("");
+
+const [serialNumber, setSerialNumber] = useState("");
+
+const [variants, setVariants] = useState([
+  {
+    name: "",
+    value: "",
+  },
+]);
 
   const [products, setProducts] = useState([]);
 const [searchTerm, setSearchTerm] =
@@ -75,13 +89,23 @@ setTopProduct(topSelling || null);
   const [editingId, setEditingId] =
     useState(null);
 
-  const [editData, setEditData] =
-    useState({
-      name: "",
-      price: "",
-      description: "",
-      category: "",
-    });
+ const [editData, setEditData] =
+  useState({
+    name: "",
+    mrp: "",
+    price: "",
+    description: "",
+    category: "",
+
+    sku: "",
+    productNumber: "",
+    serialNumber: "",
+
+    variants: [],
+
+    image: null,
+    removeImage: false,
+  });
 
   const [stats, setStats] = useState({
     total: 0,
@@ -245,12 +269,23 @@ const handleAddProduct = async (e) => {
 
     const formData = new FormData();
 
-    formData.append("name", name);
-    formData.append("price", price);
-    formData.append("description", description);
-    formData.append("category", category);
-    formData.append("brand", brand);
-    formData.append("stock", stock);
+   formData.append("name", name);
+formData.append("mrp", mrp);
+formData.append("price", price);
+formData.append("description", description);
+formData.append("category", category);
+formData.append("sku", sku);
+formData.append("productNumber", productNumber);
+formData.append("serialNumber", serialNumber);
+
+formData.append(
+  "variants",
+  JSON.stringify(
+    variants.filter(
+      (v) => v.name.trim() && v.value.trim()
+    )
+  )
+);
 
 if (image instanceof File) {
 
@@ -286,13 +321,23 @@ console.log(
   data
 );
 
-    setName("");
-    setPrice("");
-    setDescription("");
-    setImage(null);
-    setCategory("");
-    setBrand("");
-    setStock(1);
+   setName("");
+setMrp("");
+setPrice("");
+setDescription("");
+setImage(null);
+setCategory("");
+
+setSku("");
+setProductNumber("");
+setSerialNumber("");
+
+setVariants([
+  {
+    name: "",
+    value: "",
+  },
+]);
 
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
@@ -348,14 +393,30 @@ fetchMyProducts();
 
     setEditingId(product._id);
 
-    setEditData({
-      name: product.name,
-      price: product.price,
-      description:
-        product.description,
-      category:
-        product.category || "",
-    });
+   setEditData({
+  name: product.name,
+  mrp: product.mrp || "",
+  price: product.price,
+
+  description: product.description,
+
+  category: product.category || "",
+
+  sku: product.sku || "",
+
+  productNumber:
+    product.productNumber || "",
+
+  serialNumber:
+    product.serialNumber || "",
+
+  variants:
+    product.variants || [],
+
+  image: null,
+
+  removeImage: false,
+});
   };
 
   // =====================================
@@ -363,28 +424,51 @@ fetchMyProducts();
   // =====================================
   const handleUpdate = async (id) => {
 
-    await fetch(
-      `${import.meta.env.VITE_API_URL}/api/products/${id}`,
-      {
-        method: "PUT",
+  const formData = new FormData();
 
-        headers: {
-          "Content-Type":
-            "application/json",
+  formData.append("name", editData.name);
+  formData.append("mrp", editData.mrp);
+  formData.append("price", editData.price);
+  formData.append("description", editData.description);
+  formData.append("category", editData.category);
 
-          Authorization:
-            "Bearer " +
-            localStorage.getItem("token"),
-        },
+  formData.append("sku", editData.sku);
+  formData.append("productNumber", editData.productNumber);
+  formData.append("serialNumber", editData.serialNumber);
 
-        body: JSON.stringify(editData),
-      }
-    );
+  formData.append(
+    "variants",
+    JSON.stringify(editData.variants)
+  );
 
-    setEditingId(null);
+  if (editData.image) {
+    formData.append("image", editData.image);
+  }
 
-    fetchMyProducts();
-  };
+  formData.append(
+    "removeImage",
+    editData.removeImage
+  );
+
+  await fetch(
+    `${import.meta.env.VITE_API_URL}/api/products/${id}`,
+    {
+      method: "PUT",
+
+      headers: {
+        Authorization:
+          "Bearer " +
+          localStorage.getItem("token"),
+      },
+
+      body: formData,
+    }
+  );
+
+  setEditingId(null);
+
+  fetchMyProducts();
+};
 
   return (
 
@@ -1012,41 +1096,60 @@ cursor-pointer
                   }
                 />
 
+                <div className="grid grid-cols-2 gap-4">
+
+  <input
+    type="number"
+    placeholder="MRP"
+
+    className="
+    w-full px-5 py-4
+    rounded-2xl border
+    "
+
+    value={mrp}
+
+    onChange={(e) =>
+      setMrp(e.target.value)
+    }
+  />
+
+  <input
+    type="number"
+    placeholder="Selling Price"
+
+    className="
+    w-full px-5 py-4
+    rounded-2xl border
+    "
+
+    value={price}
+
+    onChange={(e) =>
+      setPrice(e.target.value)
+    }
+  />
+
+</div>
+
+
                 <input
-                  type="number"
+  type="text"
 
-                  placeholder="Price"
+  placeholder="SKU"
 
-                  className="
-                  w-full px-5 py-4
+  className="
+  w-full px-5 py-4
 
-                  rounded-2xl border
-                "
+  rounded-2xl border
+"
 
-                  value={price}
+  value={sku}
 
-                  onChange={(e) =>
-                    setPrice(e.target.value)
-                  }
-                />
-
-                <input
-                  type="text"
-
-                  placeholder="Brand"
-
-                  className="
-                  w-full px-5 py-4
-
-                  rounded-2xl border
-                "
-
-                  value={brand}
-
-                  onChange={(e) =>
-                    setBrand(e.target.value)
-                  }
-                />
+  onChange={(e) =>
+    setSku(e.target.value)
+  }
+/>
 
                 <textarea
                   rows={5}
@@ -1068,79 +1171,61 @@ cursor-pointer
                   }
                 />
 
-                <input
-                  type="number"
+               <div className="grid grid-cols-2 gap-4">
 
-                  placeholder="Stock Quantity"
+  <input
+    type="text"
 
-                  className="
-                  w-full px-5 py-4
+    placeholder="Product Number"
 
-                  rounded-2xl border
-                "
+    className="
+    w-full px-5 py-4
+    rounded-2xl border
+    "
 
-                  value={stock}
+    value={productNumber}
 
-                  onChange={(e) =>
-                    setStock(e.target.value)
-                  }
-                />
+    onChange={(e) =>
+      setProductNumber(e.target.value)
+    }
+  />
 
-                <select
-                  className="
-                  w-full px-5 py-4
+  <input
+    type="text"
 
-                  rounded-2xl border
-                "
+    placeholder="Serial Number"
 
-                  value={category}
+    className="
+    w-full px-5 py-4
+    rounded-2xl border
+    "
 
-                  onChange={(e) =>
-                    setCategory(
-                      e.target.value
-                    )
-                  }
-                >
+    value={serialNumber}
 
-                  <option value="">
-                    Select Category
-                  </option>
+    onChange={(e) =>
+      setSerialNumber(e.target.value)
+    }
+  />
 
-                  <option value="Electronics">
-                    Electronics
-                  </option>
+</div>
 
-                  <option value="Fashion">
-                    Fashion
-                  </option>
+               <input
+  type="text"
 
-                  <option value="Sneakers">
-                    Sneakers
-              
-                  </option>
+  placeholder="Category"
 
-                  <option value="Accessories">
-                    Accessories
-                  </option>
+  className="
+  w-full px-5 py-4
 
-              
-                  <option value="Beauty">
-                    Beauty
-                  </option>
+  rounded-2xl border
+  "
 
-                  <option value="Sports">
-                    Sports
-                  </option>
+  value={category}
 
-                  
-                  <option value="Toys">
-                    Toys
-                  </option>
-
-                  <option value="Other">
-                    Other
-                  </option>
-                </select>
+  onChange={(e) =>
+    setCategory(e.target.value)
+  }
+/>
 
 <button
   type="button"
@@ -1237,7 +1322,97 @@ cursor-pointer
   </label>
 
 </div>
+{/* VARIANTS */}
+<div className="space-y-4">
 
+  <h3 className="text-xl font-black">
+    Product Variants
+  </h3>
+
+  {variants.map((variant, index) => (
+
+    <div
+      key={index}
+      className="grid grid-cols-2 gap-4"
+    >
+
+      <input
+        type="text"
+        placeholder="Variant Name"
+
+        className="
+        w-full px-5 py-4
+        rounded-2xl border
+        "
+
+        value={variant.name}
+
+        onChange={(e) => {
+
+          const updated = [...variants];
+
+          updated[index].name =
+            e.target.value;
+
+          setVariants(updated);
+
+        }}
+      />
+
+      <input
+        type="text"
+        placeholder="Variant Value"
+
+        className="
+        w-full px-5 py-4
+        rounded-2xl border
+        "
+
+        value={variant.value}
+
+        onChange={(e) => {
+
+          const updated = [...variants];
+
+          updated[index].value =
+            e.target.value;
+
+          setVariants(updated);
+
+        }}
+      />
+
+    </div>
+
+  ))}
+
+  <button
+    type="button"
+
+    onClick={() =>
+      setVariants([
+        ...variants,
+        {
+          name: "",
+          value: "",
+        },
+      ])
+    }
+
+    className="
+    px-6 py-3
+
+    rounded-xl
+
+    bg-gray-200
+
+    font-semibold
+    "
+  >
+    + Add Variant
+  </button>
+
+</div>
                 {image && (
 
                   <img
@@ -1420,23 +1595,51 @@ transition-all duration-300
                         "
                         />
 
-                        <input
-                          value={editData.price}
+                      <div className="grid grid-cols-2 gap-4">
 
-                          onChange={(e) =>
-                            setEditData({
-                              ...editData,
-                              price:
-                                e.target.value,
-                            })
-                          }
+  <input
+    type="number"
 
-                          className="
-                          w-full px-5 py-4
+    placeholder="MRP"
 
-                          rounded-2xl border
-                        "
-                        />
+    value={editData.mrp}
+
+    onChange={(e) =>
+      setEditData({
+        ...editData,
+        mrp: e.target.value,
+      })
+    }
+
+    className="
+    w-full px-5 py-4
+
+    rounded-2xl border
+    "
+  />
+
+  <input
+    type="number"
+
+    placeholder="Selling Price"
+
+    value={editData.price}
+
+    onChange={(e) =>
+      setEditData({
+        ...editData,
+        price: e.target.value,
+      })
+    }
+
+    className="
+    w-full px-5 py-4
+
+    rounded-2xl border
+    "
+  />
+
+</div>
 
                         <textarea
                           rows={5}
@@ -1460,7 +1663,222 @@ transition-all duration-300
                           rounded-2xl border
                         "
                         />
+<input
+  type="text"
 
+  placeholder="SKU"
+
+  value={editData.sku}
+
+  onChange={(e) =>
+    setEditData({
+      ...editData,
+      sku: e.target.value,
+    })
+  }
+
+  className="
+  w-full px-5 py-4
+
+  rounded-2xl border
+  "
+/>
+
+<div className="grid grid-cols-2 gap-4">
+
+  <input
+    type="text"
+
+    placeholder="Product Number"
+
+    value={editData.productNumber}
+
+    onChange={(e) =>
+      setEditData({
+        ...editData,
+        productNumber: e.target.value,
+      })
+    }
+
+    className="
+    w-full px-5 py-4
+
+    rounded-2xl border
+    "
+  />
+
+  <input
+    type="text"
+
+    placeholder="Serial Number"
+
+    value={editData.serialNumber}
+
+    onChange={(e) =>
+      setEditData({
+        ...editData,
+        serialNumber: e.target.value,
+      })
+    }
+
+    className="
+    w-full px-5 py-4
+
+    rounded-2xl border
+    "
+  />
+<input
+  type="text"
+
+  placeholder="Category"
+
+  value={editData.category}
+
+  onChange={(e) =>
+    setEditData({
+      ...editData,
+      category: e.target.value,
+    })
+  }
+
+  className="
+  w-full px-5 py-4
+
+  rounded-2xl border
+  "
+/>
+<input
+  type="file"
+  accept="image/*"
+  onChange={(e) =>
+    setEditData({
+      ...editData,
+      image: e.target.files[0],
+    })
+  }
+  className="
+  w-full px-5 py-4
+  rounded-2xl border
+  "
+/>
+
+
+<label className="flex items-center gap-3">
+
+  <input
+    type="checkbox"
+
+    checked={editData.removeImage}
+
+    onChange={(e) =>
+      setEditData({
+        ...editData,
+        removeImage: e.target.checked,
+      })
+    }
+  />
+
+  Remove Current Image
+
+</label>
+{/* EDIT VARIANTS */}
+
+<div className="space-y-4 mt-6">
+
+  <h3 className="text-xl font-black">
+    Product Variants
+  </h3>
+
+  {editData.variants.map((variant, index) => (
+
+    <div
+      key={index}
+      className="grid grid-cols-2 gap-4"
+    >
+
+      <input
+        type="text"
+        placeholder="Variant Name"
+
+        value={variant.name}
+
+        onChange={(e) => {
+
+          const updated = [...editData.variants];
+
+          updated[index].name = e.target.value;
+
+          setEditData({
+            ...editData,
+            variants: updated,
+          });
+
+        }}
+
+        className="
+        w-full px-5 py-4
+        rounded-2xl border
+        "
+      />
+
+      <input
+        type="text"
+        placeholder="Variant Value"
+
+        value={variant.value}
+
+        onChange={(e) => {
+
+          const updated = [...editData.variants];
+
+          updated[index].value = e.target.value;
+
+          setEditData({
+            ...editData,
+            variants: updated,
+          });
+
+        }}
+
+        className="
+        w-full px-5 py-4
+        rounded-2xl border
+        "
+      />
+
+    </div>
+
+  ))}
+
+  <button
+    type="button"
+
+    onClick={() =>
+      setEditData({
+        ...editData,
+
+        variants: [
+          ...editData.variants,
+          {
+            name: "",
+            value: "",
+          },
+        ],
+      })
+    }
+
+    className="
+    px-6 py-3
+    rounded-xl
+    bg-gray-200
+    font-semibold
+    "
+  >
+    + Add Variant
+  </button>
+
+</div>
+</div>
                         <div className="flex gap-4">
 
                           <button
@@ -1571,53 +1989,25 @@ transition-all duration-300
                                 </span>
                               )}
 
-                              {p.brand && (
+                           
 
-                                <span
-                                  className="
-                                  text-xs
+                             
+                             
+{p.status === "approved" ? (
 
-                                  px-3 py-1
-                                  rounded-full
+  <span
+    className="
+    text-xs
 
-                                  bg-blue-100
-                                  text-blue-700
-                                "
-                                >
-                                  {p.brand}
-                                </span>
-                              )}
+    px-3 py-1
+    rounded-full
 
-                              <span
-                                className="
-                                text-xs
-
-                                px-3 py-1
-                                rounded-full
-
-                                bg-black text-white
-                              "
-                              >
-                                Stock: {p.stock}
-                              </span>
-
-                              {p.status ===
-                              "approved" ? (
-
-                                <span
-                                  className="
-                                  text-xs
-
-                                  px-3 py-1
-                                  rounded-full
-
-                                  bg-green-100
-                                  text-green-700
-                                "
-                                >
-                                  Approved ✅
-                                </span>
-
+    bg-green-100
+    text-green-700
+    "
+  >
+    Approved ✅
+  </span>
                               ) : (
 
                                 <span

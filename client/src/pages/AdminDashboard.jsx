@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import toast from "react-hot-toast";
 
 function AdminDashboard() {
-
+const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [view, setView] = useState("products");
@@ -782,11 +783,25 @@ function AdminDashboard() {
 
         <button
   onClick={() => window.location.href = "/inventory"}
+  
 className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray-100"
 >
   Inventory Manager 📦
 </button>
-
+<button
+  onClick={() => navigate("/admin/add-product")}
+  className="
+  px-7 py-3
+  rounded-2xl
+  font-bold
+  transition-all
+  bg-green-500
+  text-white
+  hover:bg-green-600
+  "
+>
+  Add Product ➕
+</button>
 
         </div>
 

@@ -59,14 +59,17 @@ router.post(
 
     try {
 
-      const {
-        name,
-        price,
-        description,
-        category,
-        brand,
-        stock,
-      } = req.body;
+    const {
+  name,
+  mrp,
+  price,
+  description,
+  category,
+  sku,
+  productNumber,
+  serialNumber,
+  variants,
+} = req.body;
 
 console.log("BODY:", req.body);
 console.log("FILE:", req.file);
@@ -103,19 +106,25 @@ if (req.file) {
   );
 }
       const product = new Product({
-        name,
-        price,
-        description,
-        category,
-        brand,
-        stock,
+  name,
+  mrp,
+  price,
+  description,
+  category,
+  sku,
+  productNumber,
+  serialNumber,
 
-        seller: req.user.id,
+  variants: variants
+    ? JSON.parse(variants)
+    : [],
 
-        status: "pending",
+  seller: req.user.id,
 
-       image: imageUrl,
-      });
+  status: "pending",
+
+  image: imageUrl,
+});
 
       await product.save();
 
@@ -255,14 +264,18 @@ router.put(
 
     try {
 
-      const {
-        name,
-        price,
-        description,
-        category,
-        brand,
-        stock,
-      } = req.body;
+  const {
+  name,
+  mrp,
+  price,
+  description,
+  category,
+  sku,
+  productNumber,
+  serialNumber,
+  variants,
+  removeImage,
+} = req.body;
 
       const product =
         await Product.findById(
@@ -288,35 +301,44 @@ router.put(
       }
 
       product.name =
-        name || product.name;
+  name || product.name;
 
-      product.price =
-        price || product.price;
+product.mrp =
+  mrp || product.mrp;
 
-      product.description =
-        description ||
-        product.description;
+product.price =
+  price || product.price;
 
-      product.category =
-        category ||
-        product.category;
+product.description =
+  description || product.description;
 
-      product.brand =
-        brand || product.brand;
+product.category =
+  category || product.category;
 
-      product.stock =
-        stock || product.stock;
+product.sku =
+  sku || product.sku;
 
-      if (req.file) {
+product.productNumber =
+  productNumber || product.productNumber;
 
-        product.image =
-          req.file.path;
+product.serialNumber =
+  serialNumber || product.serialNumber;
 
-      } else if (req.body.image) {
+if (variants) {
+  product.variants = JSON.parse(variants);
+}
 
-        product.image =
-          req.body.image;
-      }
+    if (removeImage === "true") {
+
+  product.image = "";
+
+}
+
+if (req.file) {
+
+  product.image = req.file.path;
+
+}
 
       product.status = "pending";
 
