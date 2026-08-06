@@ -237,7 +237,8 @@ function CategoryPage() {
 
       px-6 md:px-10
 
-      py-10
+      pt-28 md:pt-36
+pb-10
     "
     >
 
@@ -298,8 +299,8 @@ py-14 md:py-24
           <div
             className="
             inline-flex items-center gap-3
-
-            px-5 py-3
+px-4 md:px-5
+py-2 md:py-3
 
             rounded-full
 
@@ -347,7 +348,7 @@ py-14 md:py-24
 
             max-w-2xl
 
-            leading-9
+            leading-7 md:leading-9
           "
           >
             {currentTheme.subtitle}
@@ -363,7 +364,8 @@ py-14 md:py-24
 
             <button
               className="
-              px-8 py-4
+             px-6 md:px-8
+py-3 md:py-4
 
               rounded-2xl
 
@@ -443,7 +445,8 @@ rounded-[22px] md:rounded-[30px]
         px-4 md:px-5
 py-3 md:py-4
 
-          rounded-2xl
+          w-full
+rounded-2xl
 
           outline-none
 
@@ -568,7 +571,7 @@ py-3 md:py-4
 
           <h2
             className="
-            text-4xl font-black
+            text-3xl md:text-4xl font-black
 
             text-gray-800
           "
@@ -688,7 +691,7 @@ rounded-[26px] md:rounded-[34px]
   className="
   relative
 
- h-60 md:h-80 overflow-hidden
+ h-56 md:h-80 overflow-hidden
 
   bg-gradient-to-br
   from-gray-100
@@ -705,7 +708,7 @@ rounded-[26px] md:rounded-[34px]
 
     px-4 py-2
 
-    rounded-full
+  rounded-xl md:rounded-full
 
     bg-black text-white
 
@@ -792,7 +795,7 @@ rounded-[26px] md:rounded-[34px]
 
   <span
     className="
-    ml-3
+   ml-2 md:ml-3
 
     text-green-600
 

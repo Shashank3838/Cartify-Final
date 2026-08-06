@@ -26,7 +26,8 @@ const OrderTimeline = ({ status }) => {
               )}
 
               <div
-                className={`w-8 h-8 flex items-center justify-center rounded-full text-xs font-bold z-10 transition ${
+                className={`w-9 h-9
+md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs font-bold z-10 transition ${
                   isCompleted
                     ? "bg-green-500 text-white"
                     : isActive
@@ -159,7 +160,9 @@ const activeOrders = orders.filter(
   };
 
   return (
-    <div className="pt-40 px-8 pb-8 bg-gray-100 min-h-screen">
+    <div className="pt-40
+px-4 md:px-8
+pb-8 bg-gray-100 min-h-screen">
       <div
   className="
   bg-gradient-to-r
@@ -169,18 +172,18 @@ const activeOrders = orders.filter(
 
   text-white
 
-  p-8
+  p-5 md:p-8
 
-  rounded-[35px]
+  rounded-[28px] md:rounded-[35px]
 
-  mb-10
+  mb-8 md:mb-10
 "
 >
-  <p className="uppercase tracking-[4px] text-gray-300">
+  <p className="uppercase tracking-[2px] md:tracking-[4px] text-gray-300">
     Order Center
   </p>
 
-  <h1 className="text-5xl font-black mt-2">
+  <h1 className="text-3xl md:text-5xl font-black mt-2">
     My Orders 📦
   </h1>
 
@@ -189,44 +192,45 @@ const activeOrders = orders.filter(
   </p>
 </div>
 
-<div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-10">
+<div className="grid grid-cols-2
+lg:grid-cols-4 gap-5 mb-10">
 
-  <div className="bg-white p-5 rounded-3xl shadow-md">
+  <div className="bg-white p-5 rounded-[24px] md:rounded-3xl shadow-md">
     <p className="text-gray-500 text-sm">
       Total Orders
     </p>
 
-    <h2 className="text-3xl font-black mt-2">
+    <h2 className="text-2xl md:text-3xl font-black mt-2">
       {orders.length}
     </h2>
   </div>
 
-  <div className="bg-white p-5 rounded-3xl shadow-md">
+  <div className="bg-white p-5 rounded-[24px] md:rounded-3xl shadow-md">
     <p className="text-gray-500 text-sm">
       Total Spent
     </p>
 
-    <h2 className="text-3xl font-black mt-2">
+    <h2 className="text-2xl md:text-3xl font-black mt-2">
       ₹{totalSpent}
     </h2>
   </div>
 
-  <div className="bg-white p-5 rounded-3xl shadow-md">
+  <div className="bg-white p-5 rounded-[24px] md:rounded-3xl shadow-md">
     <p className="text-gray-500 text-sm">
       Delivered
     </p>
 
-    <h2 className="text-3xl font-black mt-2 text-green-600">
+    <h2 className="text-2xl md:text-3xl font-black mt-2 text-green-600">
       {deliveredOrders}
     </h2>
   </div>
 
-  <div className="bg-white p-5 rounded-3xl shadow-md">
+  <div className="bg-white p-5 rounded-[24px] md:rounded-3xl shadow-md">
     <p className="text-gray-500 text-sm">
       Active
     </p>
 
-    <h2 className="text-3xl font-black mt-2 text-blue-600">
+    <h2 className="text-2xl md:text-3xl font-black mt-2 text-blue-600">
       {activeOrders}
     </h2>
   </div>
@@ -236,19 +240,63 @@ const activeOrders = orders.filter(
       {loading ? (
         <p>Loading...</p>
       ) : orders.length === 0 ? (
-        <p>No orders yet</p>
+       <div
+className="
+mt-24
+
+text-center
+"
+>
+
+<div className="text-7xl">
+📦
+</div>
+
+<h2
+className="
+mt-6
+
+text-3xl
+
+font-black
+"
+>
+No Orders Yet
+</h2>
+
+<p
+className="
+mt-3
+
+text-gray-500
+"
+>
+Start shopping to see your orders here.
+</p>
+
+</div>
       ) : (
         orders.map((order) => (
           <div
             key={order._id}
-            className="bg-white p-6 mb-6 rounded-2xl shadow-md hover:shadow-xl transition"
+            className="bg-white p-4 md:p-6 mb-6 rounded-[24px] md:rounded-[28px] shadow-md hover:shadow-xl transition"
           >
 
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex
+flex-col md:flex-row
+
+gap-3
+
+md:gap-0
+
+md:items-center
+
+justify-between mb-4">
               <p className="text-sm text-gray-500">
                 Order ID: {order._id.slice(-8)}
               </p>
-              <p className="font-bold text-lg">
+              <p className="font-black
+text-2xl md:text-lg">
                 ₹ {order.totalPrice}
               </p>
             </div>
@@ -272,8 +320,13 @@ const activeOrders = orders.filter(
   key={index}
   className="
   flex
-  items-center
-  justify-between
+flex-col sm:flex-row
+
+items-start sm:items-center
+
+justify-between
+
+gap-4
 
   py-3
 
@@ -282,7 +335,7 @@ const activeOrders = orders.filter(
 "
 >
 
-  <div className="flex items-center gap-4">
+  <div className="flex items-center gap-3 md:gap-4">
 
     <img
       src={
@@ -292,8 +345,8 @@ const activeOrders = orders.filter(
       }
       alt={item.name}
       className="
-      w-16
-      h-16
+     w-20 h-20
+md:w-16 md:h-16
 
       object-cover
 
@@ -307,7 +360,7 @@ const activeOrders = orders.filter(
 
       <h3
         className="
-        font-semibold
+        font-bold text-base md:text-lg
       "
       >
         {item.name}
@@ -329,7 +382,7 @@ const activeOrders = orders.filter(
   <p
     className="
     font-bold
-    text-lg
+    text-xl md:text-lg
     "
   >
     ₹ {item.price}
@@ -339,12 +392,22 @@ const activeOrders = orders.filter(
               ))}
             </div>
 
-            <div className="mt-5 flex gap-3">
+            <div className="mt-5
+
+flex
+
+flex-col sm:flex-row
+
+gap-3">
               {(order.status === "pending" || order.status === "paid") && (
                 <button
                   onClick={() => cancelOrder(order._id)}
                   disabled={cancellingId === order._id}
-                  className="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600"
+                  className="w-full sm:w-auto
+
+px-4
+
+py-3 rounded-lg bg-red-500 text-white hover:bg-red-600"
                 >
                   Cancel ❌
                 </button>
@@ -354,7 +417,11 @@ const activeOrders = orders.filter(
                 <button
                   onClick={() => requestReturn(order._id)}
                   disabled={returningId === order._id}
-                  className="px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
+                  className="w-full sm:w-auto
+
+px-4
+
+py-3 rounded-lg bg-orange-500 text-white hover:bg-orange-600"
                 >
                   Return 🔁
                 </button>

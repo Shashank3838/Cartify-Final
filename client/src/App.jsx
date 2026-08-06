@@ -389,7 +389,7 @@ return;
   w-[300px]
   h-[300px]
 
-  rounded-full
+  rounded-xl md:rounded-full
 
   bg-blue-400/20
 
@@ -519,11 +519,12 @@ return;
 
           {/* TOP */}
           <div
-            className="
-            max-w-7xl mx-auto
-            px-10 py-20
-            grid md:grid-cols-4 gap-16
-          "
+          className="
+max-w-7xl mx-auto
+px-5 md:px-10
+py-12 md:py-20
+grid md:grid-cols-4 gap-16
+"
           >
 
             {/* BRAND */}
@@ -531,7 +532,7 @@ return;
 
               <h1
                className="
-text-5xl
+
 font-black
 mb-5
 
@@ -684,12 +685,12 @@ text-transparent
   from-indigo-500/10
   to-blue-500/10
   border border-white/10
-  rounded-2xl
+  rounded-[24px] md:rounded-2xl
   p-4
   mb-5
 "
 >
-  <p className="text-sm text-gray-300">
+  <p className="text-xs md:text-sm text-gray-300">
     🚀 Join 10,000+ shoppers receiving
     exclusive product drops.
   </p>
@@ -858,14 +859,14 @@ text-white
           }
 
           className="
-          fixed bottom-6 right-6
+         fixed bottom-4 right-4 md:bottom-6 md:right-6
 
-          w-20 h-20 rounded-full
+          w-16 h-16 md:w-20 md:h-20 rounded-full
 
           bg-gradient-to-br
           from-black to-gray-800
 
-          text-white text-3xl
+          text-white text-2xl md:text-3xl
 
           shadow-[0_0_50px_rgba(0,0,0,0.5)]
 
@@ -903,15 +904,22 @@ text-white
 
           <div
             className="
-            fixed bottom-32 right-6
+           fixed
+bottom-20 md:bottom-32
 
-            w-[360px] h-[520px]
+right-2 md:right-6
+
+w-[94vw] md:w-[360px]
+
+max-w-[360px]
+
+h-[68vh] md:h-[520px]
 
             bg-white/90 backdrop-blur-2xl
 
             border border-white/60
 
-            rounded-[35px]
+          rounded-[28px] md:rounded-[35px]
 
             shadow-[0_20px_80px_rgba(0,0,0,0.2)]
 
@@ -931,7 +939,7 @@ from-black
 via-gray-900
 to-indigo-900 text-white
 
-              p-5
+             p-4 md:p-5
 
               flex items-center justify-between
             "
@@ -941,7 +949,7 @@ to-indigo-900 text-white
 
                 <h2
                   className="
-                  font-black text-xl
+                 font-black text-lg md:text-xl
                 "
                 >
                   Cartify AI ✨
@@ -962,7 +970,7 @@ to-indigo-900 text-white
 
   <p
     className="
-    text-sm text-gray-300
+  text-xs md:text-sm text-gray-300
   "
   >
     AI Online • Premium Shopping Assistant
@@ -1018,13 +1026,13 @@ to-indigo-900 text-white
 
 }}
       className="
-      px-4 py-2
+     px-3 md:px-4 py-2
 
       bg-gray-100
 
       rounded-full
 
-      text-xs font-semibold
+      text-[11px] md:text-xs font-semibold
 
       hover:bg-black
       hover:text-white
@@ -1041,7 +1049,7 @@ to-indigo-900 text-white
 <div
   className="
   flex-1 overflow-y-auto
-  p-5 space-y-4
+  p-3 md:p-5 space-y-4
 "
 >
 <div
@@ -1050,7 +1058,7 @@ to-indigo-900 text-white
   from-indigo-50
   to-blue-50
 
-  p-4
+  p-3 md:p-4
 
   rounded-2xl
 
@@ -1061,7 +1069,7 @@ to-indigo-900 text-white
   <h3
     className="
     font-black
-    text-lg
+text-base md:text-lg
   "
   >
     👋 Welcome to Cartify AI
@@ -1084,7 +1092,8 @@ to-indigo-900 text-white
 
       className={`
       max-w-[85%]
-      p-4 rounded-3xl
+    p-3 md:p-4 rounded-2xl md:rounded-3xl
+
       text-sm leading-7
       shadow-lg
 
@@ -1134,7 +1143,7 @@ text-white
                 alt={product.name}
 
                 className="
-                w-full h-32 object-cover
+                w-full h-28 md:h-32 object-cover
               "
               />
 
@@ -1150,7 +1159,7 @@ text-white
 
                 <p
                   className="
-                  text-lg font-black mt-1
+                  text-base md:text-lg font-black mt-1
                 "
                 >
                   ₹{product.price}
@@ -1192,7 +1201,7 @@ to-indigo-900 text-white
     <div
       className="
       bg-gray-100 text-gray-800
-      p-4 rounded-3xl
+      p-3 md:p-4 rounded-2xl md:rounded-3xl
       text-sm shadow-lg
       max-w-[85%]
     "
@@ -1237,7 +1246,7 @@ to-indigo-900 text-white
             {/* INPUT */}
             <div
               className="
-              p-4 border-t
+             p-3 md:p-4 border-t
 
               flex gap-3
             "
@@ -1261,7 +1270,7 @@ to-indigo-900 text-white
                 placeholder="Ask Cartify AI..."
 
                 className="
-                flex-1 px-4 py-3
+                flex-1 px-3 md:px-4 py-2.5 md:py-3
 
                 rounded-2xl border
 
@@ -1277,7 +1286,7 @@ to-indigo-900 text-white
   onClick={startListening}
 
   className={`
-  px-4 rounded-2xl
+  px-3 md:px-4 rounded-2xl
 
   ${
     listening
@@ -1301,7 +1310,7 @@ to-indigo-900 text-white
                 onClick={handleAI}
 
                 className="
-                px-5 rounded-2xl
+                px-4 md:px-5 rounded-2xl
 
                 bg-black text-white
 

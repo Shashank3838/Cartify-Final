@@ -472,7 +472,19 @@ fetchMyProducts();
 
   return (
 
-    <div className="min-h-screen bg-[#f5f7fb] px-6 py-8 pt-36">
+    <div
+className="
+min-h-screen
+
+bg-[#f5f7fb]
+
+px-4 md:px-6
+
+pb-8
+
+pt-32 md:pt-36
+"
+>
 
       <div className="max-w-7xl mx-auto">
 
@@ -481,12 +493,13 @@ fetchMyProducts();
           className="
           relative overflow-hidden
 
-          rounded-[40px]
+          rounded-[28px] md:rounded-[40px]
 
           bg-gradient-to-br
           from-black via-gray-900 to-blue-950
+px-5 md:px-10
 
-          px-10 py-16 mb-12
+py-8 md:py-16 mb-12
         "
         >
 <div
@@ -526,7 +539,7 @@ fetchMyProducts();
 
             <p
               className="
-              uppercase tracking-[6px]
+              uppercase tracking-[2px] md:tracking-[6px]
 
               text-sm text-gray-400
 
@@ -538,7 +551,7 @@ fetchMyProducts();
 
             <h1
               className="
-              text-5xl md:text-7xl
+             text-3xl md:text-7xl
 
               font-black text-white
             "
@@ -548,9 +561,15 @@ fetchMyProducts();
 
            <p
   className="
-  text-gray-300 text-lg
+  text-gray-300
 
-  mt-6 max-w-3xl leading-8
+text-base md:text-lg
+
+  mt-4 md:mt-6
+
+max-w-3xl
+
+leading-7 md:leading-8
 "
 >
   Welcome back! 🚀
@@ -651,7 +670,7 @@ cursor-pointer
 
                   <h2
                     className="
-                    text-4xl font-black
+                    text-3xl md:text-4xl font-black
                     mt-3
                   "
                   >
@@ -661,14 +680,14 @@ cursor-pointer
 
                 <div
                   className="
-                  w-16 h-16 rounded-2xl
+                  w-14 h-14 md:w-16 md:h-16 rounded-2xl
 
                   bg-black text-white
 
                   flex items-center
                   justify-center
 
-                  text-3xl
+                  text-2xl md:text-3xl
                 "
                 >
                   {item.icon}
@@ -681,12 +700,12 @@ cursor-pointer
 {/* RECENT ACTIVITY */}
 <div
   className="
-  bg-white rounded-[35px]
-  p-8 mb-10
+  bg-white rounded-[28px] md:rounded-[35px]
+  p-5 md:p-8 mb-10
   shadow-md
 "
 >
-  <div className="flex items-center justify-between mb-6">
+ <div className="flex flex-col md:flex-row gap-5 md:gap-0 md:items-center justify-between mb-6">
     <div>
       <p
         className="
@@ -700,7 +719,7 @@ cursor-pointer
 
       <h2
         className="
-        text-3xl font-black mt-2
+        text-2xl md:text-3xl font-black mt-2
       "
       >
         Recent Orders ⚡
@@ -709,10 +728,10 @@ cursor-pointer
 
     <div
       className="
-      w-14 h-14 rounded-2xl
+      w-12 h-12 md:w-14 md:h-14 rounded-2xl
       bg-black text-white
       flex items-center justify-center
-      text-2xl
+      text-xl md:text-2xl
     "
     >
       🔔
@@ -780,14 +799,14 @@ cursor-pointer
   from-yellow-50
   to-orange-50
 
-  rounded-[35px]
-  p-8
+  rounded-[28px] md:rounded-[35px]
+ p-5 md:p-8
   mb-10
 
   border border-yellow-200
 "
 >
-  <div className="flex items-center justify-between">
+ <div className="flex flex-col md:flex-row gap-8 md:gap-0 md:items-center justify-between">
 
     <div>
 
@@ -803,7 +822,7 @@ cursor-pointer
 
       <h2
         className="
-        text-3xl font-black
+        text-2xl md:text-3xl font-black
         mt-2
       "
       >
@@ -822,7 +841,7 @@ cursor-pointer
 
       <p
         className="
-        text-4xl font-black
+       text-3xl md:text-4xl font-black
         mt-4
       "
       >
@@ -843,7 +862,7 @@ cursor-pointer
 
     <div
       className="
-      text-7xl
+      text-6xl md:text-7xl
     "
     >
       🏆
@@ -859,8 +878,8 @@ cursor-pointer
   from-indigo-50
   to-blue-50
 
-  rounded-[35px]
-  p-8
+ rounded-[28px] md:rounded-[35px]
+ p-5 md:p-8
   mb-10
 
   border border-indigo-100
@@ -879,7 +898,7 @@ cursor-pointer
 
   <h2
     className="
-    text-3xl font-black mt-2
+   text-2xl md:text-3xl font-black mt-2
     mb-6
   "
   >
@@ -924,18 +943,18 @@ cursor-pointer
 <div
   className="
   bg-white
-  rounded-[35px]
-  p-8
+  rounded-[28px] md:rounded-[35px]
+  p-5 md:p-8
   mb-10
   shadow-md
 "
 >
 
-  <div className="flex items-center gap-6">
+<div className="flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
 
     <div
       className="
-      w-24 h-24
+      w-20 h-20 md:w-24 md:h-24
       rounded-full
 
       bg-gradient-to-br
@@ -947,7 +966,7 @@ cursor-pointer
       flex items-center
       justify-center
 
-      text-4xl
+     text-3xl md:text-4xl
       font-black
     "
     >
@@ -968,7 +987,7 @@ cursor-pointer
 
       <h2
         className="
-        text-3xl font-black
+        text-2xl md:text-3xl font-black
         mt-2
       "
       >
@@ -984,7 +1003,7 @@ cursor-pointer
 
   <div
     className="
-    grid md:grid-cols-4
+    grid grid-cols-2 md:grid-cols-4
     gap-4
     mt-8
   "
@@ -1040,7 +1059,7 @@ cursor-pointer
   grid grid-cols-1
   lg:grid-cols-3
 
-  gap-10 items-start
+  gap-6 md:gap-10 items-start
 
   lg:h-[calc(100vh-120px)]
 "
@@ -1058,9 +1077,9 @@ cursor-pointer
               onSubmit={handleAddProduct}
 
               className="
-              bg-white rounded-[35px]
+              bg-white rounded-[28px] md:rounded-[35px]
 
-              p-8 shadow-md
+               p-5 md:p-8 shadow-md
 
               max-h-[85vh]
               overflow-y-auto
@@ -1069,7 +1088,7 @@ cursor-pointer
 
               <h2
                 className="
-                text-3xl font-black
+                text-2xl md:text-3xl font-black
                 mb-8
               "
               >
@@ -1096,7 +1115,7 @@ cursor-pointer
                   }
                 />
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
   <input
     type="number"
@@ -1171,7 +1190,7 @@ cursor-pointer
                   }
                 />
 
-               <div className="grid grid-cols-2 gap-4">
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
   <input
     type="text"
@@ -1254,7 +1273,7 @@ cursor-pointer
 
   rounded-[25px]
 
-  p-8 text-center
+  p-5 md:p-8 text-center
 
   bg-gray-50
 "
@@ -1333,7 +1352,7 @@ cursor-pointer
 
     <div
       key={index}
-      className="grid grid-cols-2 gap-4"
+      className="grid grid-cols-1 md:grid-cols-2 gap-4"
     >
 
       <input
@@ -1426,7 +1445,7 @@ cursor-pointer
                     alt="preview"
 
                     className="
-                    w-full h-72
+                    w-full h-56 md:h-72
 
                     object-cover
                     rounded-[25px]
@@ -1464,7 +1483,7 @@ cursor-pointer
 >
 
             {/* TABS */}
-            <div className="flex gap-4 mb-10">
+            <div className="flex flex-col sm:flex-row gap-4 mb-10">
 
               <button
                 onClick={() =>
@@ -1472,7 +1491,7 @@ cursor-pointer
                 }
 
                 className={`
-                  px-8 py-4 rounded-2xl
+                  w-full sm:w-auto px-6 md:px-8 py-4 rounded-2xl
                   font-bold transition-all duration-300
 
                   ${
@@ -1498,7 +1517,8 @@ cursor-pointer
                 }
 
                 className={`
-                  px-8 py-4 rounded-2xl
+                  w-full sm:w-auto
+px-6 md:px-8 py-4 rounded-2xl
                   font-bold transition-all duration-300
 
                   ${
@@ -1560,7 +1580,7 @@ cursor-pointer
                     key={p._id}
 
                     className="
-bg-white rounded-[35px]
+bg-white rounded-[28px] md:rounded-[35px]
 
 overflow-hidden
 
@@ -1575,7 +1595,7 @@ transition-all duration-300
 
                     {editingId === p._id ? (
 
-                      <div className="p-8 space-y-5">
+                      <div className="p-5 md:p-8 space-y-5">
 
                         <input
                           value={editData.name}
@@ -1595,7 +1615,7 @@ transition-all duration-300
                         "
                         />
 
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
   <input
     type="number"
@@ -1684,7 +1704,7 @@ transition-all duration-300
   "
 />
 
-<div className="grid grid-cols-2 gap-4">
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
   <input
     type="text"
@@ -1793,7 +1813,7 @@ transition-all duration-300
 
     <div
       key={index}
-      className="grid grid-cols-2 gap-4"
+     className="grid grid-cols-1 md:grid-cols-2 gap-4"
     >
 
       <input
@@ -1879,7 +1899,7 @@ transition-all duration-300
 
 </div>
 </div>
-                        <div className="flex gap-4">
+                      <div className="flex flex-col sm:flex-row gap-4">
 
                           <button
                             onClick={() =>
@@ -1927,14 +1947,14 @@ transition-all duration-300
                         flex flex-col
                         md:flex-row
 
-                        gap-6 p-7
+                        gap-6 p-5 md:p-7
                       "
                       >
 
                         <div
                           className="
-                          w-full md:w-56
-                          h-56
+                        w-full md:w-56
+                        h-56 md:h-56
 
                           rounded-[30px]
                           overflow-hidden
@@ -2028,7 +2048,7 @@ transition-all duration-300
 
                             <h3
                               className="
-                              text-3xl font-black
+                              text-2xl md:text-3xl font-black
                             "
                             >
                               {p.name}
@@ -2046,7 +2066,7 @@ transition-all duration-300
 
                             <p
                               className="
-                              text-4xl font-black
+                              text-3xl md:text-4xl font-black
                               mt-6
                             "
                             >
@@ -2056,7 +2076,7 @@ transition-all duration-300
 
                           <div
                             className="
-                            flex gap-4 mt-8
+                           flex flex-col sm:flex-row gap-4 mt-8
                           "
                           >
 
@@ -2066,7 +2086,7 @@ transition-all duration-300
                               }
 
                               className="
-                              px-6 py-3
+                            w-full sm:w-auto px-6 py-3
 
                               rounded-2xl
 
@@ -2085,13 +2105,12 @@ transition-all duration-300
                               }
 
                               className="
-                              px-6 py-3
-
-                              rounded-2xl
-
-                              bg-red-500
-                              text-white
-                            "
+w-full sm:w-auto
+px-6 py-3
+rounded-2xl
+bg-red-500
+text-white
+"
                             >
                               Delete 🗑️
                             </button>
@@ -2110,7 +2129,7 @@ transition-all duration-300
 
               <div
                 className="
-                bg-white rounded-[35px]
+                bg-white rounded-[28px] md:rounded-[35px]
 
                 shadow-md overflow-hidden
               "
@@ -2118,7 +2137,7 @@ transition-all duration-300
 
                 <div
                   className="
-                  p-8 border-b
+                  p-5 md:p-8 border-b
 
                   flex items-center
                   justify-between
@@ -2141,7 +2160,7 @@ transition-all duration-300
 
                     <h2
                       className="
-                      text-4xl font-black
+                      text-3xl md:text-4xl font-black
                       mt-3
                     "
                     >
@@ -2151,14 +2170,14 @@ transition-all duration-300
 
                   <div
                     className="
-                    w-16 h-16 rounded-3xl
+                    w-14 h-14 md:w-16 md:h-16 rounded-3xl
 
                     bg-black text-white
 
                     flex items-center
                     justify-center
 
-                    text-3xl
+              text-2xl md:text-3xl
                   "
                   >
                     📦
@@ -2204,7 +2223,7 @@ transition-all duration-300
                           key={order._id}
 
                           className="
-p-8
+p-5 md:p-8
 
 hover:bg-gray-50
 
@@ -2336,11 +2355,14 @@ duration-300
                                 <div
                                   key={i}
 
-                                  className="
-                                  border rounded-[25px]
-
-                                  p-5 flex gap-5
-                                "
+                                 className="
+border
+rounded-[25px]
+p-5
+flex
+flex-col sm:flex-row
+gap-5
+"
                                 >
 
                                   <img

@@ -118,7 +118,7 @@ function Register() {
   className="
   relative
   min-h-screen
-  pt-28
+ pt-36 md:pt-28
   overflow-hidden
   flex
   items-center
@@ -246,8 +246,8 @@ function Register() {
         relative
         z-10
         w-full
-        max-w-5xl
-        rounded-[35px]
+        max-w-4xl
+      rounded-[28px] md:rounded-[35px]
         overflow-hidden
         border
         border-white/30
@@ -428,7 +428,7 @@ function Register() {
           flex
           items-center
           justify-center
-          p-8 lg:p-12"
+          p-6 md:p-8 lg:p-12"
         >
 
           <form
@@ -442,7 +442,8 @@ function Register() {
 
             <div
               className="
-              w-20 h-20
+              w-16 h-16
+md:w-20 md:h-20
               mx-auto
               mb-7
               rounded-[24px]
@@ -453,7 +454,7 @@ function Register() {
               flex
               items-center
               justify-center
-              text-4xl
+             text-3xl md:text-4xl
               hover:rotate-6
               hover:scale-110
               transition-all
@@ -466,7 +467,7 @@ function Register() {
 
             <h2
               className="
-              text-5xl
+            text-3xl md:text-5xl
               font-black
               text-center
               text-[#0f172a]
@@ -479,7 +480,7 @@ function Register() {
               className="
               text-center
               text-gray-500
-              mb-8"
+              mb-6 md:mb-8"
             >
               Create your new account
             </p>
@@ -513,7 +514,8 @@ function Register() {
 
                 className="
                 w-full
-                px-5 py-4
+               px-4 md:px-5
+py-3.5 md:py-4
                 rounded-2xl
                 bg-white/30
                 backdrop-blur-xl
@@ -524,7 +526,7 @@ function Register() {
                 focus:outline-none
                 focus:ring-2
                 focus:ring-blue-400
-                hover:scale-[1.02]
+                focus:scale-[1.02]
                 hover:shadow-[0_10px_35px_rgba(37,99,235,0.18)]
                 transition-all
                 duration-300"
@@ -560,7 +562,7 @@ function Register() {
 
                 className="
                 w-full
-                px-5 py-4
+                px-5 py-3.5 md:py-4
                 rounded-2xl
                 bg-white/30
                 backdrop-blur-xl
@@ -673,7 +675,7 @@ function Register() {
               to-[#2563eb]
               text-white
               font-bold
-              text-lg
+             text-base md:text-lg
               shadow-[0_15px_45px_rgba(37,99,235,0.30)]
               hover:scale-[1.03]
               hover:-translate-y-1
@@ -703,7 +705,7 @@ function Register() {
               className="
               text-center
               text-gray-600
-              mt-7"
+              mt-6 md:mt-7"
             >
               Already have an account?{" "}
 

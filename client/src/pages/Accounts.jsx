@@ -54,32 +54,35 @@ const averageOrder =
 );
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb] pt-36 px-10 pb-10">
+    <div className="min-h-screen bg-[#f5f7fb] pt-36
+px-4 md:px-10
+pb-8 md:pb-10">
 
       {/* HERO */}
       <div
         className="
-        rounded-[40px]
+        
+       rounded-[28px] md:rounded-[40px]
         overflow-hidden
         bg-gradient-to-br
         from-[#0b1220]
         via-[#111827]
         to-[#4c1d95]
         text-white
-        p-14
+        p-6 md:p-14
         shadow-2xl
         mb-10
       "
       >
-        <p className="uppercase tracking-[8px] text-gray-300 text-sm">
-          CARTIFY FINANCE CENTER
+        <p className="uppercase tracking-[2px] md:tracking-[8px] text-gray-300 text-sm">
+          ONESIGHT FINANCE CENTER
         </p>
 
-        <h1 className="text-6xl font-black mt-4">
+        <h1 className="text-3xl md:text-6xl font-black mt-4">
           Accounts & Transactions 💰
         </h1>
 
-        <p className="text-gray-300 mt-5 text-xl">
+        <p className="text-gray-300 mt-5 text-base md:text-xl">
           Monitor every payment, revenue, orders and marketplace earnings.
         </p>
 
@@ -91,8 +94,8 @@ const averageOrder =
           gap-3
           bg-white/10
           rounded-2xl
-          px-6
-          py-4
+         px-4 md:px-6
+py-3 md:py-4
         "
         >
           <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
@@ -110,42 +113,55 @@ const averageOrder =
       </div>
 
       {/* STATS */}
-      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
 
-        <div className="bg-white rounded-3xl shadow-xl p-7">
+        <div className="bg-white rounded-[24px] md:rounded-3xl shadow-xl p-7">
           <p className="text-gray-500">Total Revenue</p>
-          <h2 className="text-5xl font-black mt-3">
+          <h2 className="text-2xl md:text-5xl font-black mt-3">
            ₹{totalRevenue.toLocaleString()}
           </h2>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-7">
+        <div className="bg-white rounded-[24px] md:rounded-3xl shadow-xl p-7">
           <p className="text-gray-500">Total Orders</p>
-          <h2 className="text-5xl font-black mt-3">
+          <h2 className="text-2xl md:text-5xl font-black mt-3">
             {orders.length}
           </h2>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-7">
+        <div className="bg-white rounded-[24px] md:rounded-3xl shadow-xl p-5 md:p-7">
           <p className="text-gray-500">Successful Payments</p>
-          <h2 className="text-5xl font-black mt-3">
+          <h2 className="text-2xl md:text-5xl font-black mt-3">
             {successfulOrders.length}
           </h2>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-7">
+        <div className="bg-white rounded-[24px] md:rounded-3xl shadow-xl p-5 md:p-7">
           <p className="text-gray-500">Average Order</p>
-          <h2 className="text-5xl font-black mt-3">
+          <h2 className="text-2xl md:text-5xl font-black mt-3">
             ₹{averageOrder.toLocaleString()}
           </h2>
         </div>
 
       </div>
-<div className="bg-white rounded-3xl shadow-xl p-8">
+<div className="bg-white rounded-[24px]
+md:rounded-3xl
 
-  <div className="flex justify-between items-center mb-6">
+shadow-xl
 
-    <h2 className="text-3xl font-black">
+p-4 md:p-8">
+
+  <div className="flex
+
+flex-col md:flex-row
+
+items-start md:items-center
+
+gap-4
+
+justify-between mb-6">
+
+   <h2 className="text-2xl md:text-3xl font-black">
       Recent Transactions 💳
     </h2>
 
@@ -154,7 +170,7 @@ const averageOrder =
   placeholder="Search Customer..."
   value={search}
   onChange={(e) => setSearch(e.target.value)}
-  className="border rounded-xl px-4 py-3 w-80 outline-none focus:ring-2 focus:ring-indigo-500"
+  className="border rounded-xl px-4 py-3 w-full md:w-80 outline-none focus:ring-2 focus:ring-indigo-500"
 />
 
   </div>
@@ -189,7 +205,7 @@ const averageOrder =
       </td>
 
       <td className="py-5 font-semibold">
-        {console.log(order)}
+       
 {order.user?.name || "Unknown"}
       </td>
 

@@ -26,7 +26,7 @@ function LoadingScreen() {
       {/* BACKGROUND GLOW */}
       <div
         className="
-        absolute w-[750px] h-[750px]
+        absolute w-[420px] h-[420px] md:w-[750px] md:h-[750px]
 
         bg-blue-500/20
 
@@ -41,7 +41,7 @@ function LoadingScreen() {
         className="
         absolute bottom-[-120px]
 
-        w-[500px] h-[500px]
+        w-[300px] h-[300px] md:w-[500px] md:h-[500px]
 
         bg-orange-500/10
 
@@ -65,7 +65,7 @@ function LoadingScreen() {
         }}
 
         className="
-        absolute top-20 left-24
+        absolute top-10 left-6 md:top-20 md:left-24
 
         text-5xl
       "
@@ -86,7 +86,7 @@ function LoadingScreen() {
         }}
 
         className="
-        absolute bottom-24 right-24
+        absolute bottom-12 right-6 md:bottom-24 md:right-24
 
         text-6xl
       "
@@ -145,7 +145,7 @@ function LoadingScreen() {
             className="
             relative
 
-            w-56 h-28
+            w-40 h-20 md:w-56 md:h-28
 
             rounded-t-full
 
@@ -195,10 +195,10 @@ function LoadingScreen() {
           </div>
 
           {/* STRINGS */}
-          <div className="flex gap-24">
+          <div className="flex gap-16 md:gap-24">
 
-            <div className="w-[2px] h-28 bg-white/90" />
-            <div className="w-[2px] h-28 bg-white/90" />
+            <div className="w-[2px] h-20 md:h-28 bg-white/90" />
+            <div className="w-[2px] h-20 md:h-28 bg-white/90" />
 
           </div>
 
@@ -218,9 +218,9 @@ function LoadingScreen() {
             className="
             relative
 
-            w-40 h-40
+           w-28 h-28 md:w-40 md:h-40
 
-            rounded-[38px]
+           rounded-[28px] md:rounded-[38px]
 
             bg-gradient-to-br
             from-orange-300
@@ -243,7 +243,7 @@ function LoadingScreen() {
               className="
               absolute top-3 left-3
 
-              w-20 h-20
+            w-14 h-14 md:w-20 md:h-20
 
               rounded-full
 
@@ -260,7 +260,7 @@ function LoadingScreen() {
 
               -translate-x-1/2
 
-              w-10 h-full
+              w-7 md:w-10 h-full
 
               bg-orange-200/40
             "
@@ -273,7 +273,7 @@ function LoadingScreen() {
 
               -translate-y-1/2
 
-              w-full h-10
+              w-full h-7 md:h-10
 
               bg-orange-200/30
             "
@@ -292,7 +292,7 @@ function LoadingScreen() {
               }}
 
               className="
-              text-7xl drop-shadow-2xl
+             text-5xl md:text-7xl drop-shadow-2xl
             "
             >
               📦
@@ -320,7 +320,7 @@ function LoadingScreen() {
 
         className="
         relative z-10
-        text-center mt-16
+        text-center mt-10 md:mt-16 px-4
       "
       >
 
@@ -328,7 +328,7 @@ function LoadingScreen() {
           className="
           text-white
 
-          text-5xl md:text-7xl
+          text-3xl md:text-7xl
 
           font-black
 
@@ -342,7 +342,7 @@ function LoadingScreen() {
           className="
           text-gray-400
 
-          mt-6 text-xl
+         mt-5 text-base md:mt-6 md:text-xl px-6
         "
         >
           Cartify is preparing your premium journey...
@@ -352,7 +352,7 @@ function LoadingScreen() {
         <div
           className="
           flex items-center justify-center
-          gap-3 mt-8
+          gap-2 md:gap-3 mt-6 md:mt-8
         "
         >
 
@@ -364,7 +364,7 @@ function LoadingScreen() {
             }}
 
             className="
-            w-3 h-3 rounded-full
+            w-2.5 h-2.5 md:w-3 md:h-3 rounded-full
             bg-orange-400
           "
           />
@@ -378,7 +378,7 @@ function LoadingScreen() {
             }}
 
             className="
-            w-3 h-3 rounded-full
+            w-2.5 h-2.5 md:w-3 md:h-3 rounded-full
             bg-orange-400
           "
           />
@@ -392,7 +392,7 @@ function LoadingScreen() {
             }}
 
             className="
-            w-3 h-3 rounded-full
+           w-2.5 h-2.5 md:w-3 md:h-3 rounded-full
             bg-orange-400
           "
           />

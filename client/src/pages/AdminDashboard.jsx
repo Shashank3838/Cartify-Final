@@ -248,8 +248,11 @@ const navigate = useNavigate();
     <div
       className="min-h-screen
       bg-[#f5f7fb]
-      px-6 py-8
-       pt-36"
+     px-4 md:px-6
+
+pb-8
+
+pt-32 md:pt-36"
     >
 
       <div className="max-w-7xl mx-auto">
@@ -257,10 +260,12 @@ const navigate = useNavigate();
         {/* HERO */}
         <div
           className="relative overflow-hidden
-          rounded-[40px]
+          rounded-[28px] md:rounded-[40px]
           bg-gradient-to-br
           from-black via-gray-900 to-purple-950
-          px-10 py-16 mb-12
+          px-5 md:px-10
+
+py-8 md:py-16 mb-12
           shadow-[0_20px_80px_rgba(0,0,0,0.25)]"
         >
 
@@ -292,7 +297,7 @@ const navigate = useNavigate();
 
             <p
               className="uppercase
-              tracking-[6px]
+              tracking-[2px] md:tracking-[6px]
               text-sm text-gray-400
               font-semibold mb-5"
             >
@@ -300,7 +305,7 @@ const navigate = useNavigate();
             </p>
 
             <h1
-              className="text-5xl md:text-7xl
+              className="text-3xl md:text-7xl
               font-black text-white"
             >
               Admin Dashboard 👑
@@ -308,8 +313,13 @@ const navigate = useNavigate();
 
             <p
               className="text-gray-300
-              text-lg mt-6
-              max-w-2xl leading-8"
+              text-base md:text-lg
+
+mt-4 md:mt-6
+
+max-w-2xl
+
+leading-7 md:leading-8"
             >
               Monitor platform products,
               approvals, orders and
@@ -326,7 +336,9 @@ const navigate = useNavigate();
   bg-white/10
   backdrop-blur-md
 
-  px-6 py-4
+  px-4 md:px-6
+
+py-3 md:py-4
 
   rounded-2xl
 "
@@ -408,8 +420,8 @@ const navigate = useNavigate();
               key={i}
 
               className="bg-white
-              rounded-[30px]
-              p-7 shadow-lg
+            rounded-[24px] md:rounded-[30px]
+              p-5 md:p-7 shadow-lg
               hover:-translate-y-2
               hover:shadow-2xl
               transition-all
@@ -429,7 +441,7 @@ const navigate = useNavigate();
                   </p>
 
                   <h2
-                    className="text-4xl
+                    className="text-3xl md:text-4xl
                     font-black mt-3"
                   >
                     {item.value}
@@ -437,7 +449,7 @@ const navigate = useNavigate();
                 </div>
 
                 <div
-                  className="w-16 h-16
+                  className="w-14 h-14 md:w-16 md:h-16
                   rounded-2xl
                   bg-black text-white
                   flex items-center
@@ -458,8 +470,8 @@ const navigate = useNavigate();
   from-blue-50
   to-indigo-50
 
-  rounded-[35px]
-  p-8
+  rounded-[28px] md:rounded-[35px]
+ p-5 md:p-8
   mb-10
 
   border border-blue-100
@@ -478,14 +490,21 @@ const navigate = useNavigate();
 
   <h2
     className="
-    text-3xl font-black
+   text-2xl md:text-3xl font-black
     mt-2 mb-6
   "
   >
     Platform Insights 📊
   </h2>
 
-  <div className="grid md:grid-cols-4 gap-4">
+  <div
+  className="
+  grid
+  grid-cols-2
+  md:grid-cols-4
+  gap-4
+"
+>
 
     <div className="bg-white rounded-2xl p-4">
       📦 Products
@@ -522,8 +541,8 @@ const navigate = useNavigate();
 <div
   className="
   bg-white
-  rounded-[35px]
-  p-8
+ rounded-[28px] md:rounded-[35px]
+p-5 md:p-8
   mb-10
   shadow-lg
 "
@@ -541,7 +560,7 @@ const navigate = useNavigate();
 
   <h2
     className="
-    text-3xl font-black
+   text-2xl md:text-3xl font-black
     mt-2 mb-6
   "
   >
@@ -578,9 +597,9 @@ const navigate = useNavigate();
   className="
   bg-white
 
-  rounded-[35px]
+ rounded-[28px] md:rounded-[35px]
 
-  p-8
+ p-5 md:p-8
 
   mb-10
 
@@ -590,7 +609,7 @@ const navigate = useNavigate();
 
   <h2
     className="
-    text-3xl font-black
+  text-2xl md:text-3xl font-black
     mb-6
   "
   >
@@ -600,7 +619,7 @@ const navigate = useNavigate();
   <div
     className="
     grid
-    md:grid-cols-4
+    grid-cols-2 md:grid-cols-4
     gap-4
   "
   >
@@ -638,7 +657,9 @@ const navigate = useNavigate();
 </div>
         {/* TOGGLE */}
         <div
-          className="flex gap-4
+          className="flex
+flex-col sm:flex-row
+gap-4
           mb-10"
         >
 {/* MARKETPLACE HEALTH */}
@@ -649,8 +670,10 @@ const navigate = useNavigate();
   from-green-50
   to-emerald-50
 
-  rounded-[35px]
-  p-8
+  rounded-[28px] md:rounded-[35px]
+
+  p-5 md:p-8
+
   mb-10
 
   border border-green-100
@@ -668,16 +691,16 @@ const navigate = useNavigate();
     Platform Status
   </p>
 
-  <h2
-    className="
-    text-3xl font-black
-    mb-6
-  "
-  >
+ <h2
+  className="
+  text-2xl md:text-3xl font-black
+  mb-6
+"
+>
     Marketplace Health 🟢
   </h2>
 
-  <div className="grid md:grid-cols-4 gap-4">
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
     <div className="bg-white p-5 rounded-2xl">
       <p className="text-gray-500">
@@ -739,7 +762,9 @@ const navigate = useNavigate();
               setView("products")
             }
 
-            className={`px-7 py-3
+            className={`w-full sm:w-auto
+px-6 md:px-7
+py-3
             rounded-2xl
             font-bold transition-all
 
@@ -757,7 +782,9 @@ const navigate = useNavigate();
               setView("orders")
             }
 
-            className={`px-7 py-3
+            className={`w-full sm:w-auto
+px-6 md:px-7
+py-3
             rounded-2xl
             font-bold transition-all
 
@@ -771,7 +798,9 @@ const navigate = useNavigate();
           </button>
           <button
   onClick={() => setView("seller-management")}
-  className={`px-7 py-3 rounded-2xl font-bold transition-all ${
+  className={`w-full sm:w-auto
+px-6 md:px-7
+py-3 rounded-2xl font-bold transition-all ${
     view === "seller-management"
       ? "bg-black text-white shadow-xl"
       : "bg-white hover:bg-gray-100"
@@ -784,14 +813,18 @@ const navigate = useNavigate();
         <button
   onClick={() => window.location.href = "/inventory"}
   
-className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray-100"
+className="w-full sm:w-auto
+px-6 md:px-7
+py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray-100"
 >
   Inventory Manager 📦
 </button>
 <button
   onClick={() => navigate("/admin/add-product")}
   className="
-  px-7 py-3
+  w-full sm:w-auto
+px-6 md:px-7
+py-3
   rounded-2xl
   font-bold
   transition-all
@@ -826,8 +859,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
 
             <div
               className="bg-white
-              rounded-[30px]
-              p-16 text-center
+             rounded-[24px] md:rounded-[30px]
+              p-8 md:p-16 text-center
               shadow-lg"
             >
 
@@ -852,8 +885,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                   key={p._id}
 
                   className="bg-white
-                  rounded-[35px]
-                  p-7 shadow-lg
+                 rounded-[28px] md:rounded-[35px]
+                  p-5 md:p-7 shadow-lg
                   hover:shadow-2xl
                   hover:-translate-y-2
                   transition-all
@@ -869,7 +902,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                     {/* IMAGE */}
                     <div
                       className="w-full
-                      lg:w-72 h-72
+                    lg:w-72
+h-56 md:h-72
                       rounded-[30px]
                       overflow-hidden"
                     >
@@ -947,14 +981,14 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                         </div>
 
                         <h2
-                          className="text-4xl
-                          font-black"
+                          className="text-3xl md:text-4xl
+font-black"
                         >
                           {p.name}
                         </h2>
 
                         <p
-                          className="text-5xl
+                          className="text-3xl md:text-5xl
                           font-black mt-5"
                         >
                           ₹{p.price}
@@ -971,7 +1005,9 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                       {/* BUTTONS */}
                       <div
                         className="flex
-                        flex-wrap gap-4 mt-8"
+                        
+flex-col sm:flex-row
+gap-4 mt-8"
                       >
 
                         {p.status !==
@@ -985,7 +1021,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                               )
                             }
 
-                            className="px-7
+                            className="w-full sm:w-auto
+px-6 md:px-7
                             py-4 rounded-2xl
                             bg-green-500
                             text-white
@@ -1010,7 +1047,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                               )
                             }
 
-                            className="px-7
+                            className="w-full sm:w-auto
+px-6 md:px-7
                             py-4 rounded-2xl
                             bg-red-500
                             text-white
@@ -1039,8 +1077,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
 
             <div
               className="bg-white
-              rounded-[30px]
-              p-16 text-center
+             rounded-[24px] md:rounded-[30px]
+              p-8 md:p-16 text-center
               shadow-lg"
             >
 
@@ -1063,8 +1101,8 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                   key={o._id}
 
                   className="bg-white
-                  rounded-[35px]
-                  p-8 shadow-lg
+                rounded-[28px] md:rounded-[35px]
+                p-5 md:p-8 shadow-lg
                   hover:shadow-2xl
                   hover:-translate-y-2
                   transition-all
@@ -1088,7 +1126,7 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                       </h2>
 
                       <p
-                        className="text-5xl
+                        className="text-3xl md:text-5xl
                         font-black mt-4"
                       >
                         ₹{o.totalPrice}
@@ -1161,8 +1199,10 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
                             >
 
                               <div
-                                className="flex
-                                justify-between"
+                               className="flex
+flex-col sm:flex-row
+justify-between
+gap-2"
                               >
 
                                 <span
@@ -1288,15 +1328,15 @@ className="px-7 py-3 rounded-2xl font-bold transition-all bg-white hover:bg-gray
 <div
 className="
 bg-white
-rounded-[35px]
-p-8
+rounded-[28px] md:rounded-[35px]
+p-5 md:p-8
 shadow-lg
 "
 >
 
 <h2
 className="
-text-4xl
+text-3xl md:text-4xl
 font-black
 mb-8
 "
@@ -1472,13 +1512,19 @@ View Listings
 
 {view === "seller-listings" && selectedSeller && (
 
-<div className="bg-white rounded-[35px] p-8 shadow-lg">
+<div className="bg-white
+rounded-[28px] md:rounded-[35px]
+p-5 md:p-8 shadow-lg">
 
-<div className="flex justify-between items-center mb-8">
+<div className="flex
+flex-col md:flex-row
+gap-5
+md:items-center
+justify-between mb-8">
 
 <div>
 
-<h2 className="text-4xl font-black">
+<h2 className="text-3xl md:text-4xl font-black">
 {selectedSeller.name}
 </h2>
 
@@ -1510,12 +1556,19 @@ product.seller?._id === selectedSeller._id
 
 <div
 key={product._id}
-className="border rounded-2xl p-6 flex justify-between items-center"
+className="border
+rounded-2xl
+p-5 md:p-6
+flex
+flex-col sm:flex-row
+gap-5
+sm:items-center
+justify-between"
 >
 
 <div>
 
-<h2 className="text-2xl font-bold">
+<h2 className="text-xl md:text-2xl font-bold">
 {product.name}
 </h2>
 
@@ -1533,7 +1586,7 @@ Status :
 <img
 src={product.image}
 alt={product.name}
-className="w-24 h-24 rounded-xl object-cover"
+className="w-20 h-20 md:w-24 md:h-24 rounded-xl object-cover"
 />
 
 </div>

@@ -190,7 +190,14 @@ function AdminAddProduct() {
 
   return (
 
-<div className="min-h-screen bg-[#f5f7fb] pt-36 px-6">
+<div className="min-h-screen
+bg-[#f5f7fb]
+
+pt-32 md:pt-36
+
+px-4 md:px-6
+
+pb-8">
 
   <div className="max-w-4xl mx-auto">
      <form
@@ -199,9 +206,9 @@ function AdminAddProduct() {
 className="
 bg-white
 
-rounded-[35px]
+rounded-[28px] md:rounded-[35px]
 
-p-10
+p-5 md:p-10
 
 shadow-xl
 "
@@ -209,7 +216,11 @@ shadow-xl
 
               <h2
                 className="
-               text-4xl text-center font-black
+              text-3xl md:text-4xl
+
+text-center
+
+font-black
                 mb-8
               "
               >
@@ -236,7 +247,10 @@ shadow-xl
                   }
                 />
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid
+grid-cols-1
+sm:grid-cols-2
+gap-4">
 
   <input
     type="number"
@@ -311,7 +325,10 @@ shadow-xl
                   }
                 />
 
-               <div className="grid grid-cols-2 gap-4">
+               <div className="grid
+grid-cols-1
+sm:grid-cols-2
+gap-4">
 
   <input
     type="text"
@@ -392,9 +409,11 @@ shadow-xl
   border-2 border-dashed
   border-gray-300
 
-  rounded-[25px]
+ rounded-[22px] md:rounded-[25px]
 
-  p-8 text-center
+p-5 md:p-8
+
+text-center
 
   bg-gray-50
 "
@@ -425,13 +444,17 @@ shadow-xl
   "
   >
 
-    <div className="text-5xl mb-4">
+    <div className="text-4xl md:text-5xl
+
+mb-4">
       📸
     </div>
 
     <h3
       className="
-      text-xl font-black
+     text-lg md:text-xl
+
+font-black
     "
     >
       Upload Product Image
@@ -449,7 +472,9 @@ shadow-xl
       className="
       mt-5 inline-block
 
-      px-6 py-3
+      px-5 md:px-6
+
+py-3
 
       rounded-2xl
 
@@ -465,7 +490,9 @@ shadow-xl
 {/* VARIANTS */}
 <div className="space-y-4">
 
-  <h3 className="text-xl font-black">
+  <h3 className="text-lg md:text-xl
+
+font-black">
     Product Variants
   </h3>
 
@@ -473,7 +500,10 @@ shadow-xl
 
     <div
       key={index}
-      className="grid grid-cols-2 gap-4"
+      className="grid
+grid-cols-1
+sm:grid-cols-2
+gap-4"
     >
 
       <input
@@ -540,7 +570,11 @@ shadow-xl
     }
 
     className="
-    px-6 py-3
+   w-full sm:w-auto
+
+px-6
+
+py-3
 
     rounded-xl
 
@@ -566,17 +600,21 @@ shadow-xl
                     alt="preview"
 
                     className="
-                    w-full h-56
+                   w-full
+
+h-48 md:h-56
 
                     object-cover
-                    rounded-[25px]
+                    rounded-[22px] md:rounded-[25px]
                   "
                   />
                 )}
 
                 <button
                   className="
-                  w-full py-5
+                 w-full
+
+py-4 md:py-5
 
                   rounded-2xl
 
