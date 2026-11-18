@@ -105,11 +105,17 @@ const orderSchema = new mongoose.Schema({
   // 🔥 SHIPROCKET READY
   trackingId: String,
 
-  courierName: String,
+shipmentId: String,
 
-  estimatedDelivery: Date,
+awbCode: String,
 
-  deliveredAt: Date
+trackingUrl: String,
+
+courierName: String,
+
+estimatedDelivery: Date,
+
+deliveredAt: Date
 
 }, { timestamps: true });
 

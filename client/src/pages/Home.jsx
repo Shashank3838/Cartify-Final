@@ -432,7 +432,7 @@ max-w-full md:max-w-[320px]
 
             {/* IMAGE */}
             <div
-              className="relative h-52 md:h-64 md:h-80 overflow-hidden
+              className="relative h-52 md:h-64 :h-80 overflow-hidden
               bg-gradient-to-br
               from-gray-100 to-gray-200"
             >

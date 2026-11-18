@@ -138,7 +138,7 @@ mb-10">❤️ My Wishlist</h2>
                   {p.name}
                 </h3>
 
-                <p className="text-2xl font-black font-bold mt-2">
+                <p className="text-2xl font-black  mt-2">
                   ₹{p.price}
                 </p>
 
